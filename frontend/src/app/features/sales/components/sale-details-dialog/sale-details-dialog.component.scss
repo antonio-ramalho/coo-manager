@@ -1,4 +1,4 @@
-@use "tailwind-ref";
+@use "tailwind-ref" as *;
 
 .dialog-header-icon {
   @apply w-8 h-8 rounded-full flex items-center justify-center shrink-0;
@@ -47,14 +47,29 @@
     color: var(--primary-hover);
   }
 
+  &.status-partially-paid {
+    background-color: var(--primary-amber-alert);
+    color: var(--amber-alert);
+  }
+
   &.status-pending {
-    background-color: #eff6ff;
+    background-color: var(--bg-app);
     color: var(--blue);
   }
 
-  &.status-canceled {
+  &.status-overdue {
     background-color: var(--primary-red-alert);
     color: var(--red-alert);
+  }
+
+  &.status-canceled {
+    background-color: var(--bg-surface-hover);
+    color: var(--text-aux);
+  }
+
+  &.status-refunded {
+    background-color: var(--bg-app);
+    color: var(--text-aux);
   }
 
   &.status-neutral {
@@ -76,7 +91,7 @@
   margin-top: 1.25rem;
 
   .table-container {
-    max-height: 240px;
+    max-height: 220px;
     overflow-y: auto;
     border: 1px solid var(--border-neutral);
     border-radius: var(--radius-card);
@@ -126,6 +141,29 @@
   }
 }
 
+.btn-refund {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.375rem;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  border-radius: var(--radius-btn);
+  background-color: var(--primary-amber-alert);
+  color: var(--amber-alert);
+  border: 1px solid var(--amber-alert-border);
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    background-color: var(--yellow-alert);
+    border-color: var(--amber-alert);
+  }
+}
+
 .total-summary-card {
   display: flex;
   align-items: center;
@@ -135,4 +173,8 @@
   border: 1px solid var(--border-neutral);
   border-radius: var(--radius-card);
   margin-top: 1.25rem;
+}
+
+.dialog-footer-actions {
+  @apply flex items-center justify-between w-full gap-2 flex-wrap;
 }

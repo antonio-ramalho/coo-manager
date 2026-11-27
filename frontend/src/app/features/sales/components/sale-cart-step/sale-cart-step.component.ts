@@ -10,7 +10,7 @@ import {
 } from '@lucide/angular';
 import { SearchableSelectComponent } from '../../../../shared/components/forms/searchable-select/searchable-select.component';
 import { ButtonComponent } from '../../../../shared/components/ui/button/button-component';
-import { MeasureUnitAbbrPipe } from '../../../../shared/pipes/measure-unit-abbr.pipe';
+import { MeasureUnitAbbrPipe } from '../../../../shared/pipes/products/measure-unit-abbr.pipe';
 import { InputBatchTableItem } from '../../../inputs/models/input-batch.model';
 import { SalesForm, SalesItemForm } from '../../forms/sales-form.builder';
 

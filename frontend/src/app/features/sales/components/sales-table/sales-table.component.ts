@@ -6,9 +6,10 @@ import { GenericTableComponent } from '../../../../shared/components/tables/gene
 import { TableColumn } from '../../../../shared/components/tables/generic-table/table-column.model';
 import { ActionMenuComponent } from '../../../../shared/components/ui/action-menu/action-menu.component';
 import { ActionMenuItem } from '../../../../shared/components/ui/action-menu/action-menu-item.model';
-import { ReceiptCodePipe } from '../../../../shared/pipes/receipt-code.pipe';
+import { ReceiptCodePipe } from '../../../../shared/pipes/documents/receipt-code.pipe';
 import { SalesTableItem } from '../../models/sales-transaction.model';
 import { PaymentStatus } from '../../../../shared/enums/payment-status.enum';
+import { PaymentCondition } from '../../../../shared/enums/payment-condition.enum';
 
 /**
  * Dumb Component que empacota a visualização da tabela densa de vendas/saídas,
@@ -39,8 +40,11 @@ export class SalesTableComponent implements OnInit {
   @Output() pageChange = new EventEmitter<number>();
   @Output() filterClick = new EventEmitter<void>();
   @Output() viewDetails = new EventEmitter<number>();
+  @Output() manageInstallments = new EventEmitter<number>();
   @Output() registerPayment = new EventEmitter<number>();
   @Output() cancelSale = new EventEmitter<number>();
+  @Output() printReceipt = new EventEmitter<number>();
+  @Output() refundSale = new EventEmitter<number>();
 
   @ViewChild('actionsTemplate', { static: true }) actionsTemplate!: TemplateRef<any>;
 
@@ -55,6 +59,16 @@ export class SalesTableComponent implements OnInit {
         formatter: (row) => this.receiptCodePipe.transform(row.uuid),
       },
       { key: 'purchaseDate', header: 'DATA', field: 'purchaseDate', type: 'date' },
+      {
+        key: 'payment',
+        header: 'PAGAMENTO',
+        formatter: (row) => {
+          const isInst = row.paymentCondition === 'INSTALLMENT';
+          const cond = isInst ? `${row.installmentCount || 1}x` : 'À vista';
+          const method = row.paymentMethodDescription || '';
+          return method ? `${cond} (${method})` : cond;
+        },
+      },
       {
         key: 'totalValue',
         header: 'VALOR',
@@ -86,14 +100,33 @@ export class SalesTableComponent implements OnInit {
       },
     ];
 
+    if (row.paymentCondition === PaymentCondition.INSTALLMENT) {
+      actions.push({
+        label: 'Parcelas',
+        action: () => this.manageInstallments.emit(row.id),
+      });
+    }
+
+    actions.push({
+      label: 'Imprimir Recibo',
+      action: () => this.printReceipt.emit(row.id),
+    });
+
     if (row.paymentStatus === PaymentStatus.PENDING) {
       actions.push({
-        label: 'Registrar Pagamento',
+        label: 'Registrar Quitação Integral',
         action: () => this.registerPayment.emit(row.id),
       });
     }
 
-    if (row.paymentStatus !== PaymentStatus.CANCELED) {
+    if (row.paymentStatus === PaymentStatus.PAID || row.paymentStatus === PaymentStatus.PARTIALLY_PAID) {
+      actions.push({
+        label: 'Estornar Venda',
+        action: () => this.refundSale.emit(row.id),
+      });
+    }
+
+    if (row.paymentStatus !== PaymentStatus.CANCELED && row.paymentStatus !== PaymentStatus.REFUNDED) {
       actions.push({
         label: 'Cancelar Venda',
         danger: true,
@@ -109,11 +142,15 @@ export class SalesTableComponent implements OnInit {
     switch (status) {
       case PaymentStatus.PAID:
         return 'badge-success';
+      case PaymentStatus.PARTIALLY_PAID:
+        return 'badge-warning';
       case PaymentStatus.PENDING:
         return 'badge-pending';
       case PaymentStatus.CANCELED:
       case PaymentStatus.COMPLETED:
         return 'badge-danger';
+      case PaymentStatus.REFUNDED:
+        return 'badge-neutral';
       default:
         return 'badge-neutral';
     }

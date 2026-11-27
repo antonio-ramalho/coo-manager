@@ -7,18 +7,14 @@ import { BehaviorSubject, combineLatest, map, Observable, switchMap, catchError,
 import { ButtonComponent } from '../../../../shared/components/ui/button/button-component';
 import { DesktopOnlyNoticeComponent } from '../../../../shared/components/feedback/desktop-only-notice/desktop-only-notice.component';
 import { SalesTableComponent } from '../../components/sales-table/sales-table.component';
-import { SalesSidebarWidgetsComponent } from '../../components/sales-sidebar-widgets/sales-sidebar-widgets.component';
+import { SalesAlertsWidgetComponent } from '../../components/sales-alerts-widget/sales-alerts-widget.component';
 import { SaleDetailsDialogComponent } from '../../components/sale-details-dialog/sale-details-dialog.component';
+import { SaleInstallmentsDialogComponent } from '../../components/sale-installments-dialog/sale-installments-dialog.component';
 import { SalesApiService } from '../../data/sales-api.service';
 import { ToastService } from '../../../../core/services/toast.service';
-import { RecentSaleItem, SalesDto, SalesTableItem } from '../../models/sales-transaction.model';
+import { InstallmentAlertsDto, SalesDto, SalesTableItem } from '../../models/sales-transaction.model';
 import { Page } from '../../../../core/models/page.model';
 
-/**
- * Smart Component para a listagem e controle de Vendas.
- * Orquestra chamadas à API, gerencia estado de busca, paginação e modal de detalhes
- * para os Dumb Components da tabela e widget lateral.
- */
 @Component({
   selector: 'app-sales-page',
   standalone: true,
@@ -29,8 +25,9 @@ import { Page } from '../../../../core/models/page.model';
     ButtonComponent,
     DesktopOnlyNoticeComponent,
     SalesTableComponent,
-    SalesSidebarWidgetsComponent,
+    SalesAlertsWidgetComponent,
     SaleDetailsDialogComponent,
+    SaleInstallmentsDialogComponent,
   ],
   templateUrl: './sales-page.component.html',
   styleUrls: ['./sales-page.component.scss'],
@@ -51,11 +48,16 @@ export class SalesPageComponent {
   private readonly refreshTrigger$ = new BehaviorSubject<void>(undefined);
 
   loadingSales = false;
-  loadingRecent = false;
+  loadingAlerts = false;
 
   readonly isDetailsOpen = signal(false);
   readonly loadingDetails = signal(false);
   readonly selectedSaleDetails = signal<SalesDto | null>(null);
+
+  readonly isInstallmentsOpen = signal(false);
+  readonly loadingInstallments = signal(false);
+  readonly selectedInstallmentsSale = signal<SalesDto | null>(null);
+  readonly payingInstallmentId = signal<number | null>(null);
 
   readonly pagedSales$: Observable<Page<SalesTableItem>> = combineLatest([
     this.pageIndex$,
@@ -81,17 +83,17 @@ export class SalesPageComponent {
     tap(() => (this.loadingSales = false)),
   );
 
-  readonly recentSales$: Observable<RecentSaleItem[]> = this.refreshTrigger$.pipe(
-    tap(() => (this.loadingRecent = true)),
+  readonly installmentAlerts$: Observable<InstallmentAlertsDto | null> = this.refreshTrigger$.pipe(
+    tap(() => (this.loadingAlerts = true)),
     switchMap(() =>
-      this.salesService.findRecent().pipe(
+      this.salesService.getInstallmentAlerts(5).pipe(
         catchError((err) => {
-          console.error('Erro ao buscar vendas recentes:', err);
-          return of([]);
+          console.error('Erro ao buscar alertas de parcelas:', err);
+          return of(null);
         }),
       ),
     ),
-    tap(() => (this.loadingRecent = false)),
+    tap(() => (this.loadingAlerts = false)),
   );
 
   onSearchChange(term: string): void {
@@ -129,13 +131,43 @@ export class SalesPageComponent {
     this.selectedSaleDetails.set(null);
   }
 
+  onOpenInstallments(id: number): void {
+    this.selectedInstallmentsSale.set(null);
+    this.loadingInstallments.set(true);
+    this.isInstallmentsOpen.set(true);
+
+    this.salesService
+      .getSaleById(id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (sale) => {
+          this.selectedInstallmentsSale.set(sale);
+          this.loadingInstallments.set(false);
+        },
+        error: (err) => {
+          console.error('Erro ao buscar parcelas da venda:', err);
+          this.toastService.showError('Não foi possível carregar as parcelas da venda.');
+          this.loadingInstallments.set(false);
+          this.isInstallmentsOpen.set(false);
+        },
+      });
+  }
+
+  closeInstallmentsDialog(): void {
+    this.isInstallmentsOpen.set(false);
+    this.selectedInstallmentsSale.set(null);
+  }
+
   onRegisterPayment(id: number): void {
     this.salesService
       .registerPayment(id)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: () => {
+        next: (updated) => {
           this.toastService.showSuccess('Pagamento registrado com sucesso.');
+          if (this.selectedSaleDetails()?.id === id) {
+            this.selectedSaleDetails.set(updated);
+          }
           this.refreshTrigger$.next();
         },
         error: (err: unknown) => {
@@ -155,6 +187,78 @@ export class SalesPageComponent {
         },
         error: (err: unknown) => {
           console.error(err);
+        },
+      });
+  }
+
+  onPrintReceipt(id: number): void {
+    this.salesService
+      .downloadReceiptPdf(id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (blob) => {
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `recibo-venda-${id}.pdf`;
+          a.click();
+          window.URL.revokeObjectURL(url);
+          this.toastService.showSuccess('Recibo gerado com sucesso!');
+        },
+        error: (err) => {
+          console.error('Erro ao gerar recibo PDF:', err);
+          this.toastService.showError('Não foi possível gerar o recibo da venda.');
+        },
+      });
+  }
+
+  onPayInstallment(event: { purchaseId: number; installmentId: number }): void {
+    this.payingInstallmentId.set(event.installmentId);
+    this.salesService
+      .payInstallment(event.purchaseId, event.installmentId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (updated) => {
+          this.toastService.showSuccess('Parcela quitada com sucesso!');
+          this.selectedInstallmentsSale.set(updated);
+          if (this.selectedSaleDetails()?.id === event.purchaseId) {
+            this.selectedSaleDetails.set(updated);
+          }
+          this.payingInstallmentId.set(null);
+          this.refreshTrigger$.next();
+        },
+        error: (err: any) => {
+          this.payingInstallmentId.set(null);
+          const msg = err?.error?.message || 'Não foi possível quitar a parcela.';
+          this.toastService.showError(msg);
+        },
+      });
+  }
+
+  onRefundSale(id: number): void {
+    const reason = window.prompt(
+      'Informe a justificativa detalhada para o estorno desta venda (mínimo de 10 caracteres):'
+    );
+    if (!reason) {
+      return;
+    }
+    if (reason.trim().length < 10) {
+      this.toastService.showError('A justificativa deve conter pelo menos 10 caracteres.');
+      return;
+    }
+
+    this.salesService
+      .refundSale(id, reason.trim())
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (updated) => {
+          this.toastService.showSuccess('Venda estornada com sucesso! O estoque foi reposto.');
+          this.selectedSaleDetails.set(updated);
+          this.refreshTrigger$.next();
+        },
+        error: (err: any) => {
+          const msg = err?.error?.message || 'Não foi possível estornar a venda.';
+          this.toastService.showError(msg);
         },
       });
   }

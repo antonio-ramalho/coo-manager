@@ -1,5 +1,6 @@
 package com.manager.coomanager.purchaseModule.services.impl;
 
+import com.manager.coomanager.infrastructure.multitenancy.TenantContextHolder;
 import com.manager.coomanager.purchaseModule.dto.dashboard.*;
 import com.manager.coomanager.purchaseModule.entities.InputBatch;
 import com.manager.coomanager.purchaseModule.entities.InputPurchase;
@@ -108,8 +109,9 @@ public class InventoryDashboardServiceImpl implements InventoryDashboardService 
     }
 
     private List<TopSellingProductDto> getAbcCurveProducts(int periodDays) {
+        Long tenantId = TenantContextHolder.getTenantId();
         LocalDateTime sinceDate = LocalDateTime.now().minusDays(periodDays);
-        List<TopSellingProductProjection> projections = purchaseRepository.findTopSellingProducts(sinceDate,
+        List<TopSellingProductProjection> projections = purchaseRepository.findTopSellingProducts(tenantId, sinceDate,
                 PageRequest.of(0, 5));
 
         if (projections != null && !projections.isEmpty()) {
@@ -137,7 +139,8 @@ public class InventoryDashboardServiceImpl implements InventoryDashboardService 
     }
 
     private Double calculateAverageTicket() {
-        Double avg = purchaseRepository.calculateAverageTicket();
+        Long tenantId = TenantContextHolder.getTenantId();
+        Double avg = purchaseRepository.calculateAverageTicket(tenantId);
         return avg != null ? BigDecimal.valueOf(avg).setScale(2, RoundingMode.HALF_UP).doubleValue() : 0.0;
     }
 
@@ -160,11 +163,12 @@ public class InventoryDashboardServiceImpl implements InventoryDashboardService 
     }
 
     private List<MonthlySalesDto> calculateMonthlySales(int monthsCount) {
+        Long tenantId = TenantContextHolder.getTenantId();
         YearMonth currentMonth = YearMonth.now();
         YearMonth startMonth = currentMonth.minusMonths(monthsCount - 1);
         LocalDateTime sinceDate = startMonth.atDay(1).atStartOfDay();
 
-        List<InputPurchase> purchases = purchaseRepository.findPaidPurchasesSince(sinceDate);
+        List<InputPurchase> purchases = purchaseRepository.findPaidPurchasesSince(tenantId, sinceDate);
 
         Map<YearMonth, List<InputPurchase>> purchasesByMonth = purchases.stream()
                 .filter(p -> p.getEmissionDate() != null)

@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
-import { LucideCheckCircle } from '@lucide/angular';
+import { LucideCheckCircle, LucideCreditCard } from '@lucide/angular';
 import { ButtonComponent } from '../../../../shared/components/ui/button/button-component';
 import { BaseModalComponent } from '../../../../shared/components/feedback/base-modal/base-modal.component';
-import { MeasureUnitAbbrPipe } from '../../../../shared/pipes/measure-unit-abbr.pipe';
+import { MeasureUnitAbbrPipe } from '../../../../shared/pipes/products/measure-unit-abbr.pipe';
 
 export interface SaleConfirmationItem {
   productName: string;
@@ -28,6 +28,7 @@ export interface SaleConfirmationItem {
     BaseModalComponent,
     MeasureUnitAbbrPipe,
     LucideCheckCircle,
+    LucideCreditCard,
   ],
   templateUrl: './sale-confirmation-dialog.component.html',
   styleUrls: ['./sale-confirmation-dialog.component.scss'],
@@ -36,6 +37,8 @@ export class SaleConfirmationDialogComponent {
   @Input() isOpen = false;
   @Input() clientName = '';
   @Input() clientDocument = '';
+  @Input() paymentCondition = '';
+  @Input() paymentMethod = '';
   @Input() items: SaleConfirmationItem[] = [];
   @Input() totalValue = 0;
   @Input() isSubmitting = false;

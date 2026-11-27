@@ -30,6 +30,10 @@
             (removeItem)="onRemoveItem($event)">
           </app-sale-cart-step>
         }
+        @case (3) {
+          <app-sale-payment-step stepperTopCard [formGroup]="salesForm" [totalSaleValue]="totalSaleValue()">
+          </app-sale-payment-step>
+        }
       }
 
       @switch (currentPage) {
@@ -57,6 +61,23 @@
             </div>
           </div>
         }
+        @case (3) {
+          <div class="sale-summary-grid">
+            <div class="summary-card">
+              <span class="txt-label">Condição Selecionada</span>
+              <span class="summary-value">
+                {{ confirmationPaymentCondition || (salesForm.controls.paymentCondition.value === 'INSTALLMENT' ? 'Parcelado (' + salesForm.controls.installmentCount.value + 'x)' : 'À Vista') }}
+              </span>
+            </div>
+
+            <div class="summary-card">
+              <span class="txt-label">Total Geral</span>
+              <span class="summary-value-highlight">
+                {{ totalSaleValue() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+              </span>
+            </div>
+          </div>
+        }
       }
     </app-stepper-layout>
   </form>
@@ -66,6 +87,8 @@
   [isOpen]="isDialogOpen()"
   [clientName]="confirmationClientName"
   [clientDocument]="confirmationClientDoc"
+  [paymentCondition]="confirmationPaymentCondition"
+  [paymentMethod]="confirmationPaymentMethod"
   [items]="confirmationItems"
   [totalValue]="totalSaleValue()"
   [isSubmitting]="isSubmitting()"

@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { LucideEarth, LucideMapPin, LucideMapPinHouse, LucidePackage, LucideRoad, LucideSatellite } from '@lucide/angular';
-import { CepPipe } from '../../../pipes/cep-pipe';
-import { StateDescriptionPipe } from '../../../pipes/state-description-pipe';
+import { CepPipe } from '../../../pipes/location/cep.pipe';
+import { StateDescriptionPipe } from '../../../pipes/location/state-description.pipe';
 
 @Component({
   selector: 'app-person-address-info',

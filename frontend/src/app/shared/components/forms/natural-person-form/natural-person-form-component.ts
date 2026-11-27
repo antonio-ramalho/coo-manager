@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgxMaskDirective } from 'ngx-mask';
 import { Gender } from '../../../enums/gender';
-import { GenderPipe } from '../../../pipes/gender-pipe';
+import { GenderPipe } from '../../../pipes/text/gender.pipe';
 import { DateInputComponent } from '../date-input/date-input.component';
 import { InputErrorComponent } from '../input-error/input-error-component';
 

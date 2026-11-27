@@ -137,17 +137,17 @@ class InventoryDashboardServiceTest {
     @Test
     @DisplayName("Deve calcular métricas gerenciais do painel de vendas corretamente")
     void shouldCalculateSalesDashboardMetricsCorrectly() {
-        when(purchaseRepository.calculateAverageTicket()).thenReturn(350.50);
+        when(purchaseRepository.calculateAverageTicket(any())).thenReturn(350.50);
         when(batchRepository.calculateTotalStockValue()).thenReturn(new BigDecimal("10000.00"));
         when(batchRepository.calculateExpiringStockValue(any())).thenReturn(new BigDecimal("1500.00"));
-        when(purchaseRepository.findTopSellingProducts(any(), any())).thenReturn(Collections.emptyList());
+        when(purchaseRepository.findTopSellingProducts(any(), any(), any())).thenReturn(Collections.emptyList());
 
         Person client = mock(Person.class);
         InputPurchase purchase = new InputPurchase(client);
         ReflectionTestUtils.setField(purchase, "totalValue", new Price(new BigDecimal("200.00")));
         ReflectionTestUtils.setField(purchase, "emissionDate", LocalDateTime.now());
 
-        when(purchaseRepository.findPaidPurchasesSince(any())).thenReturn(List.of(purchase));
+        when(purchaseRepository.findPaidPurchasesSince(any(), any())).thenReturn(List.of(purchase));
 
         SalesDashboardDto salesDashboard = dashboardService.getSalesDashboard();
 

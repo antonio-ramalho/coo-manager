@@ -1,4 +1,3 @@
-<!-- Bloqueio no mobile via diretiva @if: não executa subscrições pesadas em telas menores -->
 @if (!isDesktop()) {
 <app-desktop-only-notice featureName="Vendas"></app-desktop-only-notice>
 } @else {
@@ -16,18 +15,24 @@
       <app-sales-table class="sales-table" [sales]="salesPage.content" [loading]="loadingSales"
         [currentPage]="salesPage.pageable.pageNumber + 1" [totalElements]="salesPage.totalElements"
         (searchChange)="onSearchChange($event)" (pageChange)="onPageChange($event)"
-        (viewDetails)="onViewDetails($event)" (registerPayment)="onRegisterPayment($event)"
-        (cancelSale)="onCancelSale($event)"></app-sales-table>
+        (viewDetails)="onViewDetails($event)" (manageInstallments)="onOpenInstallments($event)"
+        (registerPayment)="onRegisterPayment($event)" (cancelSale)="onCancelSale($event)"
+        (printReceipt)="onPrintReceipt($event)" (refundSale)="onRefundSale($event)"></app-sales-table>
       }
     </section>
 
     <aside class="sidebar-column custom-scrollbar">
-      <app-sales-sidebar-widgets [recentSales]="(recentSales$ | async) ?? []"
-        [loadingRecent]="loadingRecent"></app-sales-sidebar-widgets>
+      <app-sales-alerts-widget [alerts]="installmentAlerts$ | async" [loading]="loadingAlerts"
+        (viewSale)="onViewDetails($event)" (openInstallments)="onOpenInstallments($event)"></app-sales-alerts-widget>
     </aside>
   </div>
 </div>
 
 <app-sale-details-dialog [isOpen]="isDetailsOpen()" [loading]="loadingDetails()" [sale]="selectedSaleDetails()"
-  (close)="closeDetailsDialog()"></app-sale-details-dialog>
+  (close)="closeDetailsDialog()" (printReceipt)="onPrintReceipt($event)"
+  (refundSale)="onRefundSale($event)"></app-sale-details-dialog>
+
+<app-sale-installments-dialog [isOpen]="isInstallmentsOpen()" [loading]="loadingInstallments()"
+  [sale]="selectedInstallmentsSale()" [payingInstallmentId]="payingInstallmentId()"
+  (close)="closeInstallmentsDialog()" (payInstallment)="onPayInstallment($event)"></app-sale-installments-dialog>
 }

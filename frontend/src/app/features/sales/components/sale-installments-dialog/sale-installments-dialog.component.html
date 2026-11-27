@@ -1,0 +1,127 @@
+<app-base-modal
+  [isOpen]="isOpen"
+  size="lg"
+  (close)="onClose()"
+  ariaLabel="Gerenciar Parcelas da Venda"
+>
+  <div modal-header-icon class="dialog-icon-wrapper">
+    <svg lucideLayers class="w-5 h-5 text-[var(--primary-base)]"></svg>
+  </div>
+
+  <div modal-title class="dialog-title-wrapper">
+    <h3 class="dialog-title">
+      @if (sale) {
+        Parcelas da Venda #{{ sale.uuid | receiptCode }}
+      } @else {
+        Gerenciar Parcelas
+      }
+    </h3>
+  </div>
+
+  <div modal-body>
+    @if (sale) {
+      <p class="dialog-subtitle">
+        Cliente: <strong>{{ sale.clientName }}</strong> • {{ sale.paymentConditionDescription || 'A Prazo' }}
+      </p>
+    }
+
+    @if (loading) {
+      <div class="py-12 flex items-center justify-center">
+        <app-loading-spinner size="md" message="Carregando parcelas..."></app-loading-spinner>
+      </div>
+    } @else if (sale) {
+      <!-- Resumo Financeiro das Parcelas -->
+      <div class="financial-summary-grid">
+        <div class="summary-pill-card">
+          <span class="pill-label">Total da Venda</span>
+          <span class="pill-value text-[var(--text-main)]">
+            {{ sale.totalValue | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+          </span>
+        </div>
+
+        <div class="summary-pill-card">
+          <span class="pill-label">Total Liquidado</span>
+          <span class="pill-value text-liquidated">
+            {{ totalPaidValue | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+            <span class="pill-sub">({{ paidCount }} de {{ installments.length }})</span>
+          </span>
+        </div>
+
+        <div class="summary-pill-card">
+          <span class="pill-label">Saldo em Aberto</span>
+          <span class="pill-value text-pending-balance">
+            {{ totalPendingValue | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Tabela de Parcelas -->
+      <div class="table-section">
+        <span class="section-title">Cronograma de Parcelas</span>
+
+        <div class="table-container custom-scrollbar">
+          <table class="installments-table">
+            <thead>
+              <tr>
+                <th>Parcela</th>
+                <th>Vencimento</th>
+                <th>Data Quitação</th>
+                <th class="text-right">Valor</th>
+                <th class="text-center">Status</th>
+                <th class="text-center">Ação</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (inst of installments; track inst.id) {
+                <tr>
+                  <td class="font-semibold text-[var(--text-main)]">
+                    Parcela {{ inst.installmentNumber | number:'2.0-0' }}
+                  </td>
+                  <td class="font-mono text-xs text-[var(--text-aux)]">
+                    {{ inst.dueDate | date:'dd/MM/yyyy' }}
+                  </td>
+                  <td class="font-mono text-xs text-[var(--text-aux)]">
+                    {{ inst.paymentDate ? (inst.paymentDate | date:'dd/MM/yyyy') : '—' }}
+                  </td>
+                  <td class="text-right font-bold text-[var(--text-main)]">
+                    {{ inst.value | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                  </td>
+                  <td class="text-center">
+                    <span class="status-pill text-[10px]" [ngClass]="getBadgeClass(inst.status)">
+                      {{ inst.status | installmentStatus }}
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    @if (inst.status === InstallmentStatus.PENDING || inst.status === InstallmentStatus.OVERDUE) {
+                      <button
+                        type="button"
+                        class="btn-action-pay"
+                        [disabled]="payingInstallmentId === inst.id"
+                        (click)="onPay(inst.id)"
+                      >
+                        <svg lucideCheck class="w-3.5 h-3.5"></svg>
+                        <span>Quitar Parcela</span>
+                      </button>
+                    } @else if (inst.status === InstallmentStatus.PAID) {
+                      <span class="text-xs text-emerald-600 font-semibold flex items-center justify-center gap-1">
+                        <svg lucideCheck class="w-3.5 h-3.5"></svg> Liquidada
+                      </span>
+                    } @else {
+                      <span class="text-xs text-gray-400 font-medium">—</span>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div modal-footer class="dialog-footer">
+    <button type="button" appButton variant="surface" (click)="onClose()">
+      Fechar
+    </button>
+  </div>
+</app-base-modal>

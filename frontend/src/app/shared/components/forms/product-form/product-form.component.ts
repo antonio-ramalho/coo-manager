@@ -5,7 +5,7 @@ import { debounceTime, distinctUntilChanged, switchMap, tap } from 'rxjs';
 import { NgxMaskDirective } from 'ngx-mask';
 import { InputErrorComponent } from '../input-error/input-error-component';
 import { MeasureUnit } from '../../../enums/measure-unit';
-import { MeasureUnitPipe } from '../../../pipes/measure-unit-pipe';
+import { MeasureUnitPipe } from '../../../pipes/products/measure-unit.pipe';
 import { NcmItem, NcmLookupService } from '../../../../core/services/ncm-lookup.service';
 
 const DEBOUNCE_TIME_MS = 350;

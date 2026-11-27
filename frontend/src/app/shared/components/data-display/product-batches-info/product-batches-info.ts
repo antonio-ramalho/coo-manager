@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule, DatePipe, DecimalPipe } from '@angular/common';
 import { LucideCalendarClock, LucideCalendarPlus, LucidePackageSearch } from '@lucide/angular';
-import { MeasureUnitPipe } from '../../../pipes/measure-unit-pipe';
+import { MeasureUnitPipe } from '../../../pipes/products/measure-unit.pipe';
 import { MeasureUnit } from '../../../enums/measure-unit';
 import { BatchStatus } from '../../../enums/batch-status';
 import { InputProductBatchSummary } from '../../../../features/inputs/models/input-product.model';

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { PaginationComponent } from '../generic-pagination/pagination-component';
 import { SearchBarComponent } from '../search-bar/search-bar-component';
-import { NameFormatPipe } from '../../../pipes/name-format-pipe';
+import { NameFormatPipe } from '../../../pipes/text/name-format.pipe';
 import { ListCardItem } from '../../../models/list-card-item.model';
 import { GenericCardListComponent } from '../generic-card-list/generic-card-list-component';
 import { LoadingSpinnerComponent } from '../../ui/loading-spinner/loading-spinner.component';

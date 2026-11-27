@@ -1,8 +1,8 @@
 import { Component, Input } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { LucideBarcode, LucideCircleDollarSign, LucideScale, LucideTag } from '@lucide/angular';
-import { MeasureUnitPipe } from '../../../pipes/measure-unit-pipe';
-import { NcmPipe } from '../../../pipes/ncm-pipe';
+import { MeasureUnitPipe } from '../../../pipes/products/measure-unit.pipe';
+import { NcmPipe } from '../../../pipes/documents/ncm.pipe';
 import { MeasureUnit } from '../../../enums/measure-unit';
 
 @Component({

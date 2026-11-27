@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartData } from 'chart.js';
 import { TopSellingProductDto } from '../../models/sales-dashboard.model';
-import { MeasureUnitPipe } from '../../../../shared/pipes/measure-unit-pipe';
+import { MeasureUnitPipe } from '../../../../shared/pipes/products/measure-unit.pipe';
 import { LoadingSpinnerComponent } from '../../../../shared/components/ui/loading-spinner/loading-spinner.component';
 
 /**

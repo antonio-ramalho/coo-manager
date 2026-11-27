@@ -4,11 +4,18 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { Page } from '../../../core/models/page.model';
 import { SalesDashboardDto } from '../models/sales-dashboard.model';
-import { RecentSaleItem, SalesDto, SalesInsertDto, SalesTableItem } from '../models/sales-transaction.model';
+import {
+  InstallmentAlertsDto,
+  RecentSaleItem,
+  RefundSaleDto,
+  SalesDto,
+  SalesInsertDto,
+  SalesTableItem,
+} from '../models/sales-transaction.model';
 
 @Injectable({ providedIn: 'root' })
 export class SalesApiService {
-  private readonly http = inject(HttpClient);
+  private finalHttp = inject(HttpClient);
   private readonly purchaseUrl = `${environment.apiUrl}/purchase`;
   private readonly dashboardUrl = `${environment.apiUrl}/input-batches/dashboard/sales`;
 
@@ -25,30 +32,51 @@ export class SalesApiService {
       },
     });
 
-    return this.http.get<Page<SalesTableItem>>(`${this.purchaseUrl}/paged`, { params });
+    return this.finalHttp.get<Page<SalesTableItem>>(`${this.purchaseUrl}/paged`, { params });
   }
 
   findRecent(): Observable<RecentSaleItem[]> {
-    return this.http.get<RecentSaleItem[]>(`${this.purchaseUrl}/recent`);
+    return this.finalHttp.get<RecentSaleItem[]>(`${this.purchaseUrl}/recent`);
   }
 
   processSale(dto: SalesInsertDto): Observable<SalesDto> {
-    return this.http.post<SalesDto>(this.purchaseUrl, dto);
+    return this.finalHttp.post<SalesDto>(this.purchaseUrl, dto);
   }
 
   getSalesDashboard(): Observable<SalesDashboardDto> {
-    return this.http.get<SalesDashboardDto>(this.dashboardUrl);
+    return this.finalHttp.get<SalesDashboardDto>(this.dashboardUrl);
   }
 
   getSaleById(id: number): Observable<SalesDto> {
-    return this.http.get<SalesDto>(`${this.purchaseUrl}/${id}`);
+    return this.finalHttp.get<SalesDto>(`${this.purchaseUrl}/${id}`);
   }
 
   cancelSale(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.purchaseUrl}/${id}`);
+    return this.finalHttp.delete<void>(`${this.purchaseUrl}/${id}`);
   }
 
   registerPayment(id: number): Observable<SalesDto> {
-    return this.http.patch<SalesDto>(`${this.purchaseUrl}/${id}`, {});
+    return this.finalHttp.patch<SalesDto>(`${this.purchaseUrl}/${id}`, {});
+  }
+
+  payInstallment(purchaseId: number, installmentId: number, paymentDate?: string): Observable<SalesDto> {
+    const body = paymentDate ? { paymentDate } : {};
+    return this.finalHttp.patch<SalesDto>(`${this.purchaseUrl}/${purchaseId}/installments/${installmentId}/pay`, body);
+  }
+
+  refundSale(purchaseId: number, reason: string): Observable<SalesDto> {
+    const body: RefundSaleDto = { reason };
+    return this.finalHttp.post<SalesDto>(`${this.purchaseUrl}/${purchaseId}/refund`, body);
+  }
+
+  getInstallmentAlerts(days: number = 5): Observable<InstallmentAlertsDto> {
+    const params = new HttpParams().set('days', days);
+    return this.finalHttp.get<InstallmentAlertsDto>(`${this.purchaseUrl}/installments/alerts`, { params });
+  }
+
+  downloadReceiptPdf(purchaseId: number): Observable<Blob> {
+    return this.finalHttp.get(`${this.purchaseUrl}/${purchaseId}/print`, {
+      responseType: 'blob',
+    });
   }
 }

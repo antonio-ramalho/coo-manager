@@ -1,87 +1,85 @@
 <app-base-modal
   [isOpen]="isOpen"
-  size="lg"
-  title="Confirmar Venda"
-  subtitle="Revise os dados antes de registrar a saída no sistema."
+  size="md"
   (close)="onCancel()"
-  ariaLabel="Confirmar Venda"
+  ariaLabel="Confirmar Venda de Insumos"
 >
-  <div modal-header-icon class="dialog-header-icon">
-    <svg lucideCheckCircle class="w-5 h-5"></svg>
+  <div modal-header-icon class="dialog-icon-wrapper">
+    <svg lucideCheckCircle class="w-5 h-5 text-[var(--primary-base)]"></svg>
   </div>
 
-  <div modal-body>
-    <!-- Resumo do Cliente -->
-    <div class="client-summary-card">
-      <span class="summary-label">Cliente / Cooperado</span>
-      <div class="client-row">
-        <span class="client-name">{{ clientName }}</span>
+  <div modal-title>
+    <h3 class="dialog-title">Confirmar Venda de Insumos</h3>
+  </div>
+
+  <div modal-body class="dialog-body-content custom-scrollbar">
+    <p class="dialog-description">
+      Por favor, confira os dados da transação antes de concluir a baixa de estoque.
+    </p>
+
+    <!-- Resumo do Comprador -->
+    <div class="summary-section">
+      <span class="section-title">Comprador</span>
+      <div class="buyer-details">
+        <span class="buyer-name">{{ clientName }}</span>
         @if (clientDocument) {
-        <span class="client-doc">{{ clientDocument }}</span>
+          <span class="buyer-doc">{{ clientDocument }}</span>
         }
       </div>
     </div>
 
-    <!-- Resumo dos Itens -->
-    <div class="items-summary-container">
-      <span class="summary-label items-count-label">
-        Itens da Venda ({{ items.length }})
-      </span>
-
-      <div class="table-container custom-scrollbar">
-        <table class="items-table">
-          <thead>
-            <tr>
-              <th>Produto / Lote</th>
-              <th class="text-center">Qtd.</th>
-              <th class="text-right">Unitário</th>
-              <th class="text-right">Subtotal</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (item of items; track $index) {
-            <tr>
-              <td>
-                <span class="item-product-name">{{ item.productName }}</span>
-                <span class="item-batch-code">{{ item.batchCode }}</span>
-              </td>
-              <td class="text-center font-medium">
-                {{ item.quantity }} {{ item.measureUnit | measureUnitAbbr }}
-              </td>
-              <td class="text-right text-[var(--text-aux)]">
-                {{ item.unitPrice | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
-              </td>
-              <td class="text-right font-bold text-[var(--text-main)]">
-                {{ item.totalPrice | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
-              </td>
-            </tr>
-            }
-          </tbody>
-        </table>
+    <!-- Condições de Pagamento -->
+    <div class="summary-section">
+      <span class="section-title">Condições de Pagamento</span>
+      <div class="payment-summary-box">
+        <div class="flex items-center gap-1.5 text-xs text-[var(--text-main)] font-semibold">
+          <svg lucideCreditCard class="w-3.5 h-3.5 text-[var(--primary-base)]"></svg>
+          <span>{{ paymentCondition || 'À Vista' }} • {{ paymentMethod || 'Dinheiro' }}</span>
+        </div>
       </div>
     </div>
 
-    <!-- Total da Venda -->
-    <div class="total-summary-card">
-      <span class="summary-label">Valor Total a Pagar</span>
-      <span class="total-value">
-        {{ totalValue | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
-      </span>
+    <!-- Resumo dos Itens -->
+    <div class="summary-section">
+      <span class="section-title">Itens ({{ items.length }})</span>
+      <div class="items-list custom-scrollbar">
+        @for (item of items; track $index) {
+          <div class="item-row">
+            <div class="item-info">
+              <span class="item-name">{{ item.productName }}</span>
+              <span class="item-meta">Lote: {{ item.batchCode }} • {{ item.quantity }} {{ item.measureUnit | measureUnitAbbr }} x {{ item.unitPrice | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
+            </div>
+            <span class="item-total">{{ item.totalPrice | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Valor Total -->
+    <div class="total-box">
+      <span class="total-label">Total a Pagar</span>
+      <span class="total-value">{{ totalValue | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
     </div>
   </div>
 
   <div modal-footer class="dialog-footer">
-    <button type="button" appButton variant="surface" (click)="onCancel()" [disabled]="isSubmitting">
-      Voltar e Editar
+    <button
+      type="button"
+      appButton
+      variant="surface"
+      [disabled]="isSubmitting"
+      (click)="onCancel()"
+    >
+      Voltar e Ajustar
     </button>
-
-    <button type="button" appButton variant="primary" (click)="onConfirm()" [disabled]="isSubmitting">
-      @if (isSubmitting) {
-      Registrando venda...
-      } @else {
+    <button
+      type="button"
+      appButton
+      variant="primary"
+      [loading]="isSubmitting"
+      (click)="onConfirm()"
+    >
       Confirmar e Finalizar
-      }
     </button>
   </div>
 </app-base-modal>
-

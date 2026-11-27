@@ -1,0 +1,124 @@
+<div class="payment-step-container" [formGroup]="formGroup">
+  <div class="payment-config-card">
+    <div class="card-header-bar">
+      <div class="header-icon-box">
+        <svg lucideCreditCard class="w-5 h-5 text-[var(--primary-base)]"></svg>
+      </div>
+      <div>
+        <h4 class="card-title">Condições Financeiras da Venda</h4>
+        <p class="card-subtitle">Selecione se o faturamento será à vista ou a prazo e defina o cronograma de vencimentos.</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <!-- Condição de Pagamento (À Vista / Parcelado) -->
+      <div class="form-group">
+        <label class="txt-label">Condição de Pagamento</label>
+        <div class="condition-toggle-group">
+          @for (cond of paymentConditionsList; track cond.value) {
+            <label class="condition-toggle-option" [class.is-selected]="formGroup.controls.paymentCondition.value === cond.value">
+              <input type="radio" formControlName="paymentCondition" [value]="cond.value" class="sr-only" />
+              <svg lucideLayers class="w-4 h-4"></svg>
+              <span>{{ cond.label }}</span>
+            </label>
+          }
+        </div>
+      </div>
+
+      <!-- Modalidade de Pagamento -->
+      <div class="form-group">
+        <label class="txt-label" for="paymentMethodSelect">Modalidade / Meio de Pagamento</label>
+        <div class="select-wrapper">
+          <select id="paymentMethodSelect" formControlName="paymentMethod" class="input-select">
+            @for (method of paymentMethodsList; track method.value) {
+              <option [value]="method.value">{{ method.label }}</option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Campos específicos de Parcelamento -->
+    @if (isInstallment) {
+      <div class="installment-config-section">
+        <span class="section-label">Configuração do Parcelamento</span>
+        <div class="installment-inputs-grid">
+          <div class="form-group">
+            <label class="txt-label" for="installmentCount">Número de Parcelas</label>
+            <input
+              id="installmentCount"
+              type="number"
+              min="1"
+              max="12"
+              formControlName="installmentCount"
+              class="input-number"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="txt-label" for="firstDueDate">Vencimento da 1ª Parcela</label>
+            <input
+              id="firstDueDate"
+              type="date"
+              formControlName="firstDueDate"
+              class="input-date"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="txt-label" for="intervalDays">Intervalo entre Parcelas (Dias)</label>
+            <input
+              id="intervalDays"
+              type="number"
+              min="1"
+              formControlName="intervalDays"
+              class="input-number"
+            />
+          </div>
+        </div>
+
+        <!-- Tabela de Simulação de Parcelas -->
+        @if (simulatedInstallments.length > 0) {
+          <div class="simulation-table-wrapper custom-scrollbar">
+            <table class="simulation-table">
+              <thead>
+                <tr>
+                  <th>Parcela</th>
+                  <th>Data de Vencimento</th>
+                  <th class="text-right">Valor da Parcela</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of simulatedInstallments; track item.number) {
+                  <tr>
+                    <td class="font-medium text-[var(--text-main)]">
+                      Parcela {{ item.number | number:'2.0-0' }} de {{ simulatedInstallments.length }}
+                    </td>
+                    <td class="text-[var(--text-aux)] font-mono">
+                      {{ item.dueDate | date:'dd/MM/yyyy' }}
+                    </td>
+                    <td class="text-right font-bold text-[var(--primary-base)]">
+                      {{ item.value | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Opção de Baixa Imediata para À Vista -->
+    @if (canBePaidImmediately) {
+      <div class="immediate-payment-box">
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="immediatePayment" class="custom-checkbox" />
+          <span class="checkbox-text">
+            <strong>Liquidação Imediata:</strong> Registrar esta venda como paga na emissão (status Pago).
+          </span>
+        </label>
+      </div>
+    }
+  </div>
+</div>

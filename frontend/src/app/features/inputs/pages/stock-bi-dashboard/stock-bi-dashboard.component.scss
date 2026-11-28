@@ -1,0 +1,98 @@
+@use "tailwind-ref" as *;
+
+:host {
+  @apply flex-1 flex flex-col min-h-0;
+}
+
+.dashboard-container {
+  @apply flex-1 flex flex-col min-h-0 overflow-y-auto box-border;
+  gap: var(--space-layout);
+}
+
+.header-container {
+  @apply flex justify-between items-center shrink-0 flex-wrap gap-4;
+}
+
+.dashboard-content {
+  @apply flex flex-col;
+  gap: var(--space-layout);
+}
+
+.losses-grid {
+  @apply w-full;
+}
+
+.losses-card {
+  @apply flex flex-col p-5;
+  background-color: var(--bg-surface);
+  border: var(--border-width) solid var(--border-neutral);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.losses-header {
+  @apply flex items-center justify-between mb-4 shrink-0 gap-3 flex-wrap;
+}
+
+.losses-title {
+  @apply text-base md:text-lg font-semibold;
+  color: var(--text-main);
+}
+
+.losses-subtitle {
+  @apply text-xs mt-0.5;
+  color: var(--text-aux);
+}
+
+.losses-summary-badge {
+  @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium;
+  background-color: #fee2e2;
+  color: #b91c1c;
+
+  .badge-val {
+    @apply font-bold;
+  }
+}
+
+.losses-body {
+  @apply w-full;
+
+  .losses-empty-msg {
+    @apply flex items-center justify-center py-8 text-sm;
+    color: var(--text-aux);
+  }
+}
+
+.losses-table-wrapper {
+  @apply w-full overflow-x-auto;
+}
+
+.losses-table {
+  @apply w-full text-left border-collapse;
+
+  th {
+    @apply text-[11px] font-semibold uppercase tracking-wider py-2.5 px-3 border-b;
+    color: var(--text-aux);
+    background-color: var(--bg-surface);
+    border-color: var(--border-neutral);
+  }
+
+  td {
+    @apply py-3 px-3 border-b;
+    border-color: var(--border-neutral);
+    color: var(--text-main);
+  }
+
+  tr:hover td {
+    background-color: rgba(0, 0, 0, 0.02);
+  }
+}
+
+.dashboard-feedback-card {
+  @apply p-10 flex flex-col items-center justify-center;
+  color: var(--text-aux);
+
+  .error-msg {
+    @apply text-sm;
+  }
+}

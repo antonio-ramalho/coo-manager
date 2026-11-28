@@ -22,6 +22,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.List;
+import com.manager.coomanager.infrastructure.multitenancy.TenantContextHolder;
 
 @Service
 public class InputBatchServiceImpl implements InputBatchService {
@@ -42,7 +43,10 @@ public class InputBatchServiceImpl implements InputBatchService {
     @Override
     @Transactional(readOnly = true)
     public List<InputBatchMinDto> findAllByStatus() {
-        List<InputBatch> list = batchRepository.findByProductStatus(ProductInventoryStatus.IN_STOCK);
+        Long tenantId = TenantContextHolder.getTenantId();
+        List<InputBatch> list = tenantId != null
+                ? batchRepository.findByCooperativeIdAndProductStatus(tenantId, ProductInventoryStatus.IN_STOCK)
+                : batchRepository.findByProductStatus(ProductInventoryStatus.IN_STOCK);
         return list.stream().map(InputBatchMinDto::new).toList();
     }
 
@@ -76,8 +80,13 @@ public class InputBatchServiceImpl implements InputBatchService {
                         "Produto não cadastrado ou inativo"));
 
         Quantity quantity = new Quantity(new BigDecimal(dto.quantityValue()));
+        com.manager.coomanager.shared.domain.valueobjects.Price cost = dto.costPrice() != null
+                ? new com.manager.coomanager.shared.domain.valueobjects.Price(BigDecimal.valueOf(dto.costPrice()))
+                : (product.getProductPrice() != null ? product.getProductPrice()
+                        : new com.manager.coomanager.shared.domain.valueobjects.Price(BigDecimal.ZERO));
+
         InputBatch batch = new InputBatch(dto.batchCode(), quantity, product, quantity,
-                new ExpirationDate(dto.expirationDate()));
+                new ExpirationDate(dto.expirationDate()), cost);
 
         batchRepository.save(batch);
         return new InputBatchDto(batch);

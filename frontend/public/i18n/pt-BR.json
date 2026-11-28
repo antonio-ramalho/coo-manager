@@ -115,6 +115,24 @@
       "previous": "Anterior",
       "next": "Próxima"
     },
+    "period": {
+      "filterLabel": "Filtro de período",
+      "monthLabel": "Mês",
+      "yearLabel": "Ano",
+      "allMonths": "Ano Completo (Consolidado)",
+      "january": "Janeiro",
+      "february": "Fevereiro",
+      "march": "Março",
+      "april": "Abril",
+      "may": "Maio",
+      "june": "Junho",
+      "july": "Julho",
+      "august": "Agosto",
+      "september": "Setembro",
+      "october": "Outubro",
+      "november": "Novembro",
+      "december": "Dezembro"
+    },
     "emptyStates": {
       "noResults": "Nenhum resultado encontrado.",
       "noRecords": "Nenhum registro cadastrado no momento.",
@@ -187,7 +205,8 @@
     "profile": "Meu Perfil",
     "settings": "Configurações",
     "connectedAs": "Conectado como",
-    "logout": "Sair da Conta"
+    "logout": "Sair da Conta",
+    "statistics": "Estatísticas"
   },
   "sales": {
     "title": "Vendas",
@@ -342,6 +361,50 @@
       "totalToPay": "Total a Pagar",
       "submitButton": "Finalizar Venda",
       "confirmSubmit": "Confirmar e Finalizar Venda"
+    },
+    "bi": {
+      "title": "Estatísticas de Vendas",
+      "filterMonth": "Mês",
+      "filterYear": "Ano",
+      "allMonths": "Todos os meses (Acumulado)",
+      "loadError": "Não foi possível carregar as estatísticas de vendas para o período selecionado. Por favor, tente novamente.",
+      "kpi": {
+        "revenueTitle": "Faturamento Real",
+        "revenueTooltipTitle": "Faturamento Real Consolidado",
+        "revenueTooltipDesc": "Soma de todos os recebimentos efetivos no período (vendas à vista quitadas e parcelas a prazo liquidadas).",
+        "revenueTooltipRecommendation": "Acompanhe o crescimento MoM e YoY para prever a sazonalidade de safras e compras de insumos.",
+        "ticketTitle": "Ticket Médio por Venda",
+        "ticketTooltipTitle": "Ticket Médio",
+        "ticketTooltipDesc": "Valor financeiro médio recebido por transação concluída no período.",
+        "ticketTooltipRecommendation": "Incentive a aquisição de pacotes completos de insumos para elevar o valor médio por compra.",
+        "basketDepthTitle": "Itens por Pedido",
+        "basketDepthTooltipTitle": "Profundidade da Cesta Média",
+        "basketDepthTooltipDesc": "Média de itens ou insumos distintos comprados por pedido fechado.",
+        "basketDepthTooltipRecommendation": "Identifique oportunidades de venda cruzada (cross-sell) combinando sementes e adubos complementares.",
+        "momLabel": "vs. mês anterior",
+        "yoyLabel": "vs. ano anterior",
+        "calculating": "Calculando..."
+      },
+      "abcProducts": {
+        "title": "Curva ABC de Insumos",
+        "subtitle": "Concentração de faturamento por insumo comercializado",
+        "empty": "Nenhum dado de venda de insumo registrado no período."
+      },
+      "abcClients": {
+        "title": "Curva ABC de Clientes",
+        "subtitle": "Classificação de clientes por representatividade na receita",
+        "rank": "Posição",
+        "client": "Cliente",
+        "orders": "Pedidos",
+        "revenue": "Faturamento",
+        "share": "Participação",
+        "class": "Classe",
+        "empty": "Nenhum cliente com compras registradas no período."
+      },
+      "monthlySales": {
+        "title": "Evolução Mensal do Faturamento",
+        "subtitle": "Faturamento apurado ao longo do ano corrente"
+      }
     }
   },
   "inputs": {
@@ -374,14 +437,18 @@
       "emptyMessage": "Nenhum lote de insumo encontrado."
     },
     "widgets": {
-      "expiringTitle": "Lotes vencendo",
-      "expiredTitle": "Lotes vencidos",
+      "expiringTitle": "Lotes a Vencer",
+      "expiredTitle": "Lotes Vencidos",
       "updating": "Atualizando lotes...",
-      "days3": "3 Dias",
-      "days7": "7 Dias",
-      "days30": "30 Dias",
       "noExpiring": "Nenhum lote próximo ao vencimento.",
-      "noExpired": "Nenhum lote vencido no período."
+      "noExpired": "Nenhum lote vencido no armazém.",
+      "dueToday": "Vence hoje",
+      "dueTomorrow": "Vence amanhã",
+      "dueInDays": "Vence em {{ days }} dias",
+      "expiredDaysAgo": "Vencido há {{ days }} dias",
+      "totalExpiring": "Total a Vencer",
+      "totalExpired": "Total Vencidos",
+      "batchesCount": "{{ count }} lote(s)"
     },
     "catalog": {
       "loading": "Buscando insumos no catálogo...",
@@ -403,6 +470,44 @@
       "createBatch": "Cadastrar Lote",
       "createProduct": "Cadastrar Insumo",
       "loadingInventory": "Carregando dados do inventário..."
+    },
+    "bi": {
+      "title": "Estatísticas de Estoque e Armazém",
+      "filterMonth": "Mês",
+      "filterYear": "Ano",
+      "allMonths": "Ano Completo (Consolidado)",
+      "loadError": "Não foi possível carregar as estatísticas de estoque para o período selecionado. Por favor, tente novamente.",
+      "kpi": {
+        "turnoverTitle": "Giro de Estoque",
+        "turnoverTooltipTitle": "Giro de Estoque",
+        "turnoverTooltipDesc": "Indica quantas vezes o estoque de insumos foi renovado no período.",
+        "turnoverTooltipRecommendation": "Um giro alto indica eficiência e menor capital parado. Giros baixos alertam para risco de encalhe de insumos.",
+        "coverageTitle": "Cobertura de Estoque",
+        "coverageTooltipTitle": "Cobertura de Estoque (Dias)",
+        "coverageTooltipDesc": "Número de dias que o saldo físico atual suporta no ritmo médio de consumo/vendas.",
+        "coverageTooltipRecommendation": "Monitore para planejar aquisições antes de ultrapassar o prazo de entrega (lead time) dos fornecedores.",
+        "grossMarginTitle": "Margem Bruta",
+        "grossMarginTooltipTitle": "Margem Bruta Comercial",
+        "grossMarginTooltipDesc": "Percentual do faturamento que excede o custo de aquisição dos insumos.",
+        "grossMarginTooltipRecommendation": "Margens superiores a 25% garantem sustentabilidade operacional e equilíbrio financeiro para a cooperativa.",
+        "gmroiTitle": "GMROI (Retorno s/ Estoque)",
+        "gmroiTooltipTitle": "Gross Margin Return on Investment (GMROI)",
+        "gmroiTooltipDesc": "Mede quantos reais de lucro bruto foram gerados para cada real investido no estoque médio.",
+        "gmroiTooltipRecommendation": "Valores acima de 1,20x indicam que a cooperativa está obtendo retorno saudável sobre os insumos imobilizados.",
+        "lossRateTitle": "Taxa de Perdas e Avarias",
+        "lossRateTooltipTitle": "Taxa de Perdas e Descarte",
+        "lossRateTooltipDesc": "Percentual do estoque perdido por avarias, perda de validade ou deterioração sobre a receita bruta.",
+        "lossRateTooltipRecommendation": "Mantenha a taxa abaixo de 2% priorizando vendas de lotes com validade próxima (FEFO).",
+        "defaultRateTitle": "Índice de Inadimplência",
+        "defaultRateTooltipTitle": "Índice de Inadimplência a Prazo",
+        "defaultRateTooltipDesc": "Proporção de parcelas em atraso em relação ao total a receber da cooperativa.",
+        "defaultRateTooltipRecommendation": "Adote políticas de cobrança preventiva e renegociação para manter a inadimplência abaixo de 5%."
+      },
+      "lossesCard": {
+        "title": "Lotes Vencidos e Perdas Registradas",
+        "subtitle": "Insumos com perda de validade ou saldo descartado",
+        "empty": "Nenhum lote com perda registrada ou vencido no período."
+      }
     }
   },
   "clients": {
@@ -448,6 +553,54 @@
       "neighborhoodLabel": "Bairro",
       "cityLabel": "Cidade",
       "stateLabel": "Estado"
+    },
+    "bi": {
+      "title": "Estatísticas de Carteira e CRM",
+      "filterMonth": "Mês",
+      "filterYear": "Ano",
+      "allMonths": "Ano Completo (Consolidado)",
+      "loadError": "Não foi possível carregar as estatísticas de clientes para o período selecionado. Por favor, tente novamente.",
+      "kpi": {
+        "activeClientsTitle": "Clientes Ativos",
+        "activeClientsTooltipTitle": "Carteira de Clientes Ativos",
+        "activeClientsTooltipDesc": "Clientes cadastrados com situação ativa no sistema da cooperativa.",
+        "activeClientsTooltipRecommendation": "Mantenha os cadastros e dados de contato dos cooperados sempre atualizados.",
+        "retentionRateTitle": "Taxa de Retenção",
+        "retentionRateTooltipTitle": "Taxa de Retenção de Clientes",
+        "retentionRateTooltipDesc": "Percentual de clientes que continuam comprando da cooperativa no período.",
+        "retentionRateTooltipRecommendation": "Taxas de retenção superiores a 70% indicam alta fidelidade dos cooperados à entidade.",
+        "repurchaseRateTitle": "Taxa de Recompra",
+        "repurchaseRateTooltipTitle": "Taxa de Recompra Recorrente",
+        "repurchaseRateTooltipDesc": "Percentual de clientes compradores que realizaram dois ou mais pedidos.",
+        "repurchaseRateTooltipRecommendation": "Crie planos de suprimento continuado de insumos para incentivar pedidos recorrentes.",
+        "churnRiskTitle": "Clientes em Risco (Churn)",
+        "churnRiskTooltipTitle": "Risco de Abandono (Churn Risk)",
+        "churnRiskTooltipDesc": "Clientes recorrentes que não realizam compras há mais de 60 dias.",
+        "churnRiskTooltipRecommendation": "Acione imediatamente a equipe comercial para contato preventivo e ofertas personalizadas."
+      },
+      "clusters": {
+        "title": "Segmentação da Carteira (Matriz RFV)",
+        "subtitle": "Distribuição dos clientes por Recência, Frequência e Valor",
+        "champions": "Campeões",
+        "loyal": "Fiéis",
+        "potential": "Promissores",
+        "atRisk": "Em Risco",
+        "inactive": "Inativos",
+        "clientsCount": "{{ count }} clientes",
+        "share": "{{ percent }}% da base"
+      },
+      "table": {
+        "title": "Classificação Detalhada de Clientes (RFV)",
+        "subtitle": "Métricas individuais de compra e comportamento de cada cliente",
+        "client": "Cliente",
+        "document": "CPF / CNPJ",
+        "recency": "Última Compra",
+        "recencyDays": "{{ days }} dias atrás",
+        "frequency": "Pedidos",
+        "monetary": "Total Gasto",
+        "cluster": "Segmento RFV",
+        "empty": "Nenhum registro de cliente localizado."
+      }
     }
   },
   "employees": {

@@ -1,0 +1,184 @@
+@use "tailwind-ref" as *;
+
+:host {
+  @apply flex-1 flex flex-col min-h-0;
+}
+
+.dashboard-container {
+  @apply flex-1 flex flex-col min-h-0 overflow-y-auto box-border;
+  gap: var(--space-layout);
+}
+
+.header-container {
+  @apply flex justify-between items-center shrink-0 flex-wrap gap-4;
+}
+
+.dashboard-content {
+  @apply flex flex-col;
+  gap: var(--space-layout);
+}
+
+.clusters-card {
+  @apply flex flex-col p-5;
+  background-color: var(--bg-surface);
+  border: var(--border-width) solid var(--border-neutral);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.clusters-header {
+  @apply flex items-center justify-between mb-4 shrink-0;
+}
+
+.clusters-title {
+  @apply text-base md:text-lg font-semibold;
+  color: var(--text-main);
+}
+
+.clusters-subtitle {
+  @apply text-xs mt-0.5;
+  color: var(--text-aux);
+}
+
+.clusters-grid {
+  @apply grid gap-3 w-full;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.cluster-item {
+  @apply flex flex-col gap-1 p-3.5 rounded-lg border;
+
+  .cluster-top {
+    @apply flex items-center justify-between;
+  }
+
+  .cluster-name {
+    @apply text-sm font-bold;
+  }
+
+  .cluster-pct {
+    @apply text-xs font-semibold px-1.5 py-0.5 rounded-full;
+  }
+
+  .cluster-count {
+    @apply text-xs mt-1;
+    color: var(--text-aux);
+  }
+
+  &.badge-champions {
+    background-color: #f0fdf4;
+    border-color: #bbf7d0;
+    .cluster-name { color: #15803d; }
+    .cluster-pct { background-color: #dcfce7; color: #15803d; }
+  }
+
+  &.badge-loyal {
+    background-color: #f0f9ff;
+    border-color: #bae6fd;
+    .cluster-name { color: #0369a1; }
+    .cluster-pct { background-color: #e0f2fe; color: #0369a1; }
+  }
+
+  &.badge-potential {
+    background-color: #faf5ff;
+    border-color: #e9d5ff;
+    .cluster-name { color: #7e22ce; }
+    .cluster-pct { background-color: #f3e8ff; color: #7e22ce; }
+  }
+
+  &.badge-risk {
+    background-color: #fff7ed;
+    border-color: #fed7aa;
+    .cluster-name { color: #c2410c; }
+    .cluster-pct { background-color: #ffedd5; color: #c2410c; }
+  }
+
+  &.badge-inactive {
+    background-color: #f9fafb;
+    border-color: #e5e7eb;
+    .cluster-name { color: #6b7280; }
+    .cluster-pct { background-color: #f3f4f6; color: #4b5563; }
+  }
+}
+
+.table-card {
+  @apply flex flex-col p-5;
+  background-color: var(--bg-surface);
+  border: var(--border-width) solid var(--border-neutral);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.table-card-header {
+  @apply flex items-center justify-between mb-4 shrink-0;
+}
+
+.table-card-title {
+  @apply text-base md:text-lg font-semibold;
+  color: var(--text-main);
+}
+
+.table-card-subtitle {
+  @apply text-xs mt-0.5;
+  color: var(--text-aux);
+}
+
+.table-card-body {
+  @apply w-full;
+
+  .table-empty-msg {
+    @apply flex items-center justify-center py-8 text-sm;
+    color: var(--text-aux);
+  }
+}
+
+.table-wrapper {
+  @apply w-full overflow-x-auto;
+}
+
+.rfv-table {
+  @apply w-full text-left border-collapse;
+
+  th {
+    @apply text-[11px] font-semibold uppercase tracking-wider py-2.5 px-3 border-b;
+    color: var(--text-aux);
+    background-color: var(--bg-surface);
+    border-color: var(--border-neutral);
+  }
+
+  td {
+    @apply py-3 px-3 border-b;
+    border-color: var(--border-neutral);
+    color: var(--text-main);
+  }
+
+  tr:hover td {
+    background-color: rgba(0, 0, 0, 0.02);
+  }
+
+  .col-client { @apply min-w-[160px]; }
+  .col-doc { @apply w-36; }
+  .col-recency { @apply w-32; }
+  .col-freq { @apply w-20 text-center; }
+  .col-val { @apply w-28 text-right; }
+  .col-segment { @apply w-28 text-center; }
+
+  .cluster-pill {
+    @apply inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold;
+
+    &.badge-champions { background-color: #dcfce7; color: #15803d; }
+    &.badge-loyal { background-color: #e0f2fe; color: #0369a1; }
+    &.badge-potential { background-color: #f3e8ff; color: #7e22ce; }
+    &.badge-risk { background-color: #ffedd5; color: #c2410c; }
+    &.badge-inactive { background-color: #f3f4f6; color: #4b5563; }
+  }
+}
+
+.dashboard-feedback-card {
+  @apply p-10 flex flex-col items-center justify-center;
+  color: var(--text-aux);
+
+  .error-msg {
+    @apply text-sm;
+  }
+}

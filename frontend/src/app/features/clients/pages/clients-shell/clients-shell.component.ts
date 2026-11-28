@@ -21,7 +21,8 @@ export class ClientsShellComponent {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly tabs: SubNavTab[] = [
-    { label: 'Gestão de clientes', route: '/home/clientes/gestao' },
+    { label: 'Gestão de clientes', labelKey: 'clients.title', route: '/home/clientes/gestao' },
+    { label: 'Estatísticas', labelKey: 'sales.statisticsTab', route: '/home/clientes/estatisticas' },
   ];
 
   constructor() {

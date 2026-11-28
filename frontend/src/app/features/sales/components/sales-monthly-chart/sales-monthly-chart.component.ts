@@ -1,5 +1,6 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartData } from 'chart.js';
 import { MonthlySalesDto } from '../../models/sales-dashboard.model';
@@ -12,7 +13,7 @@ import { LoadingSpinnerComponent } from '../../../../shared/components/ui/loadin
 @Component({
   selector: 'app-sales-monthly-chart',
   standalone: true,
-  imports: [CommonModule, BaseChartDirective, LoadingSpinnerComponent],
+  imports: [CommonModule, TranslocoPipe, BaseChartDirective, LoadingSpinnerComponent],
   templateUrl: './sales-monthly-chart.component.html',
   styleUrls: ['./sales-monthly-chart.component.scss'],
 })
@@ -67,11 +68,10 @@ export class SalesMonthlyChartComponent implements OnChanges {
     datasets: [
       {
         data: [],
-        label: 'Faturamento',
         backgroundColor: '#16a34a',
         hoverBackgroundColor: '#15803d',
         borderRadius: 6,
-        barPercentage: 0.55,
+        maxBarThickness: 36,
       },
     ],
   };
@@ -91,11 +91,10 @@ export class SalesMonthlyChartComponent implements OnChanges {
       datasets: [
         {
           data,
-          label: 'Faturamento',
           backgroundColor: '#16a34a',
           hoverBackgroundColor: '#15803d',
           borderRadius: 6,
-          barPercentage: 0.55,
+          maxBarThickness: 36,
         },
       ],
     };

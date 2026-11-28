@@ -76,8 +76,6 @@ export class InputStockComponent {
     );
   };
 
-  readonly expiringDays$ = new BehaviorSubject<number>(3);
-  readonly expiredDays$ = new BehaviorSubject<number>(3);
   readonly pageIndex$ = new BehaviorSubject<number>(0);
   readonly searchTerm$ = new BehaviorSubject<string>('');
   private readonly refreshTrigger$ = new BehaviorSubject<void>(undefined);
@@ -101,13 +99,10 @@ export class InputStockComponent {
     ),
   );
 
-  readonly expiringBatches$: Observable<ExpiringBatch[]> = combineLatest([
-    this.expiringDays$,
-    this.refreshTrigger$,
-  ]).pipe(
+  readonly expiringBatches$: Observable<ExpiringBatch[]> = this.refreshTrigger$.pipe(
     tap(() => (this.loadingExpiring = true)),
-    switchMap(([days]) =>
-      this.inventoryService.getExpiringBatches(days).pipe(
+    switchMap(() =>
+      this.inventoryService.getExpiringBatches(30).pipe(
         catchError((err) => {
           console.error('Erro ao buscar lotes a vencer:', err);
           return of([]);
@@ -117,21 +112,18 @@ export class InputStockComponent {
     tap(() => (this.loadingExpiring = false)),
   );
 
-        readonly expiredBatches$: Observable<ExpiredBatch[]> = combineLatest([
-          this.expiredDays$,
-          this.refreshTrigger$,
-        ]).pipe(
-          tap(() => (this.loadingExpired = true)),
-          switchMap(([days]) =>
-            this.inventoryService.getExpiredBatches(days).pipe(
-              catchError((err) => {
-                console.error('Erro ao buscar lotes vencidos:', err);
-                return of([]);
-              }),
-            ),
-          ),
-          tap(() => (this.loadingExpired = false)),
-        );
+  readonly expiredBatches$: Observable<ExpiredBatch[]> = this.refreshTrigger$.pipe(
+    tap(() => (this.loadingExpired = true)),
+    switchMap(() =>
+      this.inventoryService.getExpiredBatches(30).pipe(
+        catchError((err) => {
+          console.error('Erro ao buscar lotes vencidos:', err);
+          return of([]);
+        }),
+      ),
+    ),
+    tap(() => (this.loadingExpired = false)),
+  );
 
   readonly pagedBatches$: Observable<Page<InputBatchTableItem>> = combineLatest([
     this.pageIndex$,
@@ -166,15 +158,7 @@ export class InputStockComponent {
     this.pageIndex$.next(page1Indexed - 1);
   }
 
-  onExpiringDaysChange(days: number): void {
-    this.expiringDays$.next(days);
-  }
-
-    onExpiredDaysChange(days: number): void {
-      this.expiredDays$.next(days);
-    }
-
-    onEditBatch(id: number): void {
+  onEditBatch(id: number): void {
       this.editingBatchId.set(id);
       this.batchForm.reset();
       this.isBatchModalOpen.set(true);

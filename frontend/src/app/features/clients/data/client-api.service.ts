@@ -4,14 +4,24 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { Page } from '../../../core/models/page.model';
 import { Client, ClientPayload, ClientSummary } from '../models/client.model';
+import { CustomerDashboardDto } from '../models/customer-dashboard.model';
 
-/** Acesso HTTP ao recurso `/clients` do backend. */
 @Injectable({ providedIn: 'root' })
 export class ClientApiService {
   private readonly http = inject(HttpClient);
   private readonly apiUrl = `${environment.apiUrl}/clients`;
 
-  /** Lista paginada (página base 0) com busca opcional por nome, CPF ou CNPJ. */
+  getCustomerDashboard(month?: number, year?: number): Observable<CustomerDashboardDto> {
+    let params = new HttpParams();
+    if (month !== undefined && month !== null && month > 0) {
+      params = params.set('month', month);
+    }
+    if (year !== undefined && year !== null) {
+      params = params.set('year', year);
+    }
+    return this.http.get<CustomerDashboardDto>(`${this.apiUrl}/dashboard`, { params });
+  }
+
   findAllPaged(page: number, size: number, searchTerm = ''): Observable<Page<ClientSummary>> {
     const params = new HttpParams({ fromObject: { page, size, ...(searchTerm ? { searchTerm } : {}) } });
     return this.http.get<Page<ClientSummary>>(this.apiUrl, { params });
@@ -29,7 +39,6 @@ export class ClientApiService {
     return this.http.put<Client>(`${this.apiUrl}/${id}`, client);
   }
 
-  /** Desativação lógica (o backend apenas altera o status). */
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }

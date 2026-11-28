@@ -1,0 +1,89 @@
+@if (!isDesktop()) {
+<app-desktop-only-notice [featureName]="'inputs.bi.title' | transloco">
+  <a appButton variant="primary" routerLink="/home/insumos/estoque">{{ 'inputs.inventoryTitle' | transloco }}</a>
+</app-desktop-only-notice>
+} @else {
+<div class="content-interface dashboard-container custom-scrollbar">
+  <header class="header-container">
+    <div>
+      <h1 class="txt-h1">{{ 'inputs.bi.title' | transloco }}</h1>
+    </div>
+
+    <app-period-filter [selectedMonth]="selectedMonth" [selectedYear]="selectedYear" [years]="years"
+      [disabled]="loading" (periodChange)="onPeriodChange($event)" />
+  </header>
+
+  @if (dashboard$ | async; as data) {
+  <section class="dashboard-content">
+    <!-- 6 KPIs de Estoque -->
+    <app-stock-bi-kpi-cards [turnoverRate]="data.turnoverRate" [coverageDays]="data.coverageDays"
+      [grossMargin]="data.grossMargin" [gmroi]="data.gmroi" [lossRate]="data.lossRate" [defaultRate]="data.defaultRate"
+      [loading]="loading"></app-stock-bi-kpi-cards>
+
+    <!-- Seção de Perdas e Lotes Vencidos / Descartados no Período -->
+    <div class="losses-grid">
+      <div class="card losses-card">
+        <div class="losses-header">
+          <div>
+            <h3 class="losses-title">{{ 'inputs.bi.lossesCard.title' | transloco }}</h3>
+            <p class="losses-subtitle">{{ 'inputs.bi.lossesCard.subtitle' | transloco }}</p>
+          </div>
+
+          <div class="losses-summary-badge">
+            <span class="badge-label">Perda Total no Período:</span>
+            <span class="badge-val">{{ data.totalLossValue | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
+          </div>
+        </div>
+
+        <div class="losses-body">
+          @if (!data.topLossBatches || data.topLossBatches.length === 0) {
+          <div class="losses-empty-msg">
+            <span>{{ 'inputs.bi.lossesCard.empty' | transloco }}</span>
+          </div>
+          } @else {
+          <div class="losses-table-wrapper custom-scrollbar">
+            <table class="losses-table">
+              <thead>
+                <tr>
+                  <th>{{ 'inputs.table.code' | transloco }}</th>
+                  <th>{{ 'inputs.table.name' | transloco }}</th>
+                  <th>{{ 'inputs.table.quantity' | transloco }}</th>
+                  <th>Preço Custo</th>
+                  <th>Total Perdido</th>
+                  <th>{{ 'inputs.table.expiration' | transloco }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of data.topLossBatches; track item.batchId) {
+                <tr>
+                  <td class="font-mono text-xs font-semibold">{{ item.batchCode }}</td>
+                  <td class="font-medium text-sm truncate max-w-[200px]" [title]="item.productName">
+                    {{ item.productName }}
+                  </td>
+                  <td class="text-xs text-red-600 font-semibold">{{ item.lossQuantity }}</td>
+                  <td class="text-xs">{{ item.costPrice | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+                  <td class="text-xs font-bold text-red-600">
+                    {{ item.totalLossValue | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                  </td>
+                  <td class="text-xs">{{ item.expirationDate | date:'dd/MM/yyyy' }}</td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+  } @else if (loading) {
+  <div class="card dashboard-feedback-card">
+    <app-loading-spinner size="lg" message="Carregando indicadores de estoque e armazém..."></app-loading-spinner>
+  </div>
+  } @else {
+  <div class="card dashboard-feedback-card">
+    <span class="error-msg">Não foi possível carregar as métricas de estoque no momento.</span>
+  </div>
+  }
+</div>
+}

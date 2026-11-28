@@ -7,5 +7,7 @@ public interface TopSellingProductProjection {
 
     Double getTotalQuantitySold();
 
+    Double getTotalRevenue();
+
     String getMeasureUnit();
 }

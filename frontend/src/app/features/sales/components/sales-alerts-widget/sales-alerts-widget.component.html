@@ -1,117 +1,31 @@
 <div class="widgets-container">
   <!-- WIDGET 1: PARCELAS A VENCER -->
-  <div class="card widget-card">
-    <div class="widget-header">
-      <div class="header-title-box">
-        <div class="icon-circle icon-upcoming">
-          <svg lucideCalendarClock class="w-4 h-4"></svg>
-        </div>
-        <h3 class="widget-title">{{ 'sales.alerts.upcomingTitle' | transloco }}</h3>
-      </div>
-      @if (alerts && alerts.upcomingCount > 0) {
-        <span class="badge-count badge-upcoming">{{ alerts.upcomingCount }}</span>
-      }
-    </div>
-
-    <div class="widget-content custom-scrollbar">
-      @if (loading) {
-        <div class="loading-state">
-          <span class="loading-text">{{ 'sales.alerts.checkingUpcoming' | transloco }}</span>
-        </div>
-      } @else if (alerts && alerts.upcomingInstallments.length > 0) {
-        <div class="installments-list">
-          @for (item of alerts.upcomingInstallments; track item.installmentId) {
-            <div class="installment-row" (click)="openInstallments.emit(item.purchaseId)">
-              <div class="row-info">
-                <span class="row-client" [title]="item.clientName">{{ item.clientName }}</span>
-                <span class="meta-tag tag-upcoming">
-                  @if (item.daysDifference === 0) {
-                    {{ 'sales.alerts.dueToday' | transloco }}
-                  } @else if (item.daysDifference === 1) {
-                    {{ 'sales.alerts.dueTomorrow' | transloco }}
-                  } @else {
-                    {{ 'sales.alerts.dueInDays' | transloco: { days: item.daysDifference } }}
-                  }
-                </span>
-              </div>
-              <div class="row-value-box">
-                <span class="row-value">{{ item.value | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
-                <svg lucideChevronRight class="w-3.5 h-3.5 icon-chevron"></svg>
-              </div>
-            </div>
-          }
-        </div>
-      } @else {
-        <div class="empty-state">
-          <svg lucideCheckCircle2 class="empty-icon"></svg>
-          <span class="empty-title">{{ 'sales.alerts.upToDateTitle' | transloco }}</span>
-          <span class="empty-subtitle">{{ 'sales.alerts.upToDateSubtitle' | transloco }}</span>
-        </div>
-      }
-    </div>
-
-    @if (alerts && alerts.upcomingInstallments.length > 0) {
-      <div class="widget-footer footer-upcoming">
-        <span class="footer-label">{{ 'sales.alerts.totalUpcoming' | transloco }}</span>
-        <span class="footer-total text-upcoming">{{ alerts.upcomingTotalValue | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
-      </div>
-    }
-  </div>
+  <app-alert-card
+    [title]="'sales.alerts.upcomingTitle' | transloco"
+    variant="upcoming"
+    [count]="alerts?.upcomingCount ?? 0"
+    [items]="upcomingItems"
+    [loading]="loading"
+    [loadingText]="'sales.alerts.checkingUpcoming' | transloco"
+    [emptyTitle]="'sales.alerts.upToDateTitle' | transloco"
+    [emptySubtitle]="'sales.alerts.upToDateSubtitle' | transloco"
+    [footerLabel]="'sales.alerts.totalUpcoming' | transloco"
+    [footerTotalText]="upcomingTotalFormatted"
+    (itemClick)="openInstallments.emit($event.id)"
+  ></app-alert-card>
 
   <!-- WIDGET 2: PARCELAS VENCIDAS -->
-  <div class="card widget-card">
-    <div class="widget-header">
-      <div class="header-title-box">
-        <div class="icon-circle icon-overdue">
-          <svg lucideAlertTriangle class="w-4 h-4"></svg>
-        </div>
-        <h3 class="widget-title">{{ 'sales.alerts.overdueTitle' | transloco }}</h3>
-      </div>
-      @if (alerts && alerts.overdueCount > 0) {
-        <span class="badge-count badge-overdue">{{ alerts.overdueCount }}</span>
-      }
-    </div>
-
-    <div class="widget-content custom-scrollbar">
-      @if (loading) {
-        <div class="loading-state">
-          <span class="loading-text">{{ 'sales.alerts.checkingOverdue' | transloco }}</span>
-        </div>
-      } @else if (alerts && alerts.overdueInstallments.length > 0) {
-        <div class="installments-list">
-          @for (item of alerts.overdueInstallments; track item.installmentId) {
-            <div class="installment-row row-overdue" (click)="openInstallments.emit(item.purchaseId)">
-              <div class="row-info">
-                <span class="row-client" [title]="item.clientName">{{ item.clientName }}</span>
-                <span class="meta-tag tag-overdue">
-                  @if (item.daysDifference === 1) {
-                    {{ 'sales.alerts.overdueOneDay' | transloco }}
-                  } @else {
-                    {{ 'sales.alerts.overdueDays' | transloco: { days: item.daysDifference } }}
-                  }
-                </span>
-              </div>
-              <div class="row-value-box">
-                <span class="row-value text-overdue">{{ item.value | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
-                <svg lucideChevronRight class="w-3.5 h-3.5 icon-chevron"></svg>
-              </div>
-            </div>
-          }
-        </div>
-      } @else {
-        <div class="empty-state">
-          <svg lucideCheckCircle2 class="empty-icon"></svg>
-          <span class="empty-title">{{ 'sales.alerts.noOverdueTitle' | transloco }}</span>
-          <span class="empty-subtitle">{{ 'sales.alerts.noOverdueSubtitle' | transloco }}</span>
-        </div>
-      }
-    </div>
-
-    @if (alerts && alerts.overdueInstallments.length > 0) {
-      <div class="widget-footer footer-overdue">
-        <span class="footer-label">{{ 'sales.alerts.totalOverdue' | transloco }}</span>
-        <span class="footer-total text-overdue">{{ alerts.overdueTotalValue | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
-      </div>
-    }
-  </div>
+  <app-alert-card
+    [title]="'sales.alerts.overdueTitle' | transloco"
+    variant="overdue"
+    [count]="alerts?.overdueCount ?? 0"
+    [items]="overdueItems"
+    [loading]="loading"
+    [loadingText]="'sales.alerts.checkingOverdue' | transloco"
+    [emptyTitle]="'sales.alerts.noOverdueTitle' | transloco"
+    [emptySubtitle]="'sales.alerts.noOverdueSubtitle' | transloco"
+    [footerLabel]="'sales.alerts.totalOverdue' | transloco"
+    [footerTotalText]="overdueTotalFormatted"
+    (itemClick)="openInstallments.emit($event.id)"
+  ></app-alert-card>
 </div>

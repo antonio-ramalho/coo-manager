@@ -1,0 +1,25 @@
+<div class="tooltip-container">
+  <button type="button" class="tooltip-trigger-btn" (click)="toggle()" (focus)="show()" (blur)="hide()"
+    (mouseenter)="show()" (mouseleave)="hide()" cdkOverlayOrigin #trigger="cdkOverlayOrigin" [attr.aria-label]="title"
+    tabindex="0">
+    <svg lucideInfo class="trigger-icon"></svg>
+  </button>
+
+  <ng-template cdkConnectedOverlay [cdkConnectedOverlayOrigin]="trigger" [cdkConnectedOverlayOpen]="isVisible()"
+    (overlayOutsideClick)="hide()" [cdkConnectedOverlayPositions]="overlayPositions">
+    <div class="popover-card" role="tooltip" (mouseenter)="show()" (mouseleave)="hide()">
+      <div class="popover-header">
+        <svg lucideInfo class="popover-header-icon"></svg>
+        <span class="popover-title truncate" [title]="title">{{ title }}</span>
+      </div>
+
+      <p class="popover-desc">{{ description }}</p>
+
+      @if (tipOrRecommendation) {
+      <div class="popover-tip-box">
+        <span class="tip-text">{{ tipOrRecommendation }}</span>
+      </div>
+      }
+    </div>
+  </ng-template>
+</div>

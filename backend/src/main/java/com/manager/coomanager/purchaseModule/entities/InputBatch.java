@@ -55,6 +55,10 @@ public class InputBatch extends TenantEntity implements Serializable {
     @AttributeOverride(name = "amount", column = @Column(name = "current_quantity"))
     private Quantity currentQuantity;
 
+    @Embedded
+    @AttributeOverride(name = "value", column = @Column(name = "cost_price"))
+    private com.manager.coomanager.shared.domain.valueobjects.Price costPrice;
+
     @Column(length = 50)
     private String batchCode;
 
@@ -64,13 +68,14 @@ public class InputBatch extends TenantEntity implements Serializable {
     private List<InputPurchaseItem> inputPurchaseItems;
 
     public InputBatch(String batchCode, Quantity currentQuantity, InputProduct inputProduct,
-            Quantity originalQuantity, ExpirationDate expirationDate) {
+            Quantity originalQuantity, ExpirationDate expirationDate, com.manager.coomanager.shared.domain.valueobjects.Price costPrice) {
         super();
         this.batchCode = batchCode;
         this.currentQuantity = currentQuantity;
         this.inputProduct = inputProduct;
         this.originalQuantity = originalQuantity;
         this.expirationDate = expirationDate;
+        this.costPrice = costPrice;
         this.entryDate = LocalDate.now();
         this.uuid = UUID.randomUUID();
         if (this.getCooperativeId() == null && inputProduct != null && inputProduct.getCooperativeId() != null) {
@@ -79,9 +84,26 @@ public class InputBatch extends TenantEntity implements Serializable {
         updateStatusByStock();
     }
 
+    public InputBatch(String batchCode, Quantity currentQuantity, InputProduct inputProduct,
+            Quantity originalQuantity, ExpirationDate expirationDate) {
+        this(batchCode, currentQuantity, inputProduct, originalQuantity, expirationDate,
+                inputProduct != null ? inputProduct.getProductPrice() : null);
+    }
+
     public InputBatch(Quantity currentQuantity, InputProduct inputProduct,
             Quantity originalQuantity, ExpirationDate expirationDate) {
-        this(null, currentQuantity, inputProduct, originalQuantity, expirationDate);
+        this(null, currentQuantity, inputProduct, originalQuantity, expirationDate,
+                inputProduct != null ? inputProduct.getProductPrice() : null);
+    }
+
+    public com.manager.coomanager.shared.domain.valueobjects.Price resolveCostPrice() {
+        if (this.costPrice != null && this.costPrice.getValue() != null) {
+            return this.costPrice;
+        }
+        if (this.inputProduct != null && this.inputProduct.getProductPrice() != null) {
+            return this.inputProduct.getProductPrice();
+        }
+        return new com.manager.coomanager.shared.domain.valueobjects.Price(BigDecimal.ZERO);
     }
 
     public void updateExpirationDate(@NonNull ExpirationDate newDate) {

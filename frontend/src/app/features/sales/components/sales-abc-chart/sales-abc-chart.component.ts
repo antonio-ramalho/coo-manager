@@ -1,19 +1,26 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, CurrencyPipe } from '@angular/common';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartData } from 'chart.js';
-import { TopSellingProductDto } from '../../models/sales-dashboard.model';
+import { TopSellingProductDto, TopClientDto } from '../../models/sales-dashboard.model';
 import { MeasureUnitPipe } from '../../../../shared/pipes/products/measure-unit.pipe';
 import { LoadingSpinnerComponent } from '../../../../shared/components/ui/loading-spinner/loading-spinner.component';
 
 /**
- * Dumb Component que renderiza o gráfico de Rosca (Doughnut) da Curva ABC
- * exibindo os insumos com maior giro e volume de vendas.
+ * Dumb Component que renderiza a análise da Curva ABC tanto para Insumos quanto para Clientes,
+ * com gráfico de Rosca (Doughnut) e ranking de representatividade.
  */
 @Component({
   selector: 'app-sales-abc-chart',
   standalone: true,
-  imports: [CommonModule, BaseChartDirective, LoadingSpinnerComponent],
+  imports: [
+    CommonModule,
+    CurrencyPipe,
+    TranslocoPipe,
+    BaseChartDirective,
+    LoadingSpinnerComponent,
+  ],
   templateUrl: './sales-abc-chart.component.html',
   styleUrls: ['./sales-abc-chart.component.scss'],
 })
@@ -21,7 +28,10 @@ export class SalesAbcChartComponent implements OnChanges {
   private readonly measureUnitPipe = new MeasureUnitPipe();
 
   @Input() products: TopSellingProductDto[] = [];
+  @Input() clients: TopClientDto[] = [];
   @Input() loading = false;
+
+  activeTab: 'products' | 'clients' = 'products';
 
   readonly chartType: 'doughnut' = 'doughnut';
 
@@ -33,8 +43,8 @@ export class SalesAbcChartComponent implements OnChanges {
         position: 'bottom',
         labels: {
           boxWidth: 12,
-          padding: 14,
-          font: { family: "'Roboto', sans-serif", size: 12 },
+          padding: 12,
+          font: { family: "'Roboto', sans-serif", size: 11 },
           color: '#374151',
         },
       },
@@ -49,7 +59,8 @@ export class SalesAbcChartComponent implements OnChanges {
               ? this.measureUnitPipe.transform(item.measureUnit)
               : '';
             const unitSuffix = translatedUnit ? ` ${translatedUnit}` : '';
-            return ` ${context.label}: ${context.raw}${unitSuffix}`;
+            const abcTag = item?.abcClass ? ` [Classe ${item.abcClass}]` : '';
+            return ` ${context.label}: ${context.raw}${unitSuffix}${abcTag}`;
           },
         },
       },
@@ -74,6 +85,10 @@ export class SalesAbcChartComponent implements OnChanges {
     if (changes['products']) {
       this.updateChartData();
     }
+  }
+
+  setTab(tab: 'products' | 'clients'): void {
+    this.activeTab = tab;
   }
 
   private updateChartData(): void {

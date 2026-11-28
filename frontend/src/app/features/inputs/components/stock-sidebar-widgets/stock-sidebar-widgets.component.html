@@ -1,71 +1,29 @@
 <div class="widgets-container">
-  <div class="card widget-card">
-    <div class="widget-header">
-      <h3 class="widget-title">{{ 'inputs.widgets.expiringTitle' | transloco }}</h3>
-      <div class="filter-pills">
-        @for (opt of periodFilterOptions; track opt.value) {
-        <button type="button" class="pill-btn" [class.active]="selectedExpiringDays === opt.value"
-          (click)="onSelectExpiringDays(opt.value)">
-          {{ opt.label }}
-        </button>
-        }
-      </div>
-    </div>
+  <!-- WIDGET 1: LOTES A VENCER -->
+  <app-alert-card
+    [title]="'inputs.widgets.expiringTitle' | transloco"
+    variant="upcoming"
+    [count]="expiringBatches.length"
+    [items]="expiringItems"
+    [loading]="loadingExpiring"
+    [loadingText]="'inputs.widgets.updating' | transloco"
+    [emptyTitle]="'inputs.widgets.noExpiring' | transloco"
+    [footerLabel]="'inputs.widgets.totalExpiring' | transloco"
+    [footerTotalText]="'inputs.widgets.batchesCount' | transloco: { count: expiringBatches.length }"
+    (itemClick)="selectBatch.emit($event.id)"
+  ></app-alert-card>
 
-    <div class="widget-content custom-scrollbar">
-      @if (loadingExpiring) {
-      <div class="loading-state">
-        <app-loading-spinner size="sm" [message]="'inputs.widgets.updating' | transloco"></app-loading-spinner>
-      </div>
-      } @else if (!expiringBatches || expiringBatches.length === 0) {
-      <div class="empty-state">
-        <span>{{ 'inputs.widgets.noExpiring' | transloco }}</span>
-      </div>
-      } @else {
-      <ul class="widget-list">
-        @for (batch of expiringBatches; track batch.batchId) {
-        <li class="widget-list-item">
-          <span class="item-name truncate" [title]="batch.productName">{{ batch.productName }}</span>
-          <span class="item-value">{{ batch.expirationDate | date:'dd/MM/yyyy' }}</span>
-        </li>
-        }
-      </ul>
-      }
-    </div>
-  </div>
-
-  <div class="card widget-card">
-    <div class="widget-header">
-      <h3 class="widget-title">{{ 'inputs.widgets.expiredTitle' | transloco }}</h3>
-      <div class="filter-pills">
-          @for (opt of periodFilterOptions; track opt.value) {
-          <button type="button" class="pill-btn" [class.active]="selectedExpiredDays === opt.value"
-            (click)="onSelectExpiredDays(opt.value)">
-            {{ opt.label }}
-          </button>
-          }
-      </div>
-    </div>
-
-    <div class="widget-content custom-scrollbar">
-      @if (loadingExpired) {
-      <div class="loading-state">
-        <app-loading-spinner size="sm" [message]="'inputs.widgets.updating' | transloco"></app-loading-spinner>
-      </div>
-      } @else if (!expiredBatches || expiredBatches.length === 0) {
-      <div class="empty-state">
-        <span>{{ 'inputs.widgets.noExpired' | transloco }}</span>
-      </div>
-      } @else {
-      <ul class="widget-list">
-        @for (batch of expiredBatches; track batch.batchId) {
-        <li class="widget-list-item">
-          <span class="item-name truncate" [title]="batch.productName">{{ batch.productName }}</span>
-          <span class="item-value">{{ batch.expirationDate | date:'dd/MM/yyyy' }}</span>
-        </li>
-        }
-      </ul>
-      }
-    </div>
-  </div>
+  <!-- WIDGET 2: LOTES VENCIDOS -->
+  <app-alert-card
+    [title]="'inputs.widgets.expiredTitle' | transloco"
+    variant="overdue"
+    [count]="expiredBatches.length"
+    [items]="expiredItems"
+    [loading]="loadingExpired"
+    [loadingText]="'inputs.widgets.updating' | transloco"
+    [emptyTitle]="'inputs.widgets.noExpired' | transloco"
+    [footerLabel]="'inputs.widgets.totalExpired' | transloco"
+    [footerTotalText]="'inputs.widgets.batchesCount' | transloco: { count: expiredBatches.length }"
+    (itemClick)="selectBatch.emit($event.id)"
+  ></app-alert-card>
 </div>

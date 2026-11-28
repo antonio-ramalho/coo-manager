@@ -7,6 +7,7 @@ import {
   ExpiringBatch,
   InventoryDashboard,
 } from '../models/inventory-dashboard.model';
+import { StockBiDashboardDto } from '../models/stock-bi-dashboard.model';
 
 @Injectable({ providedIn: 'root' })
 export class InventoryApiService {
@@ -15,6 +16,17 @@ export class InventoryApiService {
 
   getDashboardSummary(): Observable<InventoryDashboard> {
     return this.http.get<InventoryDashboard>(this.baseUrl);
+  }
+
+  getStockBiDashboard(month?: number, year?: number): Observable<StockBiDashboardDto> {
+    let params = new HttpParams();
+    if (month !== undefined && month !== null && month > 0) {
+      params = params.set('month', month);
+    }
+    if (year !== undefined && year !== null) {
+      params = params.set('year', year);
+    }
+    return this.http.get<StockBiDashboardDto>(`${this.baseUrl}/bi`, { params });
   }
 
   getExpiringBatches(days: number): Observable<ExpiringBatch[]> {

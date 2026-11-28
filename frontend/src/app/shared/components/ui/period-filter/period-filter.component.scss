@@ -1,0 +1,46 @@
+@use "tailwind-ref" as *;
+
+.filter-controls {
+  @apply flex items-center gap-3 flex-wrap p-1.5 rounded-lg border;
+  background-color: var(--bg-surface);
+  border-color: var(--border-neutral);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+}
+
+.filter-icon-box {
+  @apply flex items-center justify-center pl-2 text-[var(--primary-base)] shrink-0;
+
+  .filter-icon {
+    @apply w-4 h-4;
+  }
+}
+
+.filter-group {
+  @apply flex items-center gap-2;
+}
+
+.filter-label {
+  @apply text-xs font-semibold select-none;
+  color: var(--text-aux);
+}
+
+.filter-select {
+  @apply px-3 py-1.5 text-xs font-medium rounded-md border outline-none transition-colors duration-150 cursor-pointer;
+  background-color: var(--bg-surface);
+  border-color: var(--border-neutral);
+  color: var(--text-main);
+
+  &:hover:not(:disabled) {
+    border-color: var(--primary-base);
+  }
+
+  &:focus {
+    border-color: var(--primary-base);
+    box-shadow: 0 0 0 2px var(--primary-light);
+  }
+
+  &:disabled {
+    @apply opacity-60 cursor-not-allowed;
+    background-color: var(--bg-app);
+  }
+}

@@ -4,6 +4,7 @@ import com.manager.coomanager.purchaseModule.dto.dashboard.ExpiredBatchDto;
 import com.manager.coomanager.purchaseModule.dto.dashboard.ExpiringBatchDto;
 import com.manager.coomanager.purchaseModule.dto.dashboard.InventoryDashboardDto;
 import com.manager.coomanager.purchaseModule.dto.dashboard.SalesDashboardDto;
+import com.manager.coomanager.purchaseModule.dto.dashboard.StockBiDashboardDto;
 import com.manager.coomanager.purchaseModule.services.interfaces.InventoryDashboardService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -48,8 +49,19 @@ public class InventoryDashboardResource {
 
     @GetMapping(value = "/sales")
     @PreAuthorize("hasAuthority('SALES_READ')")
-    public ResponseEntity<SalesDashboardDto> getSalesDashboard() {
-        SalesDashboardDto dto = dashboardService.getSalesDashboard();
+    public ResponseEntity<SalesDashboardDto> getSalesDashboard(
+            @RequestParam(required = false) Integer month,
+            @RequestParam(required = false) Integer year) {
+        SalesDashboardDto dto = dashboardService.getSalesDashboard(month, year);
+        return ResponseEntity.ok(dto);
+    }
+
+    @GetMapping(value = "/bi")
+    @PreAuthorize("hasAuthority('INPUT_READ')")
+    public ResponseEntity<StockBiDashboardDto> getStockBiDashboard(
+            @RequestParam(required = false) Integer month,
+            @RequestParam(required = false) Integer year) {
+        StockBiDashboardDto dto = dashboardService.getStockBiDashboard(month, year);
         return ResponseEntity.ok(dto);
     }
 }

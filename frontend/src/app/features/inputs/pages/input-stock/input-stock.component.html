@@ -27,11 +27,13 @@
     </section>
 
     <aside class="sidebar-column custom-scrollbar">
-      <app-stock-sidebar-widgets [expiringBatches]="(expiringBatches$ | async) ?? []"
-        [expiredBatches]="(expiredBatches$ | async) ?? []" [selectedExpiringDays]="(expiringDays$ | async) ?? 3"
-        [selectedExpiredDays]="(expiredDays$ | async) ?? 3" [loadingExpiring]="loadingExpiring"
-        [loadingExpired]="loadingExpired" (expiringDaysChange)="onExpiringDaysChange($event)"
-        (expiredDaysChange)="onExpiredDaysChange($event)"></app-stock-sidebar-widgets>
+      <app-stock-sidebar-widgets
+        [expiringBatches]="(expiringBatches$ | async) ?? []"
+        [expiredBatches]="(expiredBatches$ | async) ?? []"
+        [loadingExpiring]="loadingExpiring"
+        [loadingExpired]="loadingExpired"
+        (selectBatch)="onEditBatch($event)"
+      ></app-stock-sidebar-widgets>
     </aside>
   </div>
 </div>

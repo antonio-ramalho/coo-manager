@@ -1,0 +1,35 @@
+<div class="card kpi-card">
+  <!-- Wrapper do Ícone -->
+  <div class="icon-wrapper" [ngClass]="'icon-' + iconVariant">
+    <ng-content select="[kpi-icon]"></ng-content>
+  </div>
+
+  <!-- Conteúdo da Métrica -->
+  <div class="kpi-content">
+    <div class="kpi-title-row">
+      <span class="kpi-title" [title]="title">{{ title }}</span>
+
+      @if (tooltip) {
+        <app-metric-tooltip
+          [title]="tooltip.title"
+          [description]="tooltip.description"
+          [recommendation]="tooltip.recommendation"
+        ></app-metric-tooltip>
+      }
+    </div>
+
+    <!-- Valor Principal -->
+    <div class="kpi-main-value">
+      @if (loading) {
+        <span class="loading-placeholder">{{ loadingText }}</span>
+      } @else {
+        <ng-content select="[kpi-value]">
+          <span>{{ value }}</span>
+        </ng-content>
+      }
+    </div>
+
+    <!-- Comparativos adicionais (ex.: MoM/YoY) -->
+    <ng-content select="[kpi-extra]"></ng-content>
+  </div>
+</div>

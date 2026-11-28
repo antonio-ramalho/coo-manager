@@ -1,0 +1,47 @@
+<div class="kpi-grid">
+  <!-- Card 1: Clientes Ativos -->
+  <app-kpi-card [title]="'clients.bi.kpi.activeClientsTitle' | transloco" [loading]="loading"
+    [loadingText]="'sales.bi.kpi.calculating' | transloco" iconVariant="active" [tooltip]="{
+      title: 'clients.bi.kpi.activeClientsTooltipTitle' | transloco,
+      description: 'clients.bi.kpi.activeClientsTooltipDesc' | transloco,
+      recommendation: 'clients.bi.kpi.activeClientsTooltipRecommendation' | transloco
+    }">
+    <svg kpi-icon lucideUsers></svg>
+    <span kpi-value>{{ activeClients | number:'1.0-0':'pt-BR' }}</span>
+  </app-kpi-card>
+
+  <!-- Card 2: Taxa de Retenção -->
+  <app-kpi-card [title]="'clients.bi.kpi.retentionRateTitle' | transloco" [loading]="loading"
+    [loadingText]="'sales.bi.kpi.calculating' | transloco" iconVariant="retention" [tooltip]="{
+      title: 'clients.bi.kpi.retentionRateTooltipTitle' | transloco,
+      description: 'clients.bi.kpi.retentionRateTooltipDesc' | transloco,
+      recommendation: 'clients.bi.kpi.retentionRateTooltipRecommendation' | transloco
+    }">
+    <svg kpi-icon lucideUserCheck></svg>
+    <span kpi-value>{{ retentionRate | number:'1.1-1':'pt-BR' }}%</span>
+  </app-kpi-card>
+
+  <!-- Card 3: Taxa de Recompra -->
+  <app-kpi-card [title]="'clients.bi.kpi.repurchaseRateTitle' | transloco" [loading]="loading"
+    [loadingText]="'sales.bi.kpi.calculating' | transloco" iconVariant="repurchase" [tooltip]="{
+      title: 'clients.bi.kpi.repurchaseRateTooltipTitle' | transloco,
+      description: 'clients.bi.kpi.repurchaseRateTooltipDesc' | transloco,
+      recommendation: 'clients.bi.kpi.repurchaseRateTooltipRecommendation' | transloco
+    }">
+    <svg kpi-icon lucideRepeat></svg>
+    <span kpi-value>{{ repurchaseRate | number:'1.1-1':'pt-BR' }}%</span>
+  </app-kpi-card>
+
+  <!-- Card 4: Clientes em Risco de Churn -->
+  <app-kpi-card [title]="'clients.bi.kpi.churnRiskTitle' | transloco" [loading]="loading"
+    [loadingText]="'sales.bi.kpi.calculating' | transloco" iconVariant="churn" [tooltip]="{
+      title: 'clients.bi.kpi.churnRiskTooltipTitle' | transloco,
+      description: 'clients.bi.kpi.churnRiskTooltipDesc' | transloco,
+      recommendation: 'clients.bi.kpi.churnRiskTooltipRecommendation' | transloco
+    }">
+    <svg kpi-icon lucideUserX></svg>
+    <span kpi-value [class.text-amber-600]="churnRiskCount > 0">
+      {{ churnRiskCount | number:'1.0-0':'pt-BR' }}
+    </span>
+  </app-kpi-card>
+</div>

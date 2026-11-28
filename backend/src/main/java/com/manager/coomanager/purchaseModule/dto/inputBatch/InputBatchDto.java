@@ -12,7 +12,8 @@ public record InputBatchDto(
         Double currentQuantity,
         LocalDate entryDate,
         LocalDate expirationDate,
-        String status
+        String status,
+        Double costPrice
 ) {
     public InputBatchDto(InputBatch entity) {
         this(
@@ -24,7 +25,10 @@ public record InputBatchDto(
                 entity.getCurrentQuantity() != null ? entity.getCurrentQuantity().getAmount().doubleValue() : 0.0,
                 entity.getEntryDate(),
                 entity.getExpirationDate() != null ? entity.getExpirationDate().getValue() : null,
-                entity.getProductStatus() != null ? entity.getProductStatus().name() : ""
+                entity.getProductStatus() != null ? entity.getProductStatus().name() : "",
+                entity.resolveCostPrice() != null && entity.resolveCostPrice().getValue() != null
+                        ? entity.resolveCostPrice().getValue().doubleValue()
+                        : 0.0
         );
     }
 }

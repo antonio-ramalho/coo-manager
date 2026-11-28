@@ -6,9 +6,14 @@ public record InputBatchInsertDto(
         String batchCode,
         Long inputProductId,
         Double quantityValue,
-        LocalDate expirationDate
+        LocalDate expirationDate,
+        Double costPrice
 ) {
     public InputBatchInsertDto(Long inputProductId, Double quantityValue, LocalDate expirationDate) {
-        this(null, inputProductId, quantityValue, expirationDate);
+        this(null, inputProductId, quantityValue, expirationDate, null);
+    }
+
+    public InputBatchInsertDto(String batchCode, Long inputProductId, Double quantityValue, LocalDate expirationDate) {
+        this(batchCode, inputProductId, quantityValue, expirationDate, null);
     }
 }

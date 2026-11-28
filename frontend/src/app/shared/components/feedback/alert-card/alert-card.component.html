@@ -1,0 +1,90 @@
+<div class="card widget-card">
+  <div class="widget-header">
+    <div class="header-title-box">
+      <div
+        class="icon-circle"
+        [class.icon-upcoming]="variant === 'upcoming'"
+        [class.icon-overdue]="variant === 'overdue'"
+      >
+        @if (variant === 'upcoming') {
+          <svg lucideCalendarClock class="w-4 h-4"></svg>
+        } @else {
+          <svg lucideAlertTriangle class="w-4 h-4"></svg>
+        }
+      </div>
+      <h3 class="widget-title truncate" [title]="title">{{ title }}</h3>
+    </div>
+    @if (count > 0) {
+      <span
+        class="badge-count"
+        [class.badge-upcoming]="variant === 'upcoming'"
+        [class.badge-overdue]="variant === 'overdue'"
+      >
+        {{ count }}
+      </span>
+    }
+  </div>
+
+  <div class="widget-content custom-scrollbar">
+    @if (loading) {
+      <div class="loading-state">
+        <span class="loading-text">{{ loadingText }}</span>
+      </div>
+    } @else if (items && items.length > 0) {
+      <div class="installments-list">
+        @for (item of items; track item.id) {
+          <div
+            class="installment-row"
+            [class.row-overdue]="item.tagVariant === 'overdue' || (!item.tagVariant && variant === 'overdue')"
+            (click)="itemClick.emit(item)"
+          >
+            <div class="row-info">
+              <span class="row-client truncate" [title]="item.primaryText">{{ item.primaryText }}</span>
+              <span
+                class="meta-tag truncate"
+                [class.tag-upcoming]="item.tagVariant === 'upcoming' || (!item.tagVariant && variant === 'upcoming')"
+                [class.tag-overdue]="item.tagVariant === 'overdue' || (!item.tagVariant && variant === 'overdue')"
+              >
+                {{ item.tagText }}
+              </span>
+            </div>
+            <div class="row-value-box">
+              <span
+                class="row-value"
+                [class.text-overdue]="item.isAlertValue || (variant === 'overdue' && item.isAlertValue !== false)"
+              >
+                {{ item.valueText }}
+              </span>
+              <svg lucideChevronRight class="w-3.5 h-3.5 icon-chevron"></svg>
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <svg lucideCheckCircle2 class="empty-icon"></svg>
+        <span class="empty-title">{{ emptyTitle }}</span>
+        @if (emptySubtitle) {
+          <span class="empty-subtitle">{{ emptySubtitle }}</span>
+        }
+      </div>
+    }
+  </div>
+
+  @if (footerLabel && footerTotalText && items && items.length > 0) {
+    <div
+      class="widget-footer"
+      [class.footer-upcoming]="(footerVariant || variant) === 'upcoming'"
+      [class.footer-overdue]="(footerVariant || variant) === 'overdue'"
+    >
+      <span class="footer-label">{{ footerLabel }}</span>
+      <span
+        class="footer-total"
+        [class.text-upcoming]="(footerVariant || variant) === 'upcoming'"
+        [class.text-overdue]="(footerVariant || variant) === 'overdue'"
+      >
+        {{ footerTotalText }}
+      </span>
+    </div>
+  }
+</div>

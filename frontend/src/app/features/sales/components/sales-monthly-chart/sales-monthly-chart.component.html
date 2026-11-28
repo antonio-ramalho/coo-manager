@@ -1,8 +1,8 @@
 <div class="card chart-card">
   <div class="chart-header">
     <div>
-      <h3 class="chart-title">Volume de Vendas Mensal</h3>
-      <p class="chart-subtitle">Evolução do faturamento nos últimos meses</p>
+      <h3 class="chart-title">{{ 'sales.bi.monthlySales.title' | transloco }}</h3>
+      <p class="chart-subtitle">{{ 'sales.bi.monthlySales.subtitle' | transloco }}</p>
     </div>
   </div>
 
@@ -11,14 +11,14 @@
       <div class="chart-state-msg">
         <app-loading-spinner size="md" message="Carregando dados de vendas mensais..."></app-loading-spinner>
       </div>
-      } @else if (!monthlySales || monthlySales.length === 0) {
+    } @else if (!monthlySales || monthlySales.length === 0) {
       <div class="chart-state-msg">
         <span>Nenhum histórico de vendas registrado no período.</span>
       </div>
-      } @else {
+    } @else {
       <div class="canvas-wrapper">
         <canvas baseChart [data]="chartData" [type]="chartType" [options]="chartOptions"></canvas>
       </div>
-      }
-    </div>
+    }
   </div>
+</div>

@@ -43,8 +43,11 @@ export class SalesApiService {
     return this.finalHttp.post<SalesDto>(this.purchaseUrl, dto);
   }
 
-  getSalesDashboard(): Observable<SalesDashboardDto> {
-    return this.finalHttp.get<SalesDashboardDto>(this.dashboardUrl);
+  getSalesDashboard(month?: number, year?: number): Observable<SalesDashboardDto> {
+    let params = new HttpParams();
+    if (month) params = params.set('month', month);
+    if (year) params = params.set('year', year);
+    return this.finalHttp.get<SalesDashboardDto>(this.dashboardUrl, { params });
   }
 
   getSaleById(id: number): Observable<SalesDto> {

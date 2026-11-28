@@ -11,6 +11,7 @@ public record InputBatchTableDto(
                 LocalDate expirationDate,
                 Double currentQuantity,
                 Double unitPrice,
+                Double costPrice,
                 String measureUnit,
                 String status,
                 String statusDescription) {
@@ -26,6 +27,9 @@ public record InputBatchTableDto(
                                                 : 0.0,
                                 entity.getInputProduct() != null && entity.getInputProduct().getProductPrice() != null
                                                 ? entity.getInputProduct().getProductPrice().getValue().doubleValue()
+                                                : 0.0,
+                                entity.resolveCostPrice() != null && entity.resolveCostPrice().getValue() != null
+                                                ? entity.resolveCostPrice().getValue().doubleValue()
                                                 : 0.0,
                                 entity.getInputProduct() != null && entity.getInputProduct().getMeasureUnit() != null
                                                 ? entity.getInputProduct().getMeasureUnit().name()

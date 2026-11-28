@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { ClientsShellComponent } from './pages/clients-shell/clients-shell.component';
 import { ClientsManagementComponent } from './pages/clients-management/clients-management.component';
-import { ClientFormComponent } from './pages/client-form/client-form.component';
+import { ClientsDashboardComponent } from './pages/clients-dashboard/clients-dashboard.component';
 import { permissionGuard } from '../../core/guards/permission.guard';
 import { Permission } from '../../shared/enums/permission.enum';
 
@@ -26,6 +26,12 @@ export const CLIENTS_ROUTES: Routes = [
         path: 'editar/:id',
         redirectTo: '/clientes/editar/:id',
         pathMatch: 'full',
+      },
+      {
+        path: 'estatisticas',
+        component: ClientsDashboardComponent,
+        canActivate: [permissionGuard],
+        data: { permission: Permission.CLIENT_READ },
       },
     ],
   },

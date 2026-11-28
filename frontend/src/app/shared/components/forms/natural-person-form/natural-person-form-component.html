@@ -34,7 +34,7 @@
       formControlName="gender"
       [class.input-error]="group.get('gender')?.invalid && group.get('gender')?.touched"
     >
-      <option value="" disabled selected>{{ 'common.person.selectGender' | transloco }}</option>
+      <option value="">{{ 'common.person.selectGender' | transloco }}</option>
       @for (gender of genderOptions; track gender) {
         <option [value]="gender">
           {{ gender | genderLabel }}

@@ -2,12 +2,12 @@
 
 :host {
   @apply block w-full;
-  min-height: 420px;
+  min-height: 440px;
 }
 
 .cart-container {
   @apply flex flex-col w-full shadow-xs overflow-visible border;
-  min-height: 420px;
+  min-height: 440px;
   background-color: var(--bg-surface);
   border-color: var(--border-neutral);
   border-radius: var(--radius-card);

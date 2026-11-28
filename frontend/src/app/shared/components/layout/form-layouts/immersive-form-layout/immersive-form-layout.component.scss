@@ -1,0 +1,191 @@
+@use "tailwind-ref";
+
+:host {
+  @apply block w-full h-full min-h-screen;
+}
+
+.immersive-layout-root {
+  @apply min-h-screen flex flex-col w-full;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+}
+
+.immersive-topbar {
+  @apply sticky top-0 z-30 border-b shrink-0;
+  background-color: var(--bg-surface);
+  border-color: var(--border-neutral);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.topbar-inner {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4;
+}
+
+.topbar-brand {
+  @apply flex items-center gap-3 sm:gap-4 min-w-0;
+}
+
+.btn-back {
+  @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-semibold border transition-all cursor-pointer;
+  background-color: var(--bg-surface);
+  border-color: var(--border-neutral);
+  color: var(--text-main);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  &:hover {
+    border-color: var(--primary-base);
+    color: var(--primary-base);
+    background-color: var(--bg-surface-hover);
+  }
+}
+
+.back-icon {
+  @apply w-4 h-4;
+}
+
+.brand-divider {
+  @apply h-6 w-px shrink-0;
+  background-color: var(--border-neutral);
+}
+
+.brand-info {
+  @apply flex flex-col min-w-0;
+}
+
+.brand-title {
+  @apply text-sm font-bold tracking-tight leading-none;
+  color: var(--text-main);
+}
+
+.brand-subtitle {
+  @apply text-[11px] font-medium leading-tight mt-0.5 truncate max-w-[200px] sm:max-w-md;
+  color: var(--text-aux);
+}
+
+.topbar-user {
+  @apply flex items-center gap-3 shrink-0;
+}
+
+.user-chip {
+  @apply flex flex-col items-end;
+}
+
+.chip-name {
+  @apply text-sm font-bold leading-tight;
+  color: var(--text-main);
+}
+
+.chip-coop {
+  @apply text-xs leading-tight mt-0.5;
+  color: var(--text-aux);
+}
+
+.immersive-main {
+  @apply flex-1 min-h-0 overflow-y-auto py-6 sm:py-8;
+}
+
+.immersive-container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-6;
+}
+
+/* Stepper Track */
+.stepper-section {
+  @apply w-full p-4 sm:p-5 rounded-[var(--radius-card)] border;
+  background-color: var(--bg-surface);
+  border-color: var(--border-neutral);
+}
+
+.stepper-track {
+  @apply grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-2;
+}
+
+.step-item {
+  @apply flex items-center gap-3 relative py-1;
+
+  .step-badge {
+    @apply w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-colors border;
+    background-color: var(--bg-surface-hover);
+    border-color: var(--border-neutral);
+    color: var(--text-aux);
+  }
+
+  .step-text-group {
+    @apply flex flex-col min-w-0 flex-1;
+
+    .step-index {
+      @apply text-[11px] font-semibold uppercase tracking-wider;
+      color: var(--text-aux);
+    }
+
+    .step-label {
+      @apply text-sm font-semibold truncate;
+      color: var(--text-main);
+    }
+  }
+
+  .step-connector {
+    @apply hidden md:block h-0.5 flex-1 mx-2;
+    background-color: var(--border-neutral);
+
+    &.connector-active {
+      background-color: var(--primary-base);
+    }
+  }
+
+  &.step-active {
+    .step-badge {
+      background-color: var(--primary-base);
+      border-color: var(--primary-base);
+      color: #ffffff;
+    }
+
+    .step-text-group {
+      .step-index {
+        color: var(--primary-base);
+      }
+
+      .step-label {
+        color: var(--primary-base);
+      }
+    }
+  }
+
+  &.step-completed {
+    .step-badge {
+      background-color: var(--primary-light);
+      border-color: var(--primary-base);
+      color: var(--primary-base);
+    }
+
+    .step-text-group .step-label {
+      color: var(--text-main);
+    }
+  }
+}
+
+/* Card Unificado */
+.card-unified-wrapper {
+  @apply w-full rounded-[var(--radius-card)] border flex flex-col justify-between overflow-hidden;
+  background-color: var(--bg-surface);
+  border-color: var(--border-neutral);
+  min-height: 520px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+}
+
+.card-unified-body {
+  @apply flex-1 flex flex-col p-5 sm:p-7 min-h-0;
+}
+
+.card-unified-footer {
+  @apply p-4 sm:p-5 border-t flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0;
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-neutral);
+
+  .footer-left {
+    @apply w-full sm:w-auto;
+  }
+
+  .footer-right {
+    @apply w-full sm:w-auto flex items-center justify-end gap-3;
+  }
+}

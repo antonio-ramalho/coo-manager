@@ -1,97 +1,90 @@
-<app-transactional-form-layout
-  [title]="'sales.wizard.title' | transloco"
-  [featureName]="'sales.wizard.title' | transloco"
-  (cancel)="cancel()"
->
+<app-immersive-form-layout [title]="'sales.wizard.title' | transloco" [subtitle]="'sales.wizard.subtitle' | transloco"
+  [steps]="stepLabels" [currentStep]="currentPage" [nextDisabled]="isCurrentStepInvalid"
+  [submitDisabled]="isSubmitDisabled" [isSubmitting]="isSubmitting()" (next)="nextPage()" (back)="backPage()"
+  (cancel)="cancel()">
   <form [formGroup]="salesForm" (ngSubmit)="openConfirmationDialog()" (submit)="$event.preventDefault()"
-    class="form-container">
-    <app-stepper-layout [steps]="stepLabels" [currentStep]="currentPage" [nextDisabled]="isCurrentStepInvalid"
-      [submitDisabled]="isSubmitDisabled" [isSubmitting]="isSubmitting()" [fluidHeight]="true" [horizontalLayout]="true"
-      (next)="nextPage()" (back)="backPage()" (cancel)="cancel()">
+    class="wizard-form-container">
+    @switch (currentPage) {
+    @case (1) {
+    <div class="step-card-content">
+      <div class="search-section">
+        <label class="txt-label" for="clientSearch">{{ 'sales.wizard.searchClientLabel' | transloco }}</label>
+        <app-searchable-select id="clientSearch" formControlName="personId" valueKey="id" [searchFn]="searchClientsFn"
+          [labelFormatter]="clientLabelFormatter" (selectedOptionChange)="onClientSelected($event)"
+          [isInvalid]="!!(salesForm.get('personId')?.invalid && salesForm.get('personId')?.touched)"
+          [placeholder]="'sales.wizard.searchClientPlaceholder' | transloco"
+          [notFoundText]="'sales.wizard.noClientFound' | transloco">
+        </app-searchable-select>
+        <app-input-error [control]="salesForm.get('personId')"></app-input-error>
+      </div>
 
-      @switch (currentPage) {
-        @case (1) {
-          <div stepperTopCard class="client-search-card">
-            <div class="search-input-wrapper">
-              <label class="txt-label" for="clientSearch">{{ 'sales.wizard.searchClientLabel' | transloco }}</label>
-              <app-searchable-select id="clientSearch" formControlName="personId" valueKey="id" [searchFn]="searchClientsFn"
-                [labelFormatter]="clientLabelFormatter" (selectedOptionChange)="onClientSelected($event)"
-                [isInvalid]="!!(salesForm.get('personId')?.invalid && salesForm.get('personId')?.touched)"
-                [placeholder]="'sales.wizard.searchClientPlaceholder' | transloco"
-                [notFoundText]="'sales.wizard.noClientFound' | transloco">
-              </app-searchable-select>
-              <app-input-error [control]="salesForm.get('personId')"></app-input-error>
-            </div>
-          </div>
-        }
-        @case (2) {
-          <app-sale-cart-step stepperTopCard class="cart-step-wrapper" [formGroup]="salesForm"
-            [searchBatchesFn]="searchBatchesFn" (batchSelected)="onBatchSelected($event)"
-            (removeItem)="onRemoveItem($event)">
-          </app-sale-cart-step>
-        }
-        @case (3) {
-          <app-sale-payment-step stepperTopCard [formGroup]="salesForm" [totalSaleValue]="totalSaleValue()">
-          </app-sale-payment-step>
-        }
-      }
+      <div class="client-preview-wrapper">
+        <app-sale-client-step [clientPreview]="selectedClientPreview()" [isLoadingDetails]="isLoadingClientDetails()">
+        </app-sale-client-step>
+      </div>
+    </div>
+    }
+    @case (2) {
+    <div class="step-card-content">
+      <app-sale-cart-step [formGroup]="salesForm" [searchBatchesFn]="searchBatchesFn"
+        (batchSelected)="onBatchSelected($event)" (removeItem)="onRemoveItem($event)">
+      </app-sale-cart-step>
 
-      @switch (currentPage) {
-        @case (1) {
-          <app-sale-client-step [clientPreview]="selectedClientPreview()" [isLoadingDetails]="isLoadingClientDetails()">
-          </app-sale-client-step>
-        }
-        @case (2) {
-          <div class="sale-summary-grid">
-            <div class="summary-card">
-              <span class="txt-label">{{ 'sales.wizard.itemsInCart' | transloco }}</span>
-              <span class="summary-value">
-                {{ salesForm.controls.items.length }}
-                <span class="summary-unit">
-                  {{ salesForm.controls.items.length === 1 ? ('sales.wizard.itemSingle' | transloco) : ('sales.wizard.itemPlural' | transloco) }}
-                </span>
-              </span>
-            </div>
+      <div class="sale-summary-grid">
+        <div class="summary-card">
+          <span class="txt-label">{{ 'sales.wizard.itemsInCart' | transloco }}</span>
+          <span class="summary-value">
+            {{ salesForm.controls.items.length }}
+            <span class="summary-unit">
+              {{ salesForm.controls.items.length === 1 ? ('sales.wizard.itemSingle' | transloco) :
+              ('sales.wizard.itemPlural' | transloco) }}
+            </span>
+          </span>
+        </div>
 
-            <div class="summary-card">
-              <span class="txt-label">{{ 'sales.wizard.totalSaleValue' | transloco }}</span>
-              <span class="summary-value-highlight">
-                {{ totalSaleValue() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
-              </span>
-            </div>
-          </div>
-        }
-        @case (3) {
-          <div class="sale-summary-grid">
-            <div class="summary-card">
-              <span class="txt-label">{{ 'sales.wizard.selectedCondition' | transloco }}</span>
-              <span class="summary-value">
-                {{ confirmationPaymentCondition || (salesForm.controls.paymentCondition.value === 'INSTALLMENT' ? ('sales.wizard.installment' | transloco) + ' (' + salesForm.controls.installmentCount.value + 'x)' : ('sales.wizard.inCash' | transloco)) }}
-              </span>
-            </div>
+        <div class="summary-card">
+          <span class="txt-label">{{ 'sales.wizard.totalSaleValue' | transloco }}</span>
+          <span class="summary-value-highlight">
+            {{ totalSaleValue() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+          </span>
+        </div>
+      </div>
+    </div>
+    }
+    @case (3) {
+    <div class="step-card-content">
+      <app-sale-payment-step [formGroup]="salesForm" [totalSaleValue]="totalSaleValue()">
+      </app-sale-payment-step>
 
-            <div class="summary-card">
-              <span class="txt-label">{{ 'sales.wizard.totalGeneral' | transloco }}</span>
-              <span class="summary-value-highlight">
-                {{ totalSaleValue() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
-              </span>
-            </div>
-          </div>
-        }
-      }
-    </app-stepper-layout>
+      <div class="sale-summary-grid">
+        <div class="summary-card">
+          <span class="txt-label">{{ 'sales.wizard.selectedCondition' | transloco }}</span>
+          <span class="summary-value">
+            {{ confirmationPaymentCondition || (salesForm.controls.paymentCondition.value === 'INSTALLMENT' ?
+            ('sales.wizard.installment' | transloco) + ' (' + salesForm.controls.installmentCount.value + 'x)' :
+            ('sales.wizard.inCash' | transloco)) }}
+          </span>
+        </div>
+
+        <div class="summary-card">
+          <span class="txt-label">{{ 'sales.wizard.totalGeneral' | transloco }}</span>
+          <span class="summary-value-highlight">
+            {{ totalSaleValue() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+          </span>
+        </div>
+      </div>
+    </div>
+    }
+    }
   </form>
-</app-transactional-form-layout>
+</app-immersive-form-layout>
 
-<app-sale-confirmation-dialog
-  [isOpen]="isDialogOpen()"
-  [clientName]="confirmationClientName"
-  [clientDocument]="confirmationClientDoc"
-  [paymentCondition]="confirmationPaymentCondition"
-  [paymentMethod]="confirmationPaymentMethod"
-  [items]="confirmationItems"
-  [totalValue]="totalSaleValue()"
-  [isSubmitting]="isSubmitting()"
-  (confirm)="executeSaleSubmission()"
-  (cancel)="closeConfirmationDialog()"
-></app-sale-confirmation-dialog>
+<app-sale-confirmation-dialog [isOpen]="isDialogOpen()" [clientName]="confirmationClientName"
+  [clientDocument]="confirmationClientDoc" [paymentCondition]="confirmationPaymentCondition"
+  [paymentMethod]="confirmationPaymentMethod" [items]="confirmationItems" [totalValue]="totalSaleValue()"
+  [isSubmitting]="isSubmitting()" (confirm)="executeSaleSubmission()"
+  (cancel)="closeConfirmationDialog()"></app-sale-confirmation-dialog>
+
+<app-confirmation-dialog [isOpen]="isExitConfirmOpen()" variant="warning"
+  [title]="'common.dialogs.exitFormTitle' | transloco" [message]="'common.dialogs.exitFormMessage' | transloco"
+  (confirm)="confirmExit()" (cancel)="isExitConfirmOpen.set(false)"></app-confirmation-dialog>

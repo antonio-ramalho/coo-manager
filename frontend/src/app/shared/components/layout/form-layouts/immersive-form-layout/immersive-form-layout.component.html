@@ -1,0 +1,108 @@
+<div class="immersive-layout-root">
+  <!-- Topbar Exclusiva do Fluxo Focado -->
+  <header class="immersive-topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <button type="button" (click)="onCancel()" class="btn-back"
+          [attr.aria-label]="'common.actions.back' | transloco" [title]="'common.actions.back' | transloco">
+          <svg lucideArrowLeft class="back-icon"></svg>
+          <span>{{ 'common.actions.back' | transloco }}</span>
+        </button>
+
+        <div class="brand-divider"></div>
+
+        <div class="brand-info">
+          <span class="brand-title">CooManager</span>
+          <span class="brand-subtitle" [title]="title">{{ title }}</span>
+        </div>
+      </div>
+
+      @if (currentUser(); as u) {
+      <div class="topbar-user">
+        <div class="user-chip">
+          <span class="chip-name truncate max-w-[200px]" [title]="u.fullName">{{ u.fullName }}</span>
+          <span class="chip-coop truncate max-w-[200px]" [title]="u.cooperativeName || 'Matriz'">
+            {{ u.cooperativeName || 'Matriz' }}
+          </span>
+        </div>
+      </div>
+      }
+    </div>
+  </header>
+
+  <!-- Corpo Principal Imersivo -->
+  <main class="immersive-main custom-scrollbar">
+    <div class="immersive-container">
+
+      <!-- Stepper / Swapper de Progresso Superior (quando houver etapas) -->
+      @if (steps.length > 0) {
+      <section class="stepper-section" aria-label="Progresso do Formulário">
+        <div class="stepper-track">
+          @for (step of steps; track $index; let i = $index) {
+          <div class="step-item" [class.step-completed]="currentStep > (i + 1)"
+            [class.step-active]="currentStep === (i + 1)" [class.step-pending]="currentStep < (i + 1)">
+            <div class="step-badge">
+              @if (currentStep > (i + 1)) {
+              <svg lucideCheck class="w-3.5 h-3.5"></svg>
+              } @else {
+              <span>{{ i + 1 }}</span>
+              }
+            </div>
+
+            <div class="step-text-group">
+              <span class="step-index">{{ 'common.stepper.stepOf' | transloco: { current: i + 1, total: steps.length }
+                }}</span>
+              <span class="step-label" [title]="step">{{ step }}</span>
+            </div>
+
+            @if (i < steps.length - 1) { <div class="step-connector" [class.connector-active]="currentStep > (i + 1)">
+          </div>
+          }
+        </div>
+        }
+    </div>
+    </section>
+    }
+
+    <!-- Card Unificado de Conteúdo e Ações -->
+    <section class="card-unified-wrapper">
+      <div class="card-unified-body">
+        <ng-content></ng-content>
+      </div>
+
+      @if (showActions) {
+      <footer class="card-unified-footer">
+        <div class="footer-left">
+          <button type="button" appButton variant="surface" (click)="onCancel()" [disabled]="isSubmitting">
+            {{ 'common.actions.cancel' | transloco }}
+          </button>
+        </div>
+
+        <div class="footer-right">
+          @if (currentStep > 1) {
+          <button type="button" appButton variant="outline" (click)="back.emit()" [disabled]="isSubmitting">
+            {{ 'common.actions.previous' | transloco }}
+          </button>
+          }
+
+          @if (steps.length > 0 && currentStep < steps.length) { <button type="button" appButton variant="primary"
+            (click)="onNext()" [disabled]="nextDisabled || isSubmitting">
+            {{ 'common.stepper.nextStep' | transloco }}
+            </button>
+            } @else {
+            <button type="button" appButton variant="primary" (click)="onNext()"
+              [disabled]="submitDisabled || isSubmitting" [loading]="isSubmitting">
+              @if (isSubmitting) {
+              {{ 'common.stepper.submitting' | transloco }}
+              } @else {
+              {{ 'common.stepper.finishRegistration' | transloco }}
+              }
+            </button>
+            }
+        </div>
+      </footer>
+      }
+    </section>
+</div>
+</main>
+</div>

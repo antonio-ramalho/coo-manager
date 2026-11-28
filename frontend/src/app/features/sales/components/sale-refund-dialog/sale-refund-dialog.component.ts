@@ -23,7 +23,18 @@ import { ButtonComponent } from '../../../../shared/components/ui/button/button-
 export class SaleRefundDialogComponent {
   @Input() isOpen = false;
   @Input() saleId: number | null = null;
-  @Input() loading = false;
+  @Input() set loading(value: boolean) {
+    this._loading = value;
+    if (value) {
+      this.form.controls.reason.disable({ emitEvent: false });
+    } else {
+      this.form.controls.reason.enable({ emitEvent: false });
+    }
+  }
+  get loading(): boolean {
+    return this._loading;
+  }
+  private _loading = false;
 
   @Output() confirm = new EventEmitter<{ id: number; reason: string }>();
   @Output() close = new EventEmitter<void>();

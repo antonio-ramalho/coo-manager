@@ -21,6 +21,33 @@ export const routes: Routes = [
     canActivate: [authGuard],
   },
   {
+    path: 'vendas/nova',
+    loadComponent: () =>
+      import('./features/sales/pages/new-sale/new-sale.component').then(
+        (m) => m.NewSaleComponent,
+      ),
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: Permission.SALES_WRITE },
+  },
+  {
+    path: 'clientes/novo',
+    loadComponent: () =>
+      import('./features/clients/pages/client-form/client-form.component').then(
+        (m) => m.ClientFormComponent,
+      ),
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: Permission.CLIENT_WRITE },
+  },
+  {
+    path: 'clientes/editar/:id',
+    loadComponent: () =>
+      import('./features/clients/pages/client-form/client-form.component').then(
+        (m) => m.ClientFormComponent,
+      ),
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: Permission.CLIENT_WRITE },
+  },
+  {
     path: 'home',
     component: AdminLayoutComponent,
     canActivate: [authGuard],

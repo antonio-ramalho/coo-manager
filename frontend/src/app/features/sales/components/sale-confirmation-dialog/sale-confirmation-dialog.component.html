@@ -1,67 +1,125 @@
 <app-base-modal
   [isOpen]="isOpen"
-  size="md"
+  size="lg"
   (close)="onCancel()"
   [ariaLabel]="'sales.wizard.confirmationTitle' | transloco"
 >
   <div modal-header-icon class="dialog-icon-wrapper">
-    <svg lucideCheckCircle class="w-5 h-5 text-[var(--primary-base)]"></svg>
+    <svg lucideCheckCircle2 class="dialog-icon"></svg>
   </div>
 
-  <div modal-title>
+  <div modal-title class="dialog-title-wrapper">
     <h3 class="dialog-title">{{ 'sales.wizard.confirmationTitle' | transloco }}</h3>
   </div>
 
-  <div modal-body class="dialog-body-content custom-scrollbar">
+  <div modal-body class="dialog-body custom-scrollbar">
     <p class="dialog-description">
       {{ 'sales.wizard.confirmationSubtitle' | transloco }}
     </p>
 
-    <!-- Resumo do Comprador -->
-    <div class="summary-section">
-      <span class="section-title">{{ 'sales.wizard.buyer' | transloco }}</span>
-      <div class="buyer-details">
-        <span class="buyer-name">{{ clientName }}</span>
-        @if (clientDocument) {
-          <span class="buyer-doc">{{ clientDocument }}</span>
-        }
+    <!-- Cards de Resumo: Cliente e Condição de Pagamento -->
+    <div class="summary-cards-grid">
+      <!-- Card Comprador -->
+      <div class="summary-card">
+        <div class="summary-card-header">
+          <div class="summary-card-icon-box">
+            <svg lucideUser class="summary-card-icon"></svg>
+          </div>
+          <span class="summary-card-label">{{ 'sales.wizard.buyer' | transloco }}</span>
+        </div>
+        <div class="summary-card-content">
+          <span class="summary-card-title truncate" [title]="clientName">{{ clientName }}</span>
+          @if (clientDocument) {
+            <span class="summary-card-badge truncate" [title]="clientDocument">{{ clientDocument }}</span>
+          }
+        </div>
       </div>
-    </div>
 
-    <!-- Condições de Pagamento -->
-    <div class="summary-section">
-      <span class="section-title">{{ 'sales.wizard.paymentTitle' | transloco }}</span>
-      <div class="payment-summary-box">
-        <div class="flex items-center gap-1.5 text-xs text-[var(--text-main)] font-semibold">
-          <svg lucideCreditCard class="w-3.5 h-3.5 text-[var(--primary-base)]"></svg>
-          <span>{{ paymentCondition || ('sales.wizard.inCash' | transloco) }} • {{ paymentMethod || 'Dinheiro' }}</span>
+      <!-- Card Pagamento -->
+      <div class="summary-card">
+        <div class="summary-card-header">
+          <div class="summary-card-icon-box">
+            <svg lucideCreditCard class="summary-card-icon"></svg>
+          </div>
+          <span class="summary-card-label">{{ 'sales.wizard.confirmPayment' | transloco }}</span>
+        </div>
+        <div class="summary-card-content">
+          <span class="summary-card-title truncate" [title]="paymentCondition || ('sales.wizard.inCash' | transloco)">
+            {{ paymentCondition || ('sales.wizard.inCash' | transloco) }}
+          </span>
+          <span class="summary-card-badge truncate" [title]="paymentMethod || ('sales.wizard.cashDefault' | transloco)">
+            {{ paymentMethod || ('sales.wizard.cashDefault' | transloco) }}
+          </span>
         </div>
       </div>
     </div>
 
-    <!-- Resumo dos Itens -->
-    <div class="summary-section">
-      <span class="section-title">{{ 'sales.details.itemsTitle' | transloco: { count: items.length } }}</span>
-      <div class="items-list custom-scrollbar">
-        @for (item of items; track $index) {
-          <div class="item-row">
-            <div class="item-info">
-              <span class="item-name">{{ item.productName }}</span>
-              <span class="item-meta">Lote: {{ item.batchCode }} • {{ item.quantity }} {{ item.measureUnit | measureUnitAbbr }} x {{ item.unitPrice | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
-            </div>
-            <span class="item-total">{{ item.totalPrice | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
-          </div>
-        }
+    <!-- Tabela Estruturada de Itens -->
+    <div class="items-section">
+      <div class="items-section-header">
+        <div class="items-header-title-box">
+          <svg lucidePackage class="items-header-icon"></svg>
+          <span class="items-header-title">
+            {{ 'sales.wizard.confirmItems' | transloco: { count: items.length } }}
+          </span>
+        </div>
+      </div>
+
+      <div class="items-table-container custom-scrollbar">
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th class="th-product">{{ 'sales.wizard.confirmProduct' | transloco }}</th>
+              <th class="th-quantity">{{ 'sales.wizard.confirmQuantity' | transloco }}</th>
+              <th class="th-price">{{ 'sales.wizard.confirmUnitPrice' | transloco }}</th>
+              <th class="th-total">{{ 'sales.wizard.confirmSubtotal' | transloco }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of items; track $index) {
+              <tr class="table-row">
+                <td class="td-product">
+                  <div class="product-cell-wrapper min-w-0">
+                    <span class="product-name truncate" [title]="item.productName">{{ item.productName }}</span>
+                    <span class="batch-badge truncate" [title]="item.batchCode">
+                      {{ 'sales.wizard.confirmBatch' | transloco }}: {{ item.batchCode }}
+                    </span>
+                  </div>
+                </td>
+                <td class="td-quantity">
+                  <span class="quantity-text">
+                    {{ item.quantity }} {{ item.measureUnit | measureUnitAbbr }}
+                  </span>
+                </td>
+                <td class="td-price">
+                  <span class="price-text">
+                    {{ item.unitPrice | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                  </span>
+                </td>
+                <td class="td-total">
+                  <span class="total-text">
+                    {{ item.totalPrice | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
       </div>
     </div>
 
-    <!-- Valor Total -->
-    <div class="total-box">
-      <span class="total-label">{{ 'sales.wizard.totalToPay' | transloco }}</span>
-      <span class="total-value">{{ totalValue | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
+    <!-- Banner Destaque do Valor Total -->
+    <div class="total-banner">
+      <div class="total-banner-info">
+        <span class="total-banner-label">{{ 'sales.wizard.totalToPay' | transloco }}</span>
+      </div>
+      <span class="total-banner-value">
+        {{ totalValue | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+      </span>
     </div>
   </div>
 
+  <!-- Ações no Rodapé -->
   <div modal-footer class="dialog-footer">
     <button
       type="button"
@@ -79,7 +137,7 @@
       [loading]="isSubmitting"
       (click)="onConfirm()"
     >
-      {{ 'sales.wizard.submitButton' | transloco }}
+      {{ 'sales.wizard.confirmSubmit' | transloco }}
     </button>
   </div>
 </app-base-modal>

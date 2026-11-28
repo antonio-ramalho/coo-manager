@@ -56,7 +56,7 @@
       class="appearance-none input-base txt-body"
       [class.input-error]="group.get('state')?.invalid && group.get('state')?.touched"
     >
-      <option value="" disabled selected>{{ 'common.address.selectState' | transloco }}</option>
+      <option value="">{{ 'common.address.selectState' | transloco }}</option>
       @for (state of states; track state[0]) {
         <option [value]="state[0]">
           {{ state[1] }}

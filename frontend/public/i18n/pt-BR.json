@@ -32,7 +32,9 @@
       "deactivateBatchTitle": "Desativar Lote",
       "deactivateBatchMessage": "Tem certeza que deseja desativar este lote de insumos?",
       "deactivateProductTitle": "Desativar Insumo",
-      "deactivateProductMessage": "Tem certeza que deseja desativar este insumo do catálogo?"
+      "deactivateProductMessage": "Tem certeza que deseja desativar este insumo do catálogo?",
+      "exitFormTitle": "Descartar alterações?",
+      "exitFormMessage": "Você possui dados preenchidos neste formulário. Tem certeza de que deseja sair e descartar as alterações?"
     },
     "stepper": {
       "progress": "Progresso do Cadastro",
@@ -316,17 +318,30 @@
       "conditionLabel": "Condição de Pagamento",
       "inCash": "À Vista",
       "installment": "A Prazo (Parcelado)",
-      "paymentMethodLabel": "Modalidade / Meio de Pagamento",
+      "paymentMethodLabel": "Forma de Pagamento",
       "installmentConfigTitle": "Configuração do Parcelamento",
       "installmentCountLabel": "Número de Parcelas",
       "firstDueDateLabel": "Vencimento da 1ª Parcela",
       "intervalDaysLabel": "Intervalo entre Parcelas (Dias)",
-      "immediatePaymentLabel": "Liquidação Imediata: Registrar esta venda como paga na emissão (status Pago).",
+      "installmentOf": "Parcela {{ current }} de {{ total }}",
+      "immediatePaymentLabel": "Liquidação Imediata: Registrar esta venda como paga na emissão.",
+      "immediatePaymentDesc": "Ao habilitar a liquidação imediata, a venda será finalizada com o status Pago e o valor computado no caixa da cooperativa.",
+      "pendingPaymentTitle": "Cobrança Faturada",
+      "pendingPaymentDesc": "Esta venda será registrada com o status Pendente até que o comprovante ou retorno bancário seja liquidado.",
       "confirmationTitle": "Confirmar Venda de Insumos",
       "confirmationSubtitle": "Por favor, confira os dados da transação antes de concluir a baixa de estoque.",
       "buyer": "Comprador",
+      "confirmPayment": "Condições de Pagamento",
+      "confirmItems": "Itens da Venda ({{ count }})",
+      "confirmProduct": "Insumo",
+      "confirmBatch": "Lote",
+      "confirmQuantity": "Qtd",
+      "confirmUnitPrice": "Unitário",
+      "confirmSubtotal": "Subtotal",
+      "cashDefault": "Dinheiro",
       "totalToPay": "Total a Pagar",
-      "submitButton": "Finalizar Venda"
+      "submitButton": "Finalizar Venda",
+      "confirmSubmit": "Confirmar e Finalizar Venda"
     }
   },
   "inputs": {
@@ -353,7 +368,10 @@
       "status": "STATUS",
       "price": "PREÇO",
       "measureUnit": "UNIDADE",
-      "ncm": "NCM"
+      "ncm": "NCM",
+      "actions": "Ações do lote",
+      "actionsAria": "Abrir opções do lote",
+      "emptyMessage": "Nenhum lote de insumo encontrado."
     },
     "widgets": {
       "expiringTitle": "Lotes vencendo",

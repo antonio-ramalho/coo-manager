@@ -3,9 +3,13 @@ import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
 import {
+  LucideAlertCircle,
+  LucideBanknote,
+  LucideCalendarClock,
   LucideCreditCard,
   LucideLayers,
 } from '@lucide/angular';
+import { DateInputComponent } from '../../../../shared/components/forms/date-input/date-input.component';
 import { PaymentMethod, PAYMENT_METHOD_LABELS } from '../../../../shared/enums/payment-method.enum';
 import { PaymentCondition, PAYMENT_CONDITION_LABELS } from '../../../../shared/enums/payment-condition.enum';
 import { SalesForm } from '../../forms/sales-form.builder';
@@ -27,6 +31,10 @@ export interface SimulatedInstallment {
     TranslocoPipe,
     LucideCreditCard,
     LucideLayers,
+    LucideBanknote,
+    LucideCalendarClock,
+    LucideAlertCircle,
+    DateInputComponent,
   ],
   templateUrl: './sale-payment-step.component.html',
   styleUrls: ['./sale-payment-step.component.scss'],
@@ -35,6 +43,7 @@ export class SalePaymentStepComponent {
   @Input({ required: true }) formGroup!: FormGroup<SalesForm>;
   @Input() totalSaleValue = 0;
 
+  readonly today = new Date();
   readonly PaymentMethod = PaymentMethod;
   readonly PaymentCondition = PaymentCondition;
 

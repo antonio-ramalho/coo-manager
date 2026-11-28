@@ -17,10 +17,8 @@ export const SALES_ROUTES: Routes = [
       },
       {
         path: 'cadastro',
-        loadComponent: () =>
-          import('./pages/new-sale/new-sale.component').then((m) => m.NewSaleComponent),
-        canActivate: [permissionGuard],
-        data: { permission: Permission.SALES_WRITE, hideSubNav: true },
+        redirectTo: '/vendas/nova',
+        pathMatch: 'full',
       },
       {
         path: 'estatisticas',

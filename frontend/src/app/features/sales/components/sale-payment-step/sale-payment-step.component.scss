@@ -1,31 +1,71 @@
-@use "tailwind-ref" as *;
+@use "tailwind-ref";
 
-.payment-step-container {
-  @apply w-full flex flex-col gap-4;
+:host {
+  @apply block w-full;
+  min-height: 440px;
 }
 
-.payment-config-card {
-  @apply bg-[var(--bg-surface)] border border-[var(--border-neutral)] rounded-xl p-5 shadow-sm flex flex-col gap-4;
+.payment-container {
+  @apply flex flex-col w-full shadow-xs overflow-visible border;
+  min-height: 440px;
+  background-color: var(--bg-surface);
+  border-color: var(--border-neutral);
+  border-radius: var(--radius-card);
 }
 
-.card-header-bar {
-  @apply flex items-center gap-3 pb-3 border-b border-[var(--border-neutral)];
+.payment-header {
+  @apply p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b;
+  border-color: var(--border-neutral);
+  background-color: var(--bg-surface);
+  border-top-left-radius: var(--radius-card);
+  border-top-right-radius: var(--radius-card);
 }
 
-.header-icon-box {
-  @apply w-10 h-10 rounded-lg bg-[var(--primary-light)] flex items-center justify-center shrink-0;
+.header-title-group {
+  @apply flex items-start sm:items-center gap-3;
 }
 
-.card-title {
-  @apply text-base font-bold text-[var(--text-main)];
+.payment-icon {
+  @apply w-5 h-5 mt-0.5 sm:mt-0 shrink-0;
+  color: var(--text-aux);
 }
 
-.card-subtitle {
-  @apply text-xs text-[var(--text-aux)] mt-0.5;
+.header-text-block {
+  @apply flex flex-col;
 }
 
-.form-grid {
-  @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+.header-title {
+  @apply font-bold text-base leading-tight;
+  color: var(--text-main);
+}
+
+.header-subtitle {
+  @apply text-xs leading-normal mt-0.5;
+  color: var(--text-aux);
+}
+
+.header-summary-badge {
+  @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border shrink-0 self-start sm:self-auto;
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-neutral);
+}
+
+.summary-label {
+  @apply text-xs font-semibold uppercase tracking-wider;
+  color: var(--text-aux);
+}
+
+.summary-value {
+  @apply text-sm font-bold;
+  color: var(--primary-base);
+}
+
+.payment-body {
+  @apply p-5 flex-1 flex flex-col gap-6;
+}
+
+.config-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-5;
 }
 
 .form-group {
@@ -33,83 +73,190 @@
 }
 
 .txt-label {
-  @apply text-xs font-semibold text-[var(--text-aux)] uppercase tracking-wider;
+  @apply text-xs font-semibold uppercase tracking-wider;
+  color: var(--text-aux);
 }
 
 .condition-toggle-group {
-  @apply grid grid-cols-2 gap-2;
+  @apply grid grid-cols-2 gap-3;
 }
 
-.condition-toggle-option {
-  @apply flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border border-[var(--border-neutral)] bg-white text-sm font-medium text-[var(--text-main)] cursor-pointer transition-all duration-200 select-none;
+.condition-card {
+  @apply flex items-center gap-3 p-3.5 rounded-xl border cursor-pointer transition-all duration-200 select-none;
+  background-color: var(--bg-surface);
+  border-color: var(--border-neutral);
 
   &:hover {
-    @apply border-[var(--primary-base)] bg-[var(--primary-light)]/20;
+    background-color: var(--bg-surface-hover);
+    border-color: var(--primary-base);
   }
 
   &.is-selected {
-    @apply border-[var(--primary-base)] bg-[var(--primary-light)] text-[var(--primary-base)] font-bold shadow-xs;
+    background-color: var(--primary-light);
+    border-color: var(--primary-base);
+    box-shadow: 0 1px 2px rgba(22, 163, 74, 0.08);
+
+    .card-radio-indicator {
+      border-color: var(--primary-base);
+
+      .indicator-dot {
+        background-color: var(--primary-base);
+      }
+    }
+
+    .condition-icon {
+      color: var(--primary-base);
+    }
+
+    .condition-name {
+      color: var(--primary-base);
+      @apply font-bold;
+    }
   }
+}
+
+.card-radio-indicator {
+  @apply w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-all;
+  border-color: var(--border-neutral);
+  background-color: var(--bg-surface);
+
+  .indicator-dot {
+    @apply w-2 h-2 rounded-full transition-all;
+  }
+}
+
+.condition-card-content {
+  @apply flex items-center gap-2 min-w-0;
+}
+
+.condition-icon {
+  @apply w-4 h-4 shrink-0;
+  color: var(--text-aux);
+}
+
+.condition-name {
+  @apply text-sm font-medium truncate;
+  color: var(--text-main);
 }
 
 .select-wrapper {
   @apply relative;
+  height: 100%;
+
+  .payment-select {
+    height: 100%;
+  }
 }
 
-.input-select, .input-number, .input-date {
-  @apply w-full px-3 py-2 rounded-lg border border-[var(--border-neutral)] bg-white text-sm text-[var(--text-main)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-base)]/20 focus:border-[var(--primary-base)] transition-all;
+.input-select,
+.input-number {
+  @apply w-full px-3.5 py-2 rounded-lg border text-sm transition-all outline-none;
+  background-color: var(--bg-surface);
+  border-color: var(--border-neutral);
+  color: var(--text-main);
+
+  &:focus {
+    border-color: var(--primary-base);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+  }
 }
 
-.installment-config-section {
-  @apply mt-2 pt-4 border-t border-[var(--border-neutral)] flex flex-col gap-3;
+.installment-section {
+  @apply flex flex-col gap-4 pt-4 border-t;
+  border-color: var(--border-neutral);
 }
 
-.section-label {
-  @apply text-xs font-bold text-[var(--primary-base)] uppercase tracking-wider;
+.section-header {
+  @apply flex items-center gap-2;
+}
+
+.section-icon {
+  @apply w-4 h-4;
+  color: var(--primary-base);
+}
+
+.section-title {
+  @apply text-xs font-bold uppercase tracking-wider;
+  color: var(--primary-base);
 }
 
 .installment-inputs-grid {
-  @apply grid grid-cols-1 sm:grid-cols-3 gap-3;
+  @apply grid grid-cols-1 sm:grid-cols-3 gap-4;
 }
 
 .simulation-table-wrapper {
-  @apply rounded-lg border border-[var(--border-neutral)] overflow-hidden mt-1;
+  @apply rounded-xl border overflow-hidden mt-2;
+  border-color: var(--border-neutral);
 }
 
 .simulation-table {
-  @apply w-full text-left border-collapse text-xs;
+  @apply w-full text-left text-sm border-collapse;
+}
 
-  thead tr {
-    @apply bg-[var(--bg-surface-hover)] border-b border-[var(--border-neutral)];
-    th {
-      @apply py-2 px-3 font-semibold text-[var(--text-aux)] uppercase tracking-wider;
-    }
+.table-head-row {
+  @apply text-xs uppercase tracking-wider border-b;
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-neutral);
+  color: var(--text-aux);
+
+  .col-head {
+    @apply py-3 px-4 font-semibold;
   }
+}
 
-  tbody tr {
-    @apply border-b border-[var(--border-neutral)]/60 hover:bg-[var(--bg-surface-hover)] transition-colors;
-    &:last-child {
-      @apply border-b-0;
-    }
-    td {
-      @apply py-2 px-3;
+.table-body {
+  @apply divide-y;
+  border-color: var(--border-neutral);
+
+  .table-row-item {
+    @apply transition-colors;
+
+    &:hover {
+      background-color: var(--bg-surface-hover);
     }
   }
 }
 
-.immediate-payment-box {
-  background-color: var(--primary-light);
-  border: 1px solid var(--primary-base);
-  border-radius: var(--radius-btn);
-  padding: 0.75rem;
-  color: var(--primary-hover);
-  margin-top: 0.25rem;
+.col-cell {
+  @apply py-3 px-4 align-middle text-xs sm:text-sm;
 }
 
-.checkbox-label {
-  @apply flex items-center gap-2.5 cursor-pointer text-xs;
+.cash-section {
+  @apply flex flex-col gap-4 pt-2;
+}
+
+.callout-box {
+  @apply p-4 rounded-xl border flex flex-col gap-1.5 transition-all;
+
+  .callout-title {
+    color: var(--text-main);
+    @apply text-sm font-bold;
+  }
+
+  .callout-desc {
+    color: var(--text-aux);
+    @apply text-xs leading-relaxed pl-6;
+  }
+
+  &.box-success {
+    background-color: var(--primary-light);
+    border-color: rgba(22, 163, 74, 0.3);
+  }
+
+  &.box-info {
+    background-color: var(--bg-surface-hover);
+    border-color: var(--border-neutral);
+
+    .callout-title {
+      @apply font-semibold;
+    }
+  }
+}
+
+.callout-header {
+  @apply flex items-center gap-2;
 }
 
 .custom-checkbox {
-  @apply w-4 h-4 text-[var(--primary-base)] rounded border-[var(--border-neutral)] focus:ring-[var(--primary-base)];
+  @apply w-4 h-4 rounded border-gray-300 accent-[var(--primary-base)] cursor-pointer;
 }

@@ -15,8 +15,8 @@ import { MeasureUnit } from '../../../../shared/enums/measure-unit';
 import { PaymentCondition, PAYMENT_CONDITION_LABELS } from '../../../../shared/enums/payment-condition.enum';
 import { PaymentMethod, PAYMENT_METHOD_LABELS } from '../../../../shared/enums/payment-method.enum';
 import { ToastService } from '../../../../core/services/toast.service';
-import { TransactionalFormLayoutComponent } from '../../../../shared/components/layout/form-layouts/transactional-form-layout/transactional-form-layout.component';
-import { StepperComponent } from '../../../../shared/components/layout/stepper/stepper.component';
+import { ImmersiveFormLayoutComponent } from '../../../../shared/components/layout/form-layouts/immersive-form-layout/immersive-form-layout.component';
+import { ConfirmationDialogComponent } from '../../../../shared/components/feedback/confirmation-dialog/confirmation-dialog.component';
 import { SearchableSelectComponent } from '../../../../shared/components/forms/searchable-select/searchable-select.component';
 import { InputErrorComponent } from '../../../../shared/components/forms/input-error/input-error-component';
 import { formatDocument } from '../../../../shared/utils/document-format';
@@ -39,8 +39,8 @@ import { SaleClientPreview, SalesInsertDto } from '../../models/sales-transactio
     CurrencyPipe,
     ReactiveFormsModule,
     TranslocoPipe,
-    TransactionalFormLayoutComponent,
-    StepperComponent,
+    ImmersiveFormLayoutComponent,
+    ConfirmationDialogComponent,
     SearchableSelectComponent,
     InputErrorComponent,
     SaleClientStepComponent,
@@ -78,6 +78,7 @@ export class NewSaleComponent implements OnInit {
 
   readonly isSubmitting = signal<boolean>(false);
   readonly isDialogOpen = signal<boolean>(false);
+  readonly isExitConfirmOpen = signal<boolean>(false);
 
   confirmationClientName = '';
   confirmationClientDoc = '';
@@ -257,6 +258,15 @@ export class NewSaleComponent implements OnInit {
   }
 
   cancel(): void {
+    if (this.salesForm.dirty || this.salesForm.controls.items.length > 0) {
+      this.isExitConfirmOpen.set(true);
+    } else {
+      void this.router.navigate(['/home/vendas']);
+    }
+  }
+
+  confirmExit(): void {
+    this.isExitConfirmOpen.set(false);
     void this.router.navigate(['/home/vendas']);
   }
 

@@ -116,7 +116,7 @@ export class ClientsManagementComponent {
   }
 
   editClient(id: number): void {
-    void this.router.navigate(['/home/clientes/editar', id]);
+    void this.router.navigate(['/clientes/editar', id]);
   }
 
   deactivateClient(id: number): void {

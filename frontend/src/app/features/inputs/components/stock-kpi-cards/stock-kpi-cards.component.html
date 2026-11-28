@@ -4,7 +4,7 @@
       <svg lucideCircleDollarSign class="kpi-icon"></svg>
     </div>
     <div class="kpi-text-group">
-      <span class="txt-tag">Valor Total do Estoque</span>
+      <span class="txt-tag">{{ 'inputs.kpi.totalStockValue' | transloco }}</span>
       <span class="kpi-main-value">{{ totalStockValue | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
     </div>
   </div>
@@ -14,7 +14,7 @@
   <div class="kpi-occupancy-block">
     <div class="occupancy-header">
       <span class="occupancy-count">{{ totalProducts }}</span>
-      <span class="occupancy-label">Lotes Ativos</span>
+      <span class="occupancy-label">{{ 'inputs.kpi.activeBatches' | transloco }}</span>
     </div>
 
     <div class="segmented-bar">
@@ -22,13 +22,13 @@
       <div class="bar-segment bar-empty" style="width: 100%"></div>
       } @else {
       @if (inStockPercent > 0) {
-      <div class="bar-segment bar-in-stock" [style.width.%]="inStockPercent" title="Em estoque"></div>
+      <div class="bar-segment bar-in-stock" [style.width.%]="inStockPercent" [title]="'inputs.kpi.inStock' | transloco: { count: (occupancy?.inStockCount ?? 0) }"></div>
       }
       @if (lowStockPercent > 0) {
-      <div class="bar-segment bar-low-stock" [style.width.%]="lowStockPercent" title="Estoque baixo"></div>
+      <div class="bar-segment bar-low-stock" [style.width.%]="lowStockPercent" [title]="'inputs.kpi.lowStock' | transloco: { count: (occupancy?.lowStockCount ?? 0) }"></div>
       }
       @if (outOfStockPercent > 0) {
-      <div class="bar-segment bar-out-of-stock" [style.width.%]="outOfStockPercent" title="Esgotado"></div>
+      <div class="bar-segment bar-out-of-stock" [style.width.%]="outOfStockPercent" [title]="'inputs.kpi.outOfStock' | transloco: { count: (occupancy?.outOfStockCount ?? 0) }"></div>
       }
       }
     </div>
@@ -36,15 +36,15 @@
     <div class="occupancy-legend">
       <div class="legend-item">
         <span class="dot dot-in-stock"></span>
-        <span class="legend-text">Em estoque: <strong>{{ occupancy?.inStockCount ?? 0 }}</strong></span>
+        <span class="legend-text">{{ 'inputs.kpi.inStock' | transloco: { count: (occupancy?.inStockCount ?? 0) } }}</span>
       </div>
       <div class="legend-item">
         <span class="dot dot-low-stock"></span>
-        <span class="legend-text">Estoque baixo: <strong>{{ occupancy?.lowStockCount ?? 0 }}</strong></span>
+        <span class="legend-text">{{ 'inputs.kpi.lowStock' | transloco: { count: (occupancy?.lowStockCount ?? 0) } }}</span>
       </div>
       <div class="legend-item">
         <span class="dot dot-out-of-stock"></span>
-        <span class="legend-text">Esgotado: <strong>{{ occupancy?.outOfStockCount ?? 0 }}</strong></span>
+        <span class="legend-text">{{ 'inputs.kpi.outOfStock' | transloco: { count: (occupancy?.outOfStockCount ?? 0) } }}</span>
       </div>
     </div>
   </div>

@@ -3,6 +3,7 @@ import { CommonModule, AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { BehaviorSubject, combineLatest, map, Observable, switchMap, catchError, of, tap } from 'rxjs';
 import { ButtonComponent } from '../../../../shared/components/ui/button/button-component';
 import { DesktopOnlyNoticeComponent } from '../../../../shared/components/feedback/desktop-only-notice/desktop-only-notice.component';
@@ -10,6 +11,7 @@ import { SalesTableComponent } from '../../components/sales-table/sales-table.co
 import { SalesAlertsWidgetComponent } from '../../components/sales-alerts-widget/sales-alerts-widget.component';
 import { SaleDetailsDialogComponent } from '../../components/sale-details-dialog/sale-details-dialog.component';
 import { SaleInstallmentsDialogComponent } from '../../components/sale-installments-dialog/sale-installments-dialog.component';
+import { SaleRefundDialogComponent } from '../../components/sale-refund-dialog/sale-refund-dialog.component';
 import { SalesApiService } from '../../data/sales-api.service';
 import { ToastService } from '../../../../core/services/toast.service';
 import { InstallmentAlertsDto, SalesDto, SalesTableItem } from '../../models/sales-transaction.model';
@@ -22,12 +24,14 @@ import { Page } from '../../../../core/models/page.model';
     CommonModule,
     AsyncPipe,
     RouterLink,
+    TranslocoPipe,
     ButtonComponent,
     DesktopOnlyNoticeComponent,
     SalesTableComponent,
     SalesAlertsWidgetComponent,
     SaleDetailsDialogComponent,
     SaleInstallmentsDialogComponent,
+    SaleRefundDialogComponent,
   ],
   templateUrl: './sales-page.component.html',
   styleUrls: ['./sales-page.component.scss'],
@@ -58,6 +62,10 @@ export class SalesPageComponent {
   readonly loadingInstallments = signal(false);
   readonly selectedInstallmentsSale = signal<SalesDto | null>(null);
   readonly payingInstallmentId = signal<number | null>(null);
+
+  readonly isRefundOpen = signal(false);
+  readonly refundingSaleId = signal<number | null>(null);
+  readonly loadingRefund = signal(false);
 
   readonly pagedSales$: Observable<Page<SalesTableItem>> = combineLatest([
     this.pageIndex$,
@@ -236,27 +244,32 @@ export class SalesPageComponent {
   }
 
   onRefundSale(id: number): void {
-    const reason = window.prompt(
-      'Informe a justificativa detalhada para o estorno desta venda (mínimo de 10 caracteres):'
-    );
-    if (!reason) {
-      return;
-    }
-    if (reason.trim().length < 10) {
-      this.toastService.showError('A justificativa deve conter pelo menos 10 caracteres.');
-      return;
-    }
+    this.refundingSaleId.set(id);
+    this.isRefundOpen.set(true);
+  }
 
+  closeRefundDialog(): void {
+    this.isRefundOpen.set(false);
+    this.refundingSaleId.set(null);
+  }
+
+  onConfirmRefund(event: { id: number; reason: string }): void {
+    this.loadingRefund.set(true);
     this.salesService
-      .refundSale(id, reason.trim())
+      .refundSale(event.id, event.reason)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (updated) => {
+          this.loadingRefund.set(false);
           this.toastService.showSuccess('Venda estornada com sucesso! O estoque foi reposto.');
-          this.selectedSaleDetails.set(updated);
+          this.closeRefundDialog();
+          if (this.selectedSaleDetails()?.id === event.id) {
+            this.selectedSaleDetails.set(updated);
+          }
           this.refreshTrigger$.next();
         },
         error: (err: any) => {
+          this.loadingRefund.set(false);
           const msg = err?.error?.message || 'Não foi possível estornar a venda.';
           this.toastService.showError(msg);
         },

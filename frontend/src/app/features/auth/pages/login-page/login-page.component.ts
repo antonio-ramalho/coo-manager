@@ -7,6 +7,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { AuthService } from '../../../../core/services/auth.service';
 import { ToastService } from '../../../../core/services/toast.service';
 import { ButtonComponent } from '../../../../shared/components/ui/button/button-component';
@@ -16,7 +17,7 @@ import { APP_CONFIG } from '../../../../core/constants/app.constants';
 @Component({
   selector: 'app-login-page',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, ButtonComponent, InputErrorComponent],
+  imports: [CommonModule, ReactiveFormsModule, TranslocoPipe, ButtonComponent, InputErrorComponent],
   templateUrl: './login-page.component.html',
   styleUrls: ['./login-page.component.scss'],
 })

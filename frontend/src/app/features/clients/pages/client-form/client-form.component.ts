@@ -4,6 +4,7 @@ import { Location } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { BreakpointObserver } from '@angular/cdk/layout';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { map } from 'rxjs';
 
 import { StandardFormLayoutComponent } from '../../../../shared/components/layout/form-layouts/standard-form-layout/standard-form-layout.component';
@@ -28,6 +29,7 @@ import { Client, ClientPayload } from '../../models/client.model';
   selector: 'app-client-form',
   imports: [
     ReactiveFormsModule,
+    TranslocoPipe,
     StandardFormLayoutComponent,
     StepperComponent,
     PersonForm,
@@ -39,6 +41,7 @@ import { Client, ClientPayload } from '../../models/client.model';
   styleUrl: './client-form.component.scss',
 })
 export class ClientFormComponent implements OnInit {
+  private readonly transloco = inject(TranslocoService);
   private readonly fb = inject(FormBuilder);
   private readonly clientService = inject(ClientApiService);
   private readonly toastService = inject(ToastService);
@@ -57,7 +60,7 @@ export class ClientFormComponent implements OnInit {
 
   currentPage = 1;
   readonly totalSteps = 3;
-  readonly stepLabels = ['Informações Básicas', 'Dados Específicos', 'Localização'];
+  stepLabels: string[] = [];
 
   isSubmitting = false;
   isEditing = false;
@@ -86,6 +89,11 @@ export class ClientFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.stepLabels = [
+      this.transloco.translate('clients.form.stepBasic'),
+      this.transloco.translate('clients.form.stepSpecific'),
+      this.transloco.translate('clients.form.stepAddress'),
+    ];
     this.setupDynamicValidations();
     this.checkIfIsEditing();
   }

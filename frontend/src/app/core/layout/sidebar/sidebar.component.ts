@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
 import {
   LucideBarcode,
   LucideBuilding,
@@ -25,6 +26,7 @@ import { APP_CONFIG } from '../../constants/app.constants';
   imports: [
     RouterLink,
     RouterLinkActive,
+    TranslocoPipe,
     LucideChevronLeft,
     LucideChevronRight,
     LucideLayoutDashboard,

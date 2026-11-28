@@ -1,8 +1,10 @@
 import { Component, Input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 export interface SubNavTab {
   label: string;
+  labelKey?: string;
   route: string;
   exact?: boolean;
 }
@@ -13,7 +15,7 @@ export interface SubNavTab {
  */
 @Component({
   selector: 'app-sub-nav',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, TranslocoPipe],
   templateUrl: './sub-nav.component.html',
   styleUrl: './sub-nav.component.scss',
 })

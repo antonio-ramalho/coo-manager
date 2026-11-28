@@ -1,9 +1,10 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-pagination-component',
   standalone: true,
-  imports: [],
+  imports: [TranslocoPipe],
   templateUrl: './pagination-component.html',
   styleUrl: './pagination-component.scss',
 })

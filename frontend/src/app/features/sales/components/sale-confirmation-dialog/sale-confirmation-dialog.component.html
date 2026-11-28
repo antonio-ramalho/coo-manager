@@ -2,24 +2,24 @@
   [isOpen]="isOpen"
   size="md"
   (close)="onCancel()"
-  ariaLabel="Confirmar Venda de Insumos"
+  [ariaLabel]="'sales.wizard.confirmationTitle' | transloco"
 >
   <div modal-header-icon class="dialog-icon-wrapper">
     <svg lucideCheckCircle class="w-5 h-5 text-[var(--primary-base)]"></svg>
   </div>
 
   <div modal-title>
-    <h3 class="dialog-title">Confirmar Venda de Insumos</h3>
+    <h3 class="dialog-title">{{ 'sales.wizard.confirmationTitle' | transloco }}</h3>
   </div>
 
   <div modal-body class="dialog-body-content custom-scrollbar">
     <p class="dialog-description">
-      Por favor, confira os dados da transação antes de concluir a baixa de estoque.
+      {{ 'sales.wizard.confirmationSubtitle' | transloco }}
     </p>
 
     <!-- Resumo do Comprador -->
     <div class="summary-section">
-      <span class="section-title">Comprador</span>
+      <span class="section-title">{{ 'sales.wizard.buyer' | transloco }}</span>
       <div class="buyer-details">
         <span class="buyer-name">{{ clientName }}</span>
         @if (clientDocument) {
@@ -30,18 +30,18 @@
 
     <!-- Condições de Pagamento -->
     <div class="summary-section">
-      <span class="section-title">Condições de Pagamento</span>
+      <span class="section-title">{{ 'sales.wizard.paymentTitle' | transloco }}</span>
       <div class="payment-summary-box">
         <div class="flex items-center gap-1.5 text-xs text-[var(--text-main)] font-semibold">
           <svg lucideCreditCard class="w-3.5 h-3.5 text-[var(--primary-base)]"></svg>
-          <span>{{ paymentCondition || 'À Vista' }} • {{ paymentMethod || 'Dinheiro' }}</span>
+          <span>{{ paymentCondition || ('sales.wizard.inCash' | transloco) }} • {{ paymentMethod || 'Dinheiro' }}</span>
         </div>
       </div>
     </div>
 
     <!-- Resumo dos Itens -->
     <div class="summary-section">
-      <span class="section-title">Itens ({{ items.length }})</span>
+      <span class="section-title">{{ 'sales.details.itemsTitle' | transloco: { count: items.length } }}</span>
       <div class="items-list custom-scrollbar">
         @for (item of items; track $index) {
           <div class="item-row">
@@ -57,7 +57,7 @@
 
     <!-- Valor Total -->
     <div class="total-box">
-      <span class="total-label">Total a Pagar</span>
+      <span class="total-label">{{ 'sales.wizard.totalToPay' | transloco }}</span>
       <span class="total-value">{{ totalValue | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
     </div>
   </div>
@@ -70,7 +70,7 @@
       [disabled]="isSubmitting"
       (click)="onCancel()"
     >
-      Voltar e Ajustar
+      {{ 'common.actions.back' | transloco }}
     </button>
     <button
       type="button"
@@ -79,7 +79,7 @@
       [loading]="isSubmitting"
       (click)="onConfirm()"
     >
-      Confirmar e Finalizar
+      {{ 'sales.wizard.submitButton' | transloco }}
     </button>
   </div>
 </app-base-modal>

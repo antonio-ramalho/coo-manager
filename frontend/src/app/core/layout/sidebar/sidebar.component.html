@@ -57,7 +57,7 @@
           [class.opacity-0]="collapsed && !isMobile"
           [class.opacity-100]="!collapsed || isMobile"
         >
-          {{ section.title }}
+          {{ section.titleKey ? (section.titleKey | transloco) : section.title }}
         </span>
       </div>
 
@@ -70,7 +70,7 @@
                 routerLinkActive="active"
                 (click)="onNavigate()"
                 class="menu-link"
-                [title]="collapsed && !isMobile ? item.label : ''"
+                [title]="collapsed && !isMobile ? (item.labelKey ? (item.labelKey | transloco) : item.label) : ''"
               >
                 <div class="link-icon-container">
                   @switch (item.iconName) {
@@ -89,7 +89,7 @@
                   [class.opacity-0]="collapsed && !isMobile"
                   [class.opacity-100]="!collapsed || isMobile"
                 >
-                  {{ item.label }}
+                  {{ item.labelKey ? (item.labelKey | transloco) : item.label }}
                 </span>
               </a>
             </li>

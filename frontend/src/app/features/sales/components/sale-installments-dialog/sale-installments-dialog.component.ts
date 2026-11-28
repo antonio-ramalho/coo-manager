@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
+import { TranslocoPipe } from '@jsverse/transloco';
 import {
   LucideCheck,
   LucideLayers,
@@ -20,6 +21,7 @@ import { PurchaseInstallmentItem, SalesDto } from '../../models/sales-transactio
     CommonModule,
     CurrencyPipe,
     DatePipe,
+    TranslocoPipe,
     ButtonComponent,
     LoadingSpinnerComponent,
     BaseModalComponent,

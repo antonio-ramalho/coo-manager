@@ -1,5 +1,6 @@
-import { Component, EventEmitter, Input, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
+import { Component, EventEmitter, inject, Input, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { SearchBarComponent } from '../../../../shared/components/lists/search-bar/search-bar-component';
 import { PaginationComponent } from '../../../../shared/components/lists/generic-pagination/pagination-component';
 import { GenericTableComponent } from '../../../../shared/components/tables/generic-table/generic-table.component';
@@ -20,6 +21,7 @@ import { PaymentCondition } from '../../../../shared/enums/payment-condition.enu
   standalone: true,
   imports: [
     CommonModule,
+    TranslocoPipe,
     SearchBarComponent,
     PaginationComponent,
     GenericTableComponent,
@@ -29,6 +31,7 @@ import { PaymentCondition } from '../../../../shared/enums/payment-condition.enu
   styleUrls: ['./sales-table.component.scss'],
 })
 export class SalesTableComponent implements OnInit {
+  private readonly transloco = inject(TranslocoService);
   private readonly receiptCodePipe = new ReceiptCodePipe();
 
   @Input() sales: SalesTableItem[] = [];
@@ -52,16 +55,16 @@ export class SalesTableComponent implements OnInit {
 
   ngOnInit(): void {
     this.columns = [
-      { key: 'clientName', header: 'CLIENTE', field: 'clientName' },
+      { key: 'clientName', header: this.transloco.translate('sales.table.client'), field: 'clientName' },
       {
         key: 'uuid',
-        header: 'CÓDIGO',
+        header: this.transloco.translate('sales.table.code'),
         formatter: (row) => this.receiptCodePipe.transform(row.uuid),
       },
-      { key: 'purchaseDate', header: 'DATA', field: 'purchaseDate', type: 'date' },
+      { key: 'purchaseDate', header: this.transloco.translate('sales.table.date'), field: 'purchaseDate', type: 'date' },
       {
         key: 'payment',
-        header: 'PAGAMENTO',
+        header: this.transloco.translate('sales.table.payment'),
         formatter: (row) => {
           const isInst = row.paymentCondition === 'INSTALLMENT';
           const cond = isInst ? `${row.installmentCount || 1}x` : 'À vista';
@@ -71,13 +74,13 @@ export class SalesTableComponent implements OnInit {
       },
       {
         key: 'totalValue',
-        header: 'VALOR',
+        header: this.transloco.translate('sales.table.value'),
         field: 'totalValue',
         type: 'currency',
       },
       {
         key: 'status',
-        header: 'STATUS',
+        header: this.transloco.translate('sales.table.status'),
         field: 'paymentStatusDescription',
         type: 'badge',
         cellClass: (row) => this.getStatusClass(row.paymentStatus),
@@ -95,40 +98,40 @@ export class SalesTableComponent implements OnInit {
   getRowActions(row: SalesTableItem): ActionMenuItem[] {
     const actions: ActionMenuItem[] = [
       {
-        label: 'Ver Detalhes',
+        label: this.transloco.translate('sales.actions.viewDetails'),
         action: () => this.viewDetails.emit(row.id),
       },
     ];
 
     if (row.paymentCondition === PaymentCondition.INSTALLMENT) {
       actions.push({
-        label: 'Parcelas',
+        label: this.transloco.translate('sales.actions.installments'),
         action: () => this.manageInstallments.emit(row.id),
       });
     }
 
     actions.push({
-      label: 'Imprimir Recibo',
+      label: this.transloco.translate('sales.actions.printReceipt'),
       action: () => this.printReceipt.emit(row.id),
     });
 
     if (row.paymentStatus === PaymentStatus.PENDING) {
       actions.push({
-        label: 'Registrar Quitação Integral',
+        label: this.transloco.translate('sales.actions.fullPayment'),
         action: () => this.registerPayment.emit(row.id),
       });
     }
 
     if (row.paymentStatus === PaymentStatus.PAID || row.paymentStatus === PaymentStatus.PARTIALLY_PAID) {
       actions.push({
-        label: 'Estornar Venda',
+        label: this.transloco.translate('sales.actions.refundSale'),
         action: () => this.refundSale.emit(row.id),
       });
     }
 
     if (row.paymentStatus !== PaymentStatus.CANCELED && row.paymentStatus !== PaymentStatus.REFUNDED) {
       actions.push({
-        label: 'Cancelar Venda',
+        label: this.transloco.translate('sales.actions.cancelSale'),
         danger: true,
         dividerAbove: true,
         action: () => this.cancelSale.emit(row.id),

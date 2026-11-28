@@ -1,5 +1,6 @@
-import { Component, EventEmitter, Input, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
+import { Component, EventEmitter, inject, Input, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ButtonComponent } from '../../../../shared/components/ui/button/button-component';
 import { SearchBarComponent } from '../../../../shared/components/lists/search-bar/search-bar-component';
 import { PaginationComponent } from '../../../../shared/components/lists/generic-pagination/pagination-component';
@@ -20,6 +21,7 @@ import { BatchStatus } from '../../../../shared/enums/batch-status';
   standalone: true,
   imports: [
     CommonModule,
+    TranslocoPipe,
     ButtonComponent,
     SearchBarComponent,
     PaginationComponent,
@@ -30,6 +32,8 @@ import { BatchStatus } from '../../../../shared/enums/batch-status';
   styleUrls: ['./stock-batch-table.component.scss'],
 })
 export class StockBatchTableComponent implements OnInit {
+  private readonly transloco = inject(TranslocoService);
+
   @Input() batches: InputBatchTableItem[] = [];
   @Input() loading: boolean = false;
   @Input() currentPage: number = 1;
@@ -50,14 +54,14 @@ export class StockBatchTableComponent implements OnInit {
 
   ngOnInit(): void {
     this.columns = [
-      { key: 'productName', header: 'NOME', field: 'productName' },
-      { key: 'batchCode', header: 'LOTE', field: 'batchCode' },
-      { key: 'productCode', header: 'CÓDIGO', field: 'productCode' },
-      { key: 'expirationDate', header: 'VALIDADE', field: 'expirationDate', type: 'date' },
-      { key: 'currentQuantity', header: 'QUANTIDADE', field: 'currentQuantity' },
+      { key: 'productName', header: this.transloco.translate('inputs.table.name'), field: 'productName' },
+      { key: 'batchCode', header: this.transloco.translate('inputs.table.batch'), field: 'batchCode' },
+      { key: 'productCode', header: this.transloco.translate('inputs.table.code'), field: 'productCode' },
+      { key: 'expirationDate', header: this.transloco.translate('inputs.table.expiration'), field: 'expirationDate', type: 'date' },
+      { key: 'currentQuantity', header: this.transloco.translate('inputs.table.quantity'), field: 'currentQuantity' },
       {
         key: 'status',
-        header: 'STATUS',
+        header: this.transloco.translate('inputs.table.status'),
         field: 'statusDescription',
         type: 'badge',
         cellClass: (row) => this.getStatusClass(row.status),
@@ -75,21 +79,21 @@ export class StockBatchTableComponent implements OnInit {
   getBatchActions(row: InputBatchTableItem): ActionMenuItem[] {
     const actions: ActionMenuItem[] = [
       {
-        label: 'Editar',
+        label: this.transloco.translate('common.actions.edit'),
         action: () => this.edit.emit(row.id),
       },
     ];
 
     if (row.status !== 'INACTIVE') {
       actions.push({
-        label: 'Desativar',
+        label: this.transloco.translate('common.actions.deactivate'),
         danger: true,
         dividerAbove: true,
         action: () => this.deactivate.emit(row.id),
       });
     } else {
       actions.push({
-        label: 'Ativar',
+        label: this.transloco.translate('common.actions.activate'),
         success: true,
         dividerAbove: true,
         action: () => this.activate.emit(row.id),

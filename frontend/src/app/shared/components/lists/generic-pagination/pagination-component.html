@@ -7,7 +7,7 @@
       [disabled]="!canReturn"
       class="btn-mobile-nav"
     >
-      Anterior
+      {{ 'common.pagination.previous' | transloco }}
     </button>
     <p class="page-indicator-mobile">
       {{ currentPage }} / {{ totalPages }}
@@ -18,7 +18,7 @@
       [disabled]="!canAdvance"
       class="btn-mobile-nav"
     >
-      Próxima
+      {{ 'common.pagination.next' | transloco }}
     </button>
   </div>
 
@@ -26,9 +26,7 @@
   <div class="pagination-desktop">
     <div>
       <p class="page-info-text">
-        Página <span class="page-number-highlight">{{ currentPage }}</span> de
-        <span class="page-number-highlight">{{ totalPages }}</span>
-        <span class="page-total-count">({{ totalItens }} no total)</span>
+        {{ 'common.pagination.pageOf' | transloco: { current: currentPage, total: totalPages, count: totalItens } }}
       </p>
     </div>
 
@@ -39,7 +37,7 @@
           (click)="return()"
           [disabled]="!canReturn"
           class="nav-btn"
-          aria-label="Anterior"
+          [attr.aria-label]="'common.pagination.previous' | transloco"
         >
           <svg class="nav-arrow-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path
@@ -55,7 +53,7 @@
           (click)="advance()"
           [disabled]="!canAdvance"
           class="nav-btn"
-          aria-label="Próxima"
+          [attr.aria-label]="'common.pagination.next' | transloco"
         >
           <svg class="nav-arrow-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path

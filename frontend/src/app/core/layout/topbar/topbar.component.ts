@@ -1,5 +1,6 @@
 import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { Router } from '@angular/router';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import {
   LucideBell,
   LucideChevronDown,
@@ -27,6 +28,7 @@ export interface CurrentUser {
   selector: 'app-topbar',
   standalone: true,
   imports: [
+    TranslocoPipe,
     LucideMenu,
     LucideSearch,
     LucideBell,
@@ -42,6 +44,7 @@ export class TopbarComponent {
   private readonly subNavService = inject(SubNavService);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly transloco = inject(TranslocoService);
 
   readonly subNavTabs = this.subNavService.tabs;
   readonly currentUser = this.authService.currentUser;
@@ -58,15 +61,15 @@ export class TopbarComponent {
   getUserMenuItems(): ActionMenuItem[] {
     return [
       {
-        label: 'Meu Perfil',
+        label: this.transloco.translate('nav.profile'),
         action: () => this.navigateTo('/perfil'),
       },
       {
-        label: 'Configurações',
+        label: this.transloco.translate('nav.settings'),
         action: () => this.navigateTo('/home/cooperativa'),
       },
       {
-        label: 'Sair da Conta',
+        label: this.transloco.translate('nav.logout'),
         danger: true,
         dividerAbove: true,
         action: () => this.logout(),

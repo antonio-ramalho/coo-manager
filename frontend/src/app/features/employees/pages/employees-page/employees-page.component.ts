@@ -2,6 +2,7 @@ import { Component, DestroyRef, OnInit, TemplateRef, ViewChild, computed, inject
 import { CommonModule } from '@angular/common';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { map } from 'rxjs';
 import {
   FormBuilder,
@@ -42,6 +43,7 @@ export interface PermissionGroup {
   imports: [
     CommonModule,
     ReactiveFormsModule,
+    TranslocoPipe,
     GenericTableComponent,
     PaginationComponent,
     SearchBarComponent,
@@ -55,6 +57,7 @@ export interface PermissionGroup {
   styleUrls: ['./employees-page.component.scss'],
 })
 export class EmployeesPageComponent implements OnInit {
+  private readonly transloco = inject(TranslocoService);
   private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);
   private readonly employeeService = inject(EmployeeService);
@@ -199,11 +202,11 @@ export class EmployeesPageComponent implements OnInit {
 
   private initColumns(): void {
     this.columns = [
-      { key: 'fullName', header: 'Nome do Funcionário', field: 'fullName' },
-      { key: 'email', header: 'E-mail Institucional', field: 'email' },
-      { key: 'roles', header: 'Cargos Atribuídos', cellTemplate: this.rolesTpl },
-      { key: 'status', header: 'Status', cellTemplate: this.statusTpl },
-      { key: 'actions', header: 'Ações', cellTemplate: this.actionsTpl, align: 'right' },
+      { key: 'fullName', header: this.transloco.translate('employees.table.name'), field: 'fullName' },
+      { key: 'email', header: this.transloco.translate('employees.table.email'), field: 'email' },
+      { key: 'roles', header: this.transloco.translate('employees.table.role'), cellTemplate: this.rolesTpl },
+      { key: 'status', header: this.transloco.translate('employees.table.status'), cellTemplate: this.statusTpl },
+      { key: 'actions', header: '', cellTemplate: this.actionsTpl, align: 'right' },
     ];
   }
 

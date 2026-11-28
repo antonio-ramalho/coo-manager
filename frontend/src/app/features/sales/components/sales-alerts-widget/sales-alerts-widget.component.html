@@ -6,7 +6,7 @@
         <div class="icon-circle icon-upcoming">
           <svg lucideCalendarClock class="w-4 h-4"></svg>
         </div>
-        <h3 class="widget-title">A vencer (5 dias)</h3>
+        <h3 class="widget-title">{{ 'sales.alerts.upcomingTitle' | transloco }}</h3>
       </div>
       @if (alerts && alerts.upcomingCount > 0) {
         <span class="badge-count badge-upcoming">{{ alerts.upcomingCount }}</span>
@@ -16,7 +16,7 @@
     <div class="widget-content custom-scrollbar">
       @if (loading) {
         <div class="loading-state">
-          <span class="loading-text">Verificando vencimentos...</span>
+          <span class="loading-text">{{ 'sales.alerts.checkingUpcoming' | transloco }}</span>
         </div>
       } @else if (alerts && alerts.upcomingInstallments.length > 0) {
         <div class="installments-list">
@@ -25,7 +25,13 @@
               <div class="row-info">
                 <span class="row-client" [title]="item.clientName">{{ item.clientName }}</span>
                 <span class="meta-tag tag-upcoming">
-                  {{ item.daysDifference === 0 ? 'Vence hoje' : (item.daysDifference === 1 ? 'Vence amanhã' : 'Vence em ' + item.daysDifference + ' dias') }}
+                  @if (item.daysDifference === 0) {
+                    {{ 'sales.alerts.dueToday' | transloco }}
+                  } @else if (item.daysDifference === 1) {
+                    {{ 'sales.alerts.dueTomorrow' | transloco }}
+                  } @else {
+                    {{ 'sales.alerts.dueInDays' | transloco: { days: item.daysDifference } }}
+                  }
                 </span>
               </div>
               <div class="row-value-box">
@@ -38,15 +44,15 @@
       } @else {
         <div class="empty-state">
           <svg lucideCheckCircle2 class="empty-icon"></svg>
-          <span class="empty-title">Tudo em dia</span>
-          <span class="empty-subtitle">Nenhuma parcela a vencer nos próximos 5 dias.</span>
+          <span class="empty-title">{{ 'sales.alerts.upToDateTitle' | transloco }}</span>
+          <span class="empty-subtitle">{{ 'sales.alerts.upToDateSubtitle' | transloco }}</span>
         </div>
       }
     </div>
 
     @if (alerts && alerts.upcomingInstallments.length > 0) {
       <div class="widget-footer footer-upcoming">
-        <span class="footer-label">Total a vencer:</span>
+        <span class="footer-label">{{ 'sales.alerts.totalUpcoming' | transloco }}</span>
         <span class="footer-total text-upcoming">{{ alerts.upcomingTotalValue | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
       </div>
     }
@@ -59,7 +65,7 @@
         <div class="icon-circle icon-overdue">
           <svg lucideAlertTriangle class="w-4 h-4"></svg>
         </div>
-        <h3 class="widget-title">Parcelas vencidas</h3>
+        <h3 class="widget-title">{{ 'sales.alerts.overdueTitle' | transloco }}</h3>
       </div>
       @if (alerts && alerts.overdueCount > 0) {
         <span class="badge-count badge-overdue">{{ alerts.overdueCount }}</span>
@@ -69,7 +75,7 @@
     <div class="widget-content custom-scrollbar">
       @if (loading) {
         <div class="loading-state">
-          <span class="loading-text">Verificando parcelas...</span>
+          <span class="loading-text">{{ 'sales.alerts.checkingOverdue' | transloco }}</span>
         </div>
       } @else if (alerts && alerts.overdueInstallments.length > 0) {
         <div class="installments-list">
@@ -78,7 +84,11 @@
               <div class="row-info">
                 <span class="row-client" [title]="item.clientName">{{ item.clientName }}</span>
                 <span class="meta-tag tag-overdue">
-                  {{ item.daysDifference === 1 ? '1 dia de atraso' : item.daysDifference + ' dias de atraso' }}
+                  @if (item.daysDifference === 1) {
+                    {{ 'sales.alerts.overdueOneDay' | transloco }}
+                  } @else {
+                    {{ 'sales.alerts.overdueDays' | transloco: { days: item.daysDifference } }}
+                  }
                 </span>
               </div>
               <div class="row-value-box">
@@ -91,15 +101,15 @@
       } @else {
         <div class="empty-state">
           <svg lucideCheckCircle2 class="empty-icon"></svg>
-          <span class="empty-title">Sem inadimplência</span>
-          <span class="empty-subtitle">Nenhuma parcela vencida no momento.</span>
+          <span class="empty-title">{{ 'sales.alerts.noOverdueTitle' | transloco }}</span>
+          <span class="empty-subtitle">{{ 'sales.alerts.noOverdueSubtitle' | transloco }}</span>
         </div>
       }
     </div>
 
     @if (alerts && alerts.overdueInstallments.length > 0) {
       <div class="widget-footer footer-overdue">
-        <span class="footer-label">Total em atraso:</span>
+        <span class="footer-label">{{ 'sales.alerts.totalOverdue' | transloco }}</span>
         <span class="footer-total text-overdue">{{ alerts.overdueTotalValue | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
       </div>
     }

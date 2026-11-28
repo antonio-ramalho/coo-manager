@@ -2,7 +2,7 @@
   <div class="table-actions-header">
     <app-search-bar-component
       class="search-bar-container"
-      placeholder="Pesquisar vendas..."
+      [placeholder]="'sales.searchPlaceholder' | transloco"
       (modifiedSearch)="searchChange.emit($event)"
       (filterClick)="filterClick.emit()"
     ></app-search-bar-component>
@@ -13,7 +13,7 @@
       [columns]="columns"
       [data]="sales"
       [loading]="loading"
-      emptyMessage="Nenhuma venda cadastrada ou localizada."
+      [emptyMessage]="'sales.emptyMessage' | transloco"
     ></app-generic-table>
   </div>
 
@@ -29,7 +29,7 @@
 <ng-template #actionsTemplate let-row>
   <app-action-menu
     [items]="getRowActions(row)"
-    triggerTitle="Ações da venda"
-    triggerAriaLabel="Abrir opções da venda"
+    [triggerTitle]="'sales.table.actions' | transloco"
+    [triggerAriaLabel]="'sales.table.actionsAria' | transloco"
   ></app-action-menu>
 </ng-template>

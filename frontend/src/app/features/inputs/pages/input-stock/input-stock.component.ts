@@ -3,6 +3,7 @@ import { CommonModule, AsyncPipe } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { BehaviorSubject, combineLatest, map, Observable, switchMap, catchError, of, tap } from 'rxjs';
 import { ButtonComponent } from '../../../../shared/components/ui/button/button-component';
 import { DesktopOnlyNoticeComponent } from '../../../../shared/components/feedback/desktop-only-notice/desktop-only-notice.component';
@@ -34,6 +35,7 @@ import { Page } from '../../../../core/models/page.model';
     CommonModule,
     ReactiveFormsModule,
     AsyncPipe,
+    TranslocoPipe,
     ButtonComponent,
     DesktopOnlyNoticeComponent,
     StockKpiCardsComponent,

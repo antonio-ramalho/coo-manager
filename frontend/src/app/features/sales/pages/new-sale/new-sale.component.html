@@ -1,6 +1,6 @@
 <app-transactional-form-layout
-  title="Nova venda"
-  featureName="Nova Venda"
+  [title]="'sales.wizard.title' | transloco"
+  [featureName]="'sales.wizard.title' | transloco"
   (cancel)="cancel()"
 >
   <form [formGroup]="salesForm" (ngSubmit)="openConfirmationDialog()" (submit)="$event.preventDefault()"
@@ -13,12 +13,12 @@
         @case (1) {
           <div stepperTopCard class="client-search-card">
             <div class="search-input-wrapper">
-              <label class="txt-label" for="clientSearch">Buscar Cliente</label>
+              <label class="txt-label" for="clientSearch">{{ 'sales.wizard.searchClientLabel' | transloco }}</label>
               <app-searchable-select id="clientSearch" formControlName="personId" valueKey="id" [searchFn]="searchClientsFn"
                 [labelFormatter]="clientLabelFormatter" (selectedOptionChange)="onClientSelected($event)"
                 [isInvalid]="!!(salesForm.get('personId')?.invalid && salesForm.get('personId')?.touched)"
-                placeholder="Digite o nome, CPF ou CNPJ do cliente..."
-                notFoundText="Nenhum cooperado ou cliente encontrado.">
+                [placeholder]="'sales.wizard.searchClientPlaceholder' | transloco"
+                [notFoundText]="'sales.wizard.noClientFound' | transloco">
               </app-searchable-select>
               <app-input-error [control]="salesForm.get('personId')"></app-input-error>
             </div>
@@ -44,17 +44,17 @@
         @case (2) {
           <div class="sale-summary-grid">
             <div class="summary-card">
-              <span class="txt-label">Itens no Carrinho</span>
+              <span class="txt-label">{{ 'sales.wizard.itemsInCart' | transloco }}</span>
               <span class="summary-value">
                 {{ salesForm.controls.items.length }}
                 <span class="summary-unit">
-                  {{ salesForm.controls.items.length === 1 ? 'item' : 'itens' }}
+                  {{ salesForm.controls.items.length === 1 ? ('sales.wizard.itemSingle' | transloco) : ('sales.wizard.itemPlural' | transloco) }}
                 </span>
               </span>
             </div>
 
             <div class="summary-card">
-              <span class="txt-label">Valor Total da Venda</span>
+              <span class="txt-label">{{ 'sales.wizard.totalSaleValue' | transloco }}</span>
               <span class="summary-value-highlight">
                 {{ totalSaleValue() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
               </span>
@@ -64,14 +64,14 @@
         @case (3) {
           <div class="sale-summary-grid">
             <div class="summary-card">
-              <span class="txt-label">Condição Selecionada</span>
+              <span class="txt-label">{{ 'sales.wizard.selectedCondition' | transloco }}</span>
               <span class="summary-value">
-                {{ confirmationPaymentCondition || (salesForm.controls.paymentCondition.value === 'INSTALLMENT' ? 'Parcelado (' + salesForm.controls.installmentCount.value + 'x)' : 'À Vista') }}
+                {{ confirmationPaymentCondition || (salesForm.controls.paymentCondition.value === 'INSTALLMENT' ? ('sales.wizard.installment' | transloco) + ' (' + salesForm.controls.installmentCount.value + 'x)' : ('sales.wizard.inCash' | transloco)) }}
               </span>
             </div>
 
             <div class="summary-card">
-              <span class="txt-label">Total Geral</span>
+              <span class="txt-label">{{ 'sales.wizard.totalGeneral' | transloco }}</span>
               <span class="summary-value-highlight">
                 {{ totalSaleValue() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
               </span>

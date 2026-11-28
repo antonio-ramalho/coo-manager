@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ExpiredBatch, ExpiringBatch } from '../../models/inventory-dashboard.model';
 import { LoadingSpinnerComponent } from '../../../../shared/components/ui/loading-spinner/loading-spinner.component';
 
@@ -16,7 +17,7 @@ export interface FilterOption {
 @Component({
   selector: 'app-stock-sidebar-widgets',
   standalone: true,
-  imports: [CommonModule, DatePipe, LoadingSpinnerComponent],
+  imports: [CommonModule, DatePipe, TranslocoPipe, LoadingSpinnerComponent],
   templateUrl: './stock-sidebar-widgets.component.html',
   styleUrls: ['./stock-sidebar-widgets.component.scss'],
 })

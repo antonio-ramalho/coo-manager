@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { LucideCircleDollarSign } from '@lucide/angular';
 import { StockOccupancy } from '../../models/inventory-dashboard.model';
 
@@ -10,7 +11,7 @@ import { StockOccupancy } from '../../models/inventory-dashboard.model';
 @Component({
   selector: 'app-stock-kpi-cards',
   standalone: true,
-  imports: [CurrencyPipe, LucideCircleDollarSign],
+  imports: [CurrencyPipe, TranslocoPipe, LucideCircleDollarSign],
   templateUrl: './stock-kpi-cards.component.html',
   styleUrls: ['./stock-kpi-cards.component.scss'],
 })

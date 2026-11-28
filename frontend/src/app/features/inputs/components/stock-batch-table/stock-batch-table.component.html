@@ -1,18 +1,18 @@
 <div class="card table-wrapper">
   <div class="table-actions-header">
-    <app-search-bar-component class="search-bar-container" placeholder="Pesquisar lote, nome ou código..."
+    <app-search-bar-component class="search-bar-container" [placeholder]="'inputs.searchBatchPlaceholder' | transloco"
       (modifiedSearch)="searchChange.emit($event)" (filterClick)="filterClick.emit()"></app-search-bar-component>
 
     <div class="actions-buttons-group">
       <button type="button" appButton variant="primary" (click)="newBatch.emit()" class="new-batch-button">
-        Novo Lote
+        {{ 'inputs.newBatch' | transloco }}
       </button>
     </div>
   </div>
 
   <div class="table-body-container custom-scrollbar">
     <app-generic-table [columns]="columns" [data]="batches" [loading]="loading"
-      emptyMessage="Nenhum lote cadastrado ou localizado."></app-generic-table>
+      [emptyMessage]="'inputs.table.emptyMessage' | transloco"></app-generic-table>
   </div>
 
   <app-pagination-component class="pagination-container" [currentPage]="currentPage" [totalItens]="totalElements"
@@ -22,7 +22,7 @@
 <ng-template #actionsTemplate let-row>
   <app-action-menu
     [items]="getBatchActions(row)"
-    triggerTitle="Ações do lote"
-    triggerAriaLabel="Abrir opções do lote"
+    [triggerTitle]="'inputs.table.actions' | transloco"
+    [triggerAriaLabel]="'inputs.table.actionsAria' | transloco"
   ></app-action-menu>
 </ng-template>

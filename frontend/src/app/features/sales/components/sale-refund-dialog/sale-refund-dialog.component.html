@@ -1,0 +1,73 @@
+<app-base-modal
+  [isOpen]="isOpen"
+  size="md"
+  (close)="onClose()"
+  [ariaLabel]="'sales.refund.title' | transloco"
+>
+  <div modal-header-icon class="dialog-header-icon">
+    <svg lucideAlertTriangle class="w-5 h-5 text-(--red-alert)"></svg>
+  </div>
+
+  <div modal-title class="dialog-title-wrapper">
+    <h3 class="dialog-title">{{ 'sales.refund.title' | transloco }}</h3>
+  </div>
+
+  <div modal-body>
+    <p class="dialog-subtitle">
+      {{ 'sales.refund.subtitle' | transloco }}
+    </p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="refund-form">
+      <div class="form-group">
+        <label for="refundReason" class="form-label">
+          {{ 'sales.refund.reasonLabel' | transloco }}
+        </label>
+        <textarea
+          id="refundReason"
+          formControlName="reason"
+          rows="4"
+          class="form-textarea"
+          [placeholder]="'sales.refund.reasonPlaceholder' | transloco"
+          [disabled]="loading"
+        ></textarea>
+
+        <div class="char-counter-row">
+          <span
+            class="char-counter-text"
+            [class.valid-counter]="charCount >= 10"
+            [class.invalid-counter]="charCount > 0 && charCount < 10"
+          >
+            {{ 'sales.refund.charCount' | transloco: { current: charCount, min: 10 } }}
+          </span>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div modal-footer class="dialog-footer-actions">
+    <button
+      type="button"
+      appButton
+      variant="surface"
+      (click)="onClose()"
+      [disabled]="loading"
+    >
+      {{ 'sales.refund.cancelButton' | transloco }}
+    </button>
+
+    <button
+      type="button"
+      appButton
+      variant="primary"
+      class="btn-danger-refund"
+      (click)="onSubmit()"
+      [disabled]="!isValid || loading"
+    >
+      @if (loading) {
+        {{ 'common.feedback.processing' | transloco }}
+      } @else {
+        {{ 'sales.refund.confirmButton' | transloco }}
+      }
+    </button>
+  </div>
+</app-base-modal>

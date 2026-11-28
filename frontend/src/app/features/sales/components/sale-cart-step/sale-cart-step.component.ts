@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { FormArray, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Observable } from 'rxjs';
 import {
   LucidePackage,
@@ -25,6 +26,7 @@ import { SalesForm, SalesItemForm } from '../../forms/sales-form.builder';
     CommonModule,
     ReactiveFormsModule,
     CurrencyPipe,
+    TranslocoPipe,
     SearchableSelectComponent,
     ButtonComponent,
     MeasureUnitAbbrPipe,

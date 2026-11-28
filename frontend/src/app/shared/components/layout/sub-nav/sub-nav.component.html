@@ -6,7 +6,7 @@
       [routerLinkActiveOptions]="{ exact: tab.exact ?? false }"
       class="sub-nav-link"
     >
-      {{ tab.label }}
+      {{ tab.labelKey ? (tab.labelKey | transloco) : tab.label }}
     </a>
   }
 </nav>

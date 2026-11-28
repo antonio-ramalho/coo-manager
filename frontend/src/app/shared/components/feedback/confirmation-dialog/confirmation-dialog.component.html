@@ -24,7 +24,7 @@
         <h3 class="txt-h2 text-base md:text-lg">{{ title }}</h3>
       </div>
 
-      <button type="button" class="close-btn" (click)="onCancel()" title="Fechar">
+      <button type="button" class="close-btn" (click)="onCancel()" [title]="'common.actions.close' | transloco">
         <svg lucideX class="w-5 h-5"></svg>
       </button>
     </header>
@@ -52,7 +52,7 @@
         [disabled]="isSubmitting"
       >
         @if (isSubmitting) {
-        Processando...
+        {{ 'common.feedback.processing' | transloco }}
         } @else {
         {{ confirmText }}
         }

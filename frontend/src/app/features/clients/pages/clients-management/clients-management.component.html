@@ -1,11 +1,11 @@
 <!-- Bloqueio no mobile via diretiva @if: não executa subscrições nem chamadas HTTP -->
 @if (!isDesktop()) {
-<app-desktop-only-notice featureName="Gestão de Clientes"></app-desktop-only-notice>
+<app-desktop-only-notice [featureName]="'clients.title' | transloco"></app-desktop-only-notice>
 } @else {
 <div class="content-interface management-client-container">
   <header class="header-container">
-    <h1 class="txt-h1">Clientes</h1>
-    <button type="button" appButton variant="primary" routerLink="/home/clientes/cadastro">Novo cliente</button>
+    <h1 class="txt-h1">{{ 'clients.title' | transloco }}</h1>
+    <button type="button" appButton variant="primary" routerLink="/home/clientes/cadastro">{{ 'clients.newClient' | transloco }}</button>
   </header>
 
   <div class="content-body">
@@ -13,8 +13,8 @@
       @let pageData = (page$ | async) ?? { content: [], totalElements: 0 };
       <app-generic-list class="client-list" [items]="pageData.content"
         [totalItems]="pageData.totalElements" [currentPage]="currentPage" [loading]="loadingList"
-        loadingText="Buscando clientes..." searchPlaceholder="Buscar por nome, CPF ou CNPJ..."
-        altText="Nenhum cliente encontrado." (searchChanged)="applyFilters($event)" (pageChanged)="swappedPage($event)"
+        [loadingText]="'clients.listLoading' | transloco" [searchPlaceholder]="'clients.listSearchPlaceholder' | transloco"
+        [altText]="'clients.notFound' | transloco" (searchChanged)="applyFilters($event)" (pageChanged)="swappedPage($event)"
         (viewDetails)="viewDetails($event)" (deactivate)="deactivateClient($event)" (edit)="editClient($event)"
         (activate)="activateClient($event)">
       </app-generic-list>
@@ -24,13 +24,13 @@
       @let details = clientDetails$ | async;
       @if (loadingDetails) {
       <div class="card card-details-container">
-        <app-loading-spinner size="md" message="Carregando detalhes do cliente..."></app-loading-spinner>
+        <app-loading-spinner size="md" [message]="'clients.loadingDetails' | transloco"></app-loading-spinner>
       </div>
       } @else if (details) {
       <app-client-details-panel [details]="details" (edit)="editClient($event)"></app-client-details-panel>
       } @else {
       <div class="card card-details-container">
-        <div class="empty-state-message">Selecione um cliente na lista para ver os detalhes.</div>
+        <div class="empty-state-message">{{ 'clients.selectToView' | transloco }}</div>
       </div>
       }
     </main>

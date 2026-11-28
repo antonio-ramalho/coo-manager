@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { LucideCheckCircle, LucideCreditCard } from '@lucide/angular';
 import { ButtonComponent } from '../../../../shared/components/ui/button/button-component';
 import { BaseModalComponent } from '../../../../shared/components/feedback/base-modal/base-modal.component';
@@ -24,6 +25,7 @@ export interface SaleConfirmationItem {
   imports: [
     CommonModule,
     CurrencyPipe,
+    TranslocoPipe,
     ButtonComponent,
     BaseModalComponent,
     MeasureUnitAbbrPipe,

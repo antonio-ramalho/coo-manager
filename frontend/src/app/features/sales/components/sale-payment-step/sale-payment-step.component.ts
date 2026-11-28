@@ -1,6 +1,7 @@
 import { Component, Input, computed } from '@angular/core';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { TranslocoPipe } from '@jsverse/transloco';
 import {
   LucideCreditCard,
   LucideLayers,
@@ -23,6 +24,7 @@ export interface SimulatedInstallment {
     ReactiveFormsModule,
     CurrencyPipe,
     DatePipe,
+    TranslocoPipe,
     LucideCreditCard,
     LucideLayers,
   ],

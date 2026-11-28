@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
 import {
   LucideArrowLeft,
   LucideKeyRound,
@@ -26,6 +27,7 @@ export type ProfileTab = 'INFO' | 'PASSWORD' | 'TWO_FACTOR';
   standalone: true,
   imports: [
     CommonModule,
+    TranslocoPipe,
     LucideArrowLeft,
     LucideUser,
     LucideKeyRound,

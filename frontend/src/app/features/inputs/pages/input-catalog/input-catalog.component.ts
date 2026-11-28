@@ -3,6 +3,7 @@ import { AsyncPipe } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { BehaviorSubject, catchError, combineLatest, filter, map, Observable, of, switchMap, tap } from 'rxjs';
 import { ButtonComponent } from '../../../../shared/components/ui/button/button-component';
 import { GenericListComponent } from '../../../../shared/components/lists/generic-list/generic-list-component';
@@ -30,6 +31,7 @@ import { buildProductForm } from '../../forms/product-form.builder';
     ButtonComponent,
     AsyncPipe,
     ReactiveFormsModule,
+    TranslocoPipe,
     DesktopOnlyNoticeComponent,
     InputProductDetailsPanelComponent,
     LoadingSpinnerComponent,

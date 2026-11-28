@@ -1,6 +1,6 @@
 <app-standard-form-layout
-  [title]="isEditing ? 'Edição de cliente' : 'Cadastro de cliente'"
-  featureName="Cadastro de Clientes"
+  [title]="(isEditing ? 'clients.form.titleEdit' : 'clients.form.titleNew') | transloco"
+  [featureName]="'clients.title' | transloco"
   (cancel)="cancel()"
 >
   <form [formGroup]="masterForm" (ngSubmit)="save()" (submit)="$event.preventDefault()" class="form-container">
@@ -16,11 +16,11 @@
     >
       @switch (currentPage) {
         @case (1) {
-          <h3 class="step-title">Informações Básicas</h3>
+          <h3 class="step-title">{{ 'clients.form.stepBasic' | transloco }}</h3>
           <app-person-form [group]="basicInfoGroup"></app-person-form>
         }
         @case (2) {
-          <h3 class="step-title">Dados Específicos</h3>
+          <h3 class="step-title">{{ 'clients.form.stepSpecific' | transloco }}</h3>
           @if (personType === PersonType.NATURAL) {
             <app-natural-person-form-component [group]="specificDataGroup"></app-natural-person-form-component>
           } @else {
@@ -28,7 +28,7 @@
           }
         }
         @case (3) {
-          <h3 class="step-title">Endereço</h3>
+          <h3 class="step-title">{{ 'clients.form.stepAddress' | transloco }}</h3>
           <app-address-form [group]="addressGroup"></app-address-form>
         }
       }

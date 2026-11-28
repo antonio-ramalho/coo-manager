@@ -5,15 +5,15 @@
         <svg lucideCreditCard class="w-5 h-5 text-[var(--primary-base)]"></svg>
       </div>
       <div>
-        <h4 class="card-title">Condições Financeiras da Venda</h4>
-        <p class="card-subtitle">Selecione se o faturamento será à vista ou a prazo e defina o cronograma de vencimentos.</p>
+        <h4 class="card-title">{{ 'sales.wizard.paymentTitle' | transloco }}</h4>
+        <p class="card-subtitle">{{ 'sales.wizard.paymentSubtitle' | transloco }}</p>
       </div>
     </div>
 
     <div class="form-grid">
       <!-- Condição de Pagamento (À Vista / Parcelado) -->
       <div class="form-group">
-        <label class="txt-label">Condição de Pagamento</label>
+        <label class="txt-label">{{ 'sales.wizard.conditionLabel' | transloco }}</label>
         <div class="condition-toggle-group">
           @for (cond of paymentConditionsList; track cond.value) {
             <label class="condition-toggle-option" [class.is-selected]="formGroup.controls.paymentCondition.value === cond.value">
@@ -27,7 +27,7 @@
 
       <!-- Modalidade de Pagamento -->
       <div class="form-group">
-        <label class="txt-label" for="paymentMethodSelect">Modalidade / Meio de Pagamento</label>
+        <label class="txt-label" for="paymentMethodSelect">{{ 'sales.wizard.paymentMethodLabel' | transloco }}</label>
         <div class="select-wrapper">
           <select id="paymentMethodSelect" formControlName="paymentMethod" class="input-select">
             @for (method of paymentMethodsList; track method.value) {
@@ -41,10 +41,10 @@
     <!-- Campos específicos de Parcelamento -->
     @if (isInstallment) {
       <div class="installment-config-section">
-        <span class="section-label">Configuração do Parcelamento</span>
+        <span class="section-label">{{ 'sales.wizard.installmentConfigTitle' | transloco }}</span>
         <div class="installment-inputs-grid">
           <div class="form-group">
-            <label class="txt-label" for="installmentCount">Número de Parcelas</label>
+            <label class="txt-label" for="installmentCount">{{ 'sales.wizard.installmentCountLabel' | transloco }}</label>
             <input
               id="installmentCount"
               type="number"
@@ -56,7 +56,7 @@
           </div>
 
           <div class="form-group">
-            <label class="txt-label" for="firstDueDate">Vencimento da 1ª Parcela</label>
+            <label class="txt-label" for="firstDueDate">{{ 'sales.wizard.firstDueDateLabel' | transloco }}</label>
             <input
               id="firstDueDate"
               type="date"
@@ -66,7 +66,7 @@
           </div>
 
           <div class="form-group">
-            <label class="txt-label" for="intervalDays">Intervalo entre Parcelas (Dias)</label>
+            <label class="txt-label" for="intervalDays">{{ 'sales.wizard.intervalDaysLabel' | transloco }}</label>
             <input
               id="intervalDays"
               type="number"
@@ -83,16 +83,16 @@
             <table class="simulation-table">
               <thead>
                 <tr>
-                  <th>Parcela</th>
-                  <th>Data de Vencimento</th>
-                  <th class="text-right">Valor da Parcela</th>
+                  <th>{{ 'sales.details.installmentColumn' | transloco }}</th>
+                  <th>{{ 'sales.details.dueDateColumn' | transloco }}</th>
+                  <th class="text-right">{{ 'sales.details.installmentValueColumn' | transloco }}</th>
                 </tr>
               </thead>
               <tbody>
                 @for (item of simulatedInstallments; track item.number) {
                   <tr>
                     <td class="font-medium text-[var(--text-main)]">
-                      Parcela {{ item.number | number:'2.0-0' }} de {{ simulatedInstallments.length }}
+                      {{ 'sales.details.installmentColumn' | transloco }} {{ item.number | number:'2.0-0' }} de {{ simulatedInstallments.length }}
                     </td>
                     <td class="text-[var(--text-aux)] font-mono">
                       {{ item.dueDate | date:'dd/MM/yyyy' }}
@@ -115,7 +115,7 @@
         <label class="checkbox-label">
           <input type="checkbox" formControlName="immediatePayment" class="custom-checkbox" />
           <span class="checkbox-text">
-            <strong>Liquidação Imediata:</strong> Registrar esta venda como paga na emissão (status Pago).
+            {{ 'sales.wizard.immediatePaymentLabel' | transloco }}
           </span>
         </label>
       </div>

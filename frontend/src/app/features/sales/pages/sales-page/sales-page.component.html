@@ -1,11 +1,11 @@
 @if (!isDesktop()) {
-<app-desktop-only-notice featureName="Vendas"></app-desktop-only-notice>
+<app-desktop-only-notice [featureName]="'sales.title' | transloco"></app-desktop-only-notice>
 } @else {
 <div class="content-interface sales-container">
   <header class="header-container">
-    <h1 class="txt-h1">Vendas</h1>
+    <h1 class="txt-h1">{{ 'sales.title' | transloco }}</h1>
     <button type="button" appButton variant="primary" routerLink="/home/vendas/cadastro">
-      Nova venda
+      {{ 'sales.newSale' | transloco }}
     </button>
   </header>
 
@@ -35,4 +35,7 @@
 <app-sale-installments-dialog [isOpen]="isInstallmentsOpen()" [loading]="loadingInstallments()"
   [sale]="selectedInstallmentsSale()" [payingInstallmentId]="payingInstallmentId()"
   (close)="closeInstallmentsDialog()" (payInstallment)="onPayInstallment($event)"></app-sale-installments-dialog>
+
+<app-sale-refund-dialog [isOpen]="isRefundOpen()" [saleId]="refundingSaleId()" [loading]="loadingRefund()"
+  (close)="closeRefundDialog()" (confirm)="onConfirmRefund($event)"></app-sale-refund-dialog>
 }

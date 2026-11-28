@@ -1,9 +1,9 @@
 @if (!isDesktop()) {
-<app-desktop-only-notice featureName="Estoque e Inventário"></app-desktop-only-notice>
+<app-desktop-only-notice [featureName]="'inputs.title' | transloco"></app-desktop-only-notice>
 } @else {
 <div class="content-interface inventory-container">
   <header class="header-container">
-    <h1 class="txt-h1">Inventário</h1>
+    <h1 class="txt-h1">{{ 'inputs.inventoryTitle' | transloco }}</h1>
   </header>
 
   <div class="inventory-layout custom-scrollbar">
@@ -13,7 +13,7 @@
         [occupancy]="summary.occupancy"></app-stock-kpi-cards>
       } @else {
       <div class="card loading-card">
-        <app-loading-spinner size="sm" message="Carregando dados do inventário..."></app-loading-spinner>
+        <app-loading-spinner size="sm" [message]="'inputs.modals.loadingInventory' | transloco"></app-loading-spinner>
       </div>
       }
 
@@ -38,8 +38,8 @@
 
 <app-base-modal
   [isOpen]="isBatchModalOpen()"
-  [title]="editingBatchId() ? 'Editar Lote' : 'Cadastrar Novo Lote'"
-  [subtitle]="editingBatchId() ? 'Atualize as informações do lote selecionado' : 'Preencha os dados do lote para dar entrada no inventário de insumos'"
+  [title]="(editingBatchId() ? 'inputs.modals.editBatchTitle' : 'inputs.modals.newBatchTitle') | transloco"
+  [subtitle]="(editingBatchId() ? 'inputs.modals.editBatchSubtitle' : 'inputs.modals.newBatchSubtitle') | transloco"
   size="lg"
   minHeight="580px"
   (close)="closeBatchModal()"
@@ -55,10 +55,10 @@
 
   <div modal-footer class="modal-footer-actions">
     <button type="button" appButton variant="outline" (click)="closeBatchModal()" [disabled]="isSavingBatch()">
-      Cancelar
+      {{ 'common.actions.cancel' | transloco }}
     </button>
     <button type="button" appButton variant="primary" (click)="onSaveBatch()" [loading]="isSavingBatch()">
-      {{ editingBatchId() ? 'Salvar Alterações' : 'Cadastrar Lote' }}
+      {{ (editingBatchId() ? 'inputs.modals.saveChanges' : 'inputs.modals.createBatch') | transloco }}
     </button>
   </div>
 </app-base-modal>

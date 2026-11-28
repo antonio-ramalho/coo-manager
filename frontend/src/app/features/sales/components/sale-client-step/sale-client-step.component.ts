@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { LucideCalendar, LucideFileText, LucideUser, LucideUserCheck } from '@lucide/angular';
 import { LoadingSpinnerComponent } from '../../../../shared/components/ui/loading-spinner/loading-spinner.component';
 import { formatDocument } from '../../../../shared/utils/document-format';
@@ -16,6 +17,7 @@ import { SaleClientPreview } from '../../models/sales-transaction.model';
   imports: [
     CommonModule,
     DatePipe,
+    TranslocoPipe,
     LoadingSpinnerComponent,
     LucideUserCheck,
     LucideUser,

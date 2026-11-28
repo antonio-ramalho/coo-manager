@@ -1,10 +1,10 @@
 @if (!isDesktop()) {
-<app-desktop-only-notice featureName="Catálogo de Insumos"></app-desktop-only-notice>
+<app-desktop-only-notice [featureName]="'inputs.catalogTitle' | transloco"></app-desktop-only-notice>
 } @else {
 <div class="content-interface catalog-container">
   <header class="header-container">
-    <h1 class="txt-h1">Catálogo</h1>
-    <button type="button" appButton variant="primary" (click)="openProductModal()">Novo insumo</button>
+    <h1 class="txt-h1">{{ 'inputs.catalogTitle' | transloco }}</h1>
+    <button type="button" appButton variant="primary" (click)="openProductModal()">{{ 'inputs.newProduct' | transloco }}</button>
   </header>
 
   <div class="split-view-container">
@@ -15,9 +15,9 @@
         [items]="pageData.content"
         [currentPage]="currentPage"
         [loading]="loadingList"
-        loadingText="Buscando insumos no catálogo..."
-        searchPlaceholder="Buscar por nome, código ou ncm..."
-        altText="Nenhum insumo encontrado."
+        [loadingText]="'inputs.catalog.loading' | transloco"
+        [searchPlaceholder]="'inputs.catalog.searchPlaceholder' | transloco"
+        [altText]="'inputs.catalog.notFound' | transloco"
         (searchChanged)="applyFilters($event)"
         (pageChanged)="swappedPage($event)"
         (viewDetails)="viewDetails($event)"
@@ -31,7 +31,7 @@
       @let details = productDetails$ | async;
       @if (loadingDetails) {
       <div class="card card-details-container">
-        <app-loading-spinner size="md" message="Carregando detalhes do insumo..."></app-loading-spinner>
+        <app-loading-spinner size="md" [message]="'inputs.catalog.loadingDetails' | transloco"></app-loading-spinner>
       </div>
       } @else if (details) {
       <app-input-product-details-panel [product]="details" (edit)="editProduct($event)">
@@ -39,7 +39,7 @@
       } @else {
       <div class="card card-details-container">
         <div class="empty-state">
-          Selecione um insumo na lista para ver os detalhes.
+          {{ 'inputs.catalog.selectToView' | transloco }}
         </div>
       </div>
       }
@@ -49,8 +49,8 @@
 
 <app-base-modal
   [isOpen]="isProductModalOpen()"
-  [title]="editingProductId() ? 'Editar Insumo' : 'Cadastrar Novo Insumo'"
-  [subtitle]="editingProductId() ? 'Atualize as informações do produto no catálogo' : 'Preencha as informações básicas para adicionar um produto ao catálogo'"
+  [title]="(editingProductId() ? 'inputs.modals.editProductTitle' : 'inputs.modals.newProductTitle') | transloco"
+  [subtitle]="(editingProductId() ? 'inputs.modals.editProductSubtitle' : 'inputs.modals.newProductSubtitle') | transloco"
   size="lg"
   minHeight="580px"
   (close)="closeProductModal()"
@@ -61,10 +61,10 @@
 
   <div modal-footer class="modal-footer-actions">
     <button type="button" appButton variant="outline" (click)="closeProductModal()" [disabled]="isSavingProduct()">
-      Cancelar
+      {{ 'common.actions.cancel' | transloco }}
     </button>
     <button type="button" appButton variant="primary" (click)="onSaveProduct()" [loading]="isSavingProduct()">
-      {{ editingProductId() ? 'Salvar Alterações' : 'Cadastrar Insumo' }}
+      {{ (editingProductId() ? 'inputs.modals.saveChanges' : 'inputs.modals.createProduct') | transloco }}
     </button>
   </div>
 </app-base-modal>

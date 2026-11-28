@@ -1,6 +1,6 @@
 <div [formGroup]="group" class="grid grid-cols-1 md:grid-cols-12 gap-6">
   <div class="flex flex-col gap-1 md:col-span-4">
-    <label class="txt-label" for="zipCode">CEP <span class="txt-required">*</span></label>
+    <label class="txt-label" for="zipCode">{{ 'common.address.cep' | transloco }} <span class="txt-required">*</span></label>
     <input
       id="zipCode"
       type="text"
@@ -13,50 +13,50 @@
   </div>
 
   <div class="flex flex-col gap-1 md:col-span-8">
-    <label class="txt-label" for="city">Cidade <span class="txt-required">*</span></label>
+    <label class="txt-label" for="city">{{ 'common.address.city' | transloco }} <span class="txt-required">*</span></label>
     <input
       id="city"
       type="text"
       formControlName="city"
       [class.input-error]="group.get('city')?.invalid && group.get('city')?.touched"
       class="input-base txt-body"
-      placeholder="Digite o nome da cidade">
+      [placeholder]="'common.address.cityPlaceholder' | transloco">
     <app-input-error [control]="group.get('city')"></app-input-error>
   </div>
 
   <div class="flex flex-col gap-1 md:col-span-4">
-    <label class="txt-label" for="neighborhood">Bairro <span class="txt-required">*</span></label>
+    <label class="txt-label" for="neighborhood">{{ 'common.address.neighborhood' | transloco }} <span class="txt-required">*</span></label>
     <input
       id="neighborhood"
       type="text"
       formControlName="neighborhood"
       [class.input-error]="group.get('neighborhood')?.invalid && group.get('neighborhood')?.touched"
       class="input-base txt-body"
-      placeholder="Digite o Bairro...">
+      [placeholder]="'common.address.neighborhoodPlaceholder' | transloco">
     <app-input-error [control]="group.get('neighborhood')"></app-input-error>
   </div>
 
   <div class="flex flex-col gap-1 md:col-span-8">
-    <label class="txt-label" for="street">Logradouro <span class="txt-required">*</span></label>
+    <label class="txt-label" for="street">{{ 'common.address.street' | transloco }} <span class="txt-required">*</span></label>
     <input
       id="street"
       type="text"
       formControlName="street"
       [class.input-error]="group.get('street')?.invalid && group.get('street')?.touched"
       class="input-base txt-body"
-      placeholder="Rua de marechal barbosa">
+      [placeholder]="'common.address.streetPlaceholder' | transloco">
     <app-input-error [control]="group.get('street')"></app-input-error>
   </div>
 
   <div class="flex flex-col gap-1 md:col-span-8">
-    <label class="txt-label" for="state">Estado <span class="txt-required">*</span></label>
+    <label class="txt-label" for="state">{{ 'common.address.state' | transloco }} <span class="txt-required">*</span></label>
     <select
       id="state"
       formControlName="state"
       class="appearance-none input-base txt-body"
       [class.input-error]="group.get('state')?.invalid && group.get('state')?.touched"
     >
-      <option value="" disabled selected>Selecione um estado...</option>
+      <option value="" disabled selected>{{ 'common.address.selectState' | transloco }}</option>
       @for (state of states; track state[0]) {
         <option [value]="state[0]">
           {{ state[1] }}
@@ -67,13 +67,13 @@
   </div>
 
   <div class="flex flex-col gap-1 md:col-span-4">
-    <label class="txt-label" for="number">Número</label>
+    <label class="txt-label" for="number">{{ 'common.address.number' | transloco }}</label>
     <input
       #numberInput
       id="number"
       type="text"
       formControlName="number"
       class="input-base txt-body"
-      placeholder="Digite o número da casa...">
+      [placeholder]="'common.address.numberPlaceholder' | transloco">
   </div>
 </div>

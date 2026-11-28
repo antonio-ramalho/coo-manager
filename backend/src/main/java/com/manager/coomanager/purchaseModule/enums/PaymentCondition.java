@@ -7,7 +7,7 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum PaymentCondition {
     IN_CASH("À Vista"),
-    INSTALLMENT("A Prazo / Parcelado");
+    INSTALLMENT("A Prazo");
 
     private final String description;
 }

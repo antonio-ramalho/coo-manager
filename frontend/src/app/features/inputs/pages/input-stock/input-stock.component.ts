@@ -13,6 +13,7 @@ import { StockSidebarWidgetsComponent } from '../../components/stock-sidebar-wid
 import { LoadingSpinnerComponent } from '../../../../shared/components/ui/loading-spinner/loading-spinner.component';
 import { BaseModalComponent } from '../../../../shared/components/feedback/base-modal/base-modal.component';
 import { BatchFormComponent } from '../../../../shared/components/forms/batch-form/batch-form.component';
+import { ConfirmationDialogComponent } from '../../../../shared/components/feedback/confirmation-dialog/confirmation-dialog.component';
 import { InventoryApiService } from '../../data/inventory-api.service';
 import { InputBatchApiService } from '../../data/input-batch-api.service';
 import { InputProductApiService } from '../../data/input-product-api.service';
@@ -44,6 +45,7 @@ import { Page } from '../../../../core/models/page.model';
     LoadingSpinnerComponent,
     BaseModalComponent,
     BatchFormComponent,
+    ConfirmationDialogComponent,
   ],
   templateUrl: './input-stock.component.html',
   styleUrls: ['./input-stock.component.scss'],
@@ -83,6 +85,10 @@ export class InputStockComponent {
   loadingBatches = false;
   loadingExpiring = false;
   loadingExpired = false;
+
+  readonly isDeactivateBatchConfirmOpen = signal(false);
+  readonly deactivatingBatchId = signal<number | null>(null);
+  readonly isDeactivatingBatch = signal(false);
 
   readonly summary$: Observable<InventoryDashboard | null> = this.refreshTrigger$.pipe(
     switchMap(() =>
@@ -191,12 +197,28 @@ export class InputStockComponent {
     }
 
     onDeactivateBatch(id: number): void {
+      this.deactivatingBatchId.set(id);
+      this.isDeactivateBatchConfirmOpen.set(true);
+    }
+
+    closeDeactivateBatchConfirm(): void {
+      this.isDeactivateBatchConfirmOpen.set(false);
+      this.deactivatingBatchId.set(null);
+    }
+
+    onConfirmDeactivateBatch(): void {
+      const id = this.deactivatingBatchId();
+      if (!id) return;
+      this.isDeactivatingBatch.set(true);
       this.batchService.delete(id).subscribe({
         next: () => {
+          this.isDeactivatingBatch.set(false);
           this.toastService.showSuccess('Lote desativado com sucesso.');
+          this.closeDeactivateBatchConfirm();
           this.refreshTrigger$.next();
         },
         error: (err: unknown) => {
+          this.isDeactivatingBatch.set(false);
           this.toastService.showError('Erro ao desativar o lote.');
           console.error(err);
         },

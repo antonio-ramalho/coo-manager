@@ -6,8 +6,8 @@
     [class.lg:shrink-0]="!horizontalLayout" [class.stepper-horizontal-aside]="horizontalLayout"
     [class.lg:sticky]="fluidHeight && !horizontalLayout" [class.lg:top-0]="fluidHeight && !horizontalLayout">
     <div>
-      <h2 class="txt-h2 mb-0.5">Progresso do Cadastro</h2>
-      <p class="txt-aux text-xs sm:text-sm">Passo {{ currentStep }} de {{ steps.length }}: <strong>{{ steps[currentStep
+      <h2 class="txt-h2 mb-0.5">{{ 'common.stepper.progress' | transloco }}</h2>
+      <p class="txt-aux text-xs sm:text-sm">{{ 'common.stepper.stepOf' | transloco: { current: currentStep, total: steps.length } }} <strong>{{ steps[currentStep
           - 1] }}</strong></p>
       <div class="w-full bg-[var(--border-neutral)] h-1.5 rounded-full mt-2 overflow-hidden">
         <div class="bg-[var(--primary-base)] h-full transition-all duration-300"
@@ -55,27 +55,27 @@
       <footer
         class="bg-[var(--bg-surface-hover)] rounded-b-[var(--radius-card)] py-3 px-4 sm:px-6 border-t border-[var(--border-neutral)] flex flex-col-reverse sm:flex-row justify-between items-center gap-3 mt-auto shrink-0">
         <button type="button" appButton variant="surface" class="w-full sm:w-auto" (click)="cancel.emit()">
-          Cancelar
+          {{ 'common.actions.cancel' | transloco }}
         </button>
 
         <div class="flex items-center gap-3 sm:gap-4 w-full sm:w-auto justify-end">
           @if (currentStep > 1) {
           <button type="button" appButton variant="outline" class="flex-1 sm:flex-none" (click)="back.emit()">
-            Anterior
+            {{ 'common.actions.previous' | transloco }}
           </button>
           }
 
           @if (currentStep < steps.length) { <button type="button" appButton variant="primary"
             class="flex-1 sm:flex-none" (click)="next.emit()" [disabled]="nextDisabled">
-            Próximo Passo
+            {{ 'common.stepper.nextStep' | transloco }}
             </button>
             } @else {
             <button type="submit" appButton variant="primary" class="flex-1 sm:flex-none"
               [disabled]="submitDisabled || isSubmitting">
               @if (isSubmitting) {
-              A enviar...
+              {{ 'common.stepper.submitting' | transloco }}
               } @else {
-              Finalizar Cadastro
+              {{ 'common.stepper.finishRegistration' | transloco }}
               }
             </button>
             }

@@ -38,4 +38,14 @@
 
 <app-sale-refund-dialog [isOpen]="isRefundOpen()" [saleId]="refundingSaleId()" [loading]="loadingRefund()"
   (close)="closeRefundDialog()" (confirm)="onConfirmRefund($event)"></app-sale-refund-dialog>
+
+<app-confirmation-dialog
+  [isOpen]="isCancelConfirmOpen()"
+  variant="danger"
+  [title]="'common.dialogs.cancelSaleTitle' | transloco"
+  [message]="'common.dialogs.cancelSaleMessage' | transloco"
+  [isSubmitting]="isCanceling()"
+  (confirm)="onConfirmCancelSale()"
+  (cancel)="closeCancelConfirmDialog()">
+</app-confirmation-dialog>
 }

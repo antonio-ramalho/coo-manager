@@ -62,4 +62,14 @@
     </button>
   </div>
 </app-base-modal>
+
+<app-confirmation-dialog
+  [isOpen]="isDeactivateBatchConfirmOpen()"
+  variant="danger"
+  [title]="'common.dialogs.deactivateBatchTitle' | transloco"
+  [message]="'common.dialogs.deactivateBatchMessage' | transloco"
+  [isSubmitting]="isDeactivatingBatch()"
+  (confirm)="onConfirmDeactivateBatch()"
+  (cancel)="closeDeactivateBatchConfirm()">
+</app-confirmation-dialog>
 }

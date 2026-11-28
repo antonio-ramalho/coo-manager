@@ -1,45 +1,45 @@
 <div class="address-container">
-  <h3 class="h3">Endereço</h3>
+  <h3 class="h3">{{ 'common.address.title' | transloco }}</h3>
   <div class="data-container">
     <svg lucideEarth class="icon-container"></svg>
     <div class="spans-container">
-      <span class="title-data">Cidade</span>
-      <span class="span-data">{{ city }}</span>
+      <span class="title-data">{{ 'common.address.city' | transloco }}</span>
+      <span class="span-data truncate" [title]="city">{{ city }}</span>
     </div>
   </div>
   <div class="data-container">
     <svg lucideMapPin class="icon-container"></svg>
     <div class="spans-container">
-      <span class="title-data">Bairro</span>
-      <span class="span-data">{{ neighborhood }}</span>
+      <span class="title-data">{{ 'common.address.neighborhood' | transloco }}</span>
+      <span class="span-data truncate" [title]="neighborhood">{{ neighborhood }}</span>
     </div>
   </div>
   <div class="data-container">
     <svg lucideRoad class="icon-container"></svg>
     <div class="spans-container">
-      <span class="title-data">Rua</span>
-      <span class="span-data">{{ street }}</span>
+      <span class="title-data">{{ 'common.address.street' | transloco }}</span>
+      <span class="span-data truncate" [title]="street || ''">{{ street }}</span>
     </div>
   </div>
   <div class="data-container">
     <svg lucideMapPinHouse class="icon-container"></svg>
     <div class="spans-container">
-      <span class="title-data">Número</span>
-      <span class="span-data">{{ houseNumber }}</span>
+      <span class="title-data">{{ 'common.address.number' | transloco }}</span>
+      <span class="span-data truncate" [title]="houseNumber || ''">{{ houseNumber }}</span>
     </div>
   </div>
   <div class="data-container">
     <svg lucidePackage class="icon-container"></svg>
     <div class="spans-container">
-      <span class="title-data">Cep</span>
-      <span class="span-data">{{ zipCode | cep}}</span>
+      <span class="title-data">{{ 'common.address.cep' | transloco }}</span>
+      <span class="span-data truncate" [title]="zipCode ? (zipCode | cep) : ''">{{ zipCode | cep }}</span>
     </div>
   </div>
   <div class="data-container">
     <svg lucideSatellite class="icon-container"></svg>
     <div class="spans-container">
-      <span class="title-data">Estado</span>
-      <span class="span-data">{{ state | stateDescription }}</span>
+      <span class="title-data">{{ 'common.address.state' | transloco }}</span>
+      <span class="span-data truncate" [title]="state ? (state | stateDescription) : ''">{{ state | stateDescription }}</span>
     </div>
   </div>
 </div>

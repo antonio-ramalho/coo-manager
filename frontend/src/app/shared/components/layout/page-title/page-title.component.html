@@ -1,7 +1,7 @@
 <header class="flex items-center gap-4 mb-3 md:mb-4 shrink-0">
   @if (showBackButton) {
   <button type="button" appButton variant="surface" size="circle" class="w-10 h-10 p-1 rounded-full cursor-pointer"
-    (click)="back.emit()" aria-label="Voltar">
+    (click)="back.emit()" [attr.aria-label]="'common.actions.back' | transloco" [title]="'common.actions.back' | transloco">
     <svg lucideArrowLeft class="w-5 h-5"></svg>
   </button>
   }

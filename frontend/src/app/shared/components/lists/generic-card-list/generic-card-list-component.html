@@ -15,8 +15,8 @@
       <div (click)="$event.stopPropagation()">
         <app-action-menu
           [items]="getMenuItems()"
-          triggerTitle="Opções"
-          triggerAriaLabel="Abrir opções do item"
+          [triggerTitle]="'common.actions.options' | transloco"
+          [triggerAriaLabel]="'common.actions.optionsAria' | transloco"
         ></app-action-menu>
       </div>
 

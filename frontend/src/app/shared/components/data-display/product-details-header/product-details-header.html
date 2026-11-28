@@ -4,33 +4,33 @@
       <svg lucidePackage class="w-8 h-8 text-(--text-aux)"></svg>
     </div>
 
-    <div class="flex flex-col">
-      <div class="flex items-center gap-3">
-        <h2 class="txt-h2">{{ name }}</h2>
+    <div class="flex flex-col min-w-0 flex-1">
+      <div class="flex items-center gap-3 min-w-0">
+        <h2 class="txt-h2 truncate" [title]="name">{{ name }}</h2>
         @if (status === ProductCatalogStatus.ACTIVE || status === 'ACTIVE') {
-        <span class="status-badge-active">
-          Ativo
+        <span class="status-badge-active shrink-0">
+          {{ 'common.product.active' | transloco }}
         </span>
         }
         @else if (status === ProductCatalogStatus.DEVELOPMENT || status === 'DEVELOPMENT') {
-        <span class="status-badge-development">
-          Desenvolvendo
+        <span class="status-badge-development shrink-0">
+          {{ 'common.product.development' | transloco }}
         </span>
         }
         @else {
-        <span class="status-badge-inactive">
-          Inativo
+        <span class="status-badge-inactive shrink-0">
+          {{ 'common.product.inactive' | transloco }}
         </span>
         }
       </div>
       @if (code) {
-      <span class="txt-aux mt-1">Cód: {{ code }}</span>
+      <span class="txt-aux mt-1 truncate" [title]="code">{{ 'common.product.codePrefix' | transloco }} {{ code }}</span>
       }
     </div>
   </div>
 
-  <div class="actions-group">
-    <button appButton variant="surface" size="icon" (click)="onEditProduct($event)">
+  <div class="actions-group shrink-0">
+    <button appButton variant="surface" size="icon" (click)="onEditProduct($event)" [title]="'common.actions.edit' | transloco">
       <svg lucideSquarePen class="w-5 h-5"></svg>
     </button>
   </div>

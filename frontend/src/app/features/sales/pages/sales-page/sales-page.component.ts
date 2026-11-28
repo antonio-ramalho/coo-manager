@@ -12,6 +12,7 @@ import { SalesAlertsWidgetComponent } from '../../components/sales-alerts-widget
 import { SaleDetailsDialogComponent } from '../../components/sale-details-dialog/sale-details-dialog.component';
 import { SaleInstallmentsDialogComponent } from '../../components/sale-installments-dialog/sale-installments-dialog.component';
 import { SaleRefundDialogComponent } from '../../components/sale-refund-dialog/sale-refund-dialog.component';
+import { ConfirmationDialogComponent } from '../../../../shared/components/feedback/confirmation-dialog/confirmation-dialog.component';
 import { SalesApiService } from '../../data/sales-api.service';
 import { ToastService } from '../../../../core/services/toast.service';
 import { InstallmentAlertsDto, SalesDto, SalesTableItem } from '../../models/sales-transaction.model';
@@ -32,6 +33,7 @@ import { Page } from '../../../../core/models/page.model';
     SaleDetailsDialogComponent,
     SaleInstallmentsDialogComponent,
     SaleRefundDialogComponent,
+    ConfirmationDialogComponent,
   ],
   templateUrl: './sales-page.component.html',
   styleUrls: ['./sales-page.component.scss'],
@@ -66,6 +68,10 @@ export class SalesPageComponent {
   readonly isRefundOpen = signal(false);
   readonly refundingSaleId = signal<number | null>(null);
   readonly loadingRefund = signal(false);
+
+  readonly isCancelConfirmOpen = signal(false);
+  readonly cancelingSaleId = signal<number | null>(null);
+  readonly isCanceling = signal(false);
 
   readonly pagedSales$: Observable<Page<SalesTableItem>> = combineLatest([
     this.pageIndex$,
@@ -185,15 +191,31 @@ export class SalesPageComponent {
   }
 
   onCancelSale(id: number): void {
+    this.cancelingSaleId.set(id);
+    this.isCancelConfirmOpen.set(true);
+  }
+
+  closeCancelConfirmDialog(): void {
+    this.isCancelConfirmOpen.set(false);
+    this.cancelingSaleId.set(null);
+  }
+
+  onConfirmCancelSale(): void {
+    const id = this.cancelingSaleId();
+    if (!id) return;
+    this.isCanceling.set(true);
     this.salesService
       .cancelSale(id)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
+          this.isCanceling.set(false);
           this.toastService.showSuccess('Venda cancelada com sucesso.');
+          this.closeCancelConfirmDialog();
           this.refreshTrigger$.next();
         },
         error: (err: unknown) => {
+          this.isCanceling.set(false);
           console.error(err);
         },
       });

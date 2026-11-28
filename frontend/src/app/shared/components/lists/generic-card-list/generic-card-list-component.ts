@@ -1,4 +1,5 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ButtonComponent } from '../../ui/button/button-component';
 import { LucideArrowRight } from '@lucide/angular';
 import { ActionMenuComponent } from '../../ui/action-menu/action-menu.component';
@@ -6,11 +7,13 @@ import { ActionMenuItem } from '../../ui/action-menu/action-menu-item.model';
 
 @Component({
   selector: 'app-generic-card-list-component',
-  imports: [ButtonComponent, LucideArrowRight, ActionMenuComponent],
+  imports: [ButtonComponent, LucideArrowRight, ActionMenuComponent, TranslocoPipe],
   standalone: true,
   templateUrl: './generic-card-list-component.html',
 })
 export class GenericCardListComponent {
+  private readonly translocoService = inject(TranslocoService);
+
   @Input() id!: number;
   @Input() title!: string;
   @Input() subtitle!: string;
@@ -24,21 +27,21 @@ export class GenericCardListComponent {
   getMenuItems(): ActionMenuItem[] {
     const items: ActionMenuItem[] = [
       {
-        label: 'Editar',
+        label: this.translocoService.translate('common.actions.edit'),
         action: () => this.edit.emit(this.id),
       },
     ];
 
     if (this.status) {
       items.push({
-        label: 'Desativar',
+        label: this.translocoService.translate('common.actions.deactivate'),
         danger: true,
         dividerAbove: true,
         action: () => this.deactivate.emit(this.id),
       });
     } else {
       items.push({
-        label: 'Ativar',
+        label: this.translocoService.translate('common.actions.activate'),
         success: true,
         dividerAbove: true,
         action: () => this.activate.emit(this.id),

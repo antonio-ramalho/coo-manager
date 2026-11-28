@@ -11,7 +11,7 @@ public enum PaymentMethod {
     BANK_SLIP("Boleto Bancário"),
     CREDIT_CARD("Cartão de Crédito"),
     DEBIT_CARD("Cartão de Débito"),
-    BARTER("Desconto em Produção / Safra");
+    BARTER("Desconto em Produção");
 
     private final String description;
 }

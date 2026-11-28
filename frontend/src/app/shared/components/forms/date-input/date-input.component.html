@@ -19,8 +19,8 @@
     class="calendar-trigger"
     [disabled]="isDisabled"
     (click)="openCalendar()"
-    aria-label="Abrir calendário"
-    title="Abrir calendário"
+    [attr.aria-label]="'common.calendar.open' | transloco"
+    [title]="'common.calendar.open' | transloco"
   >
     <svg lucideCalendar class="w-4 h-4"></svg>
   </button>

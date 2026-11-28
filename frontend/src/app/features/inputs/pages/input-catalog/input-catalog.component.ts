@@ -12,6 +12,7 @@ import { InputProductDetailsPanelComponent } from '../../components/input-produc
 import { LoadingSpinnerComponent } from '../../../../shared/components/ui/loading-spinner/loading-spinner.component';
 import { BaseModalComponent } from '../../../../shared/components/feedback/base-modal/base-modal.component';
 import { ProductFormComponent } from '../../../../shared/components/forms/product-form/product-form.component';
+import { ConfirmationDialogComponent } from '../../../../shared/components/feedback/confirmation-dialog/confirmation-dialog.component';
 import { ListCardItem } from '../../../../shared/models/list-card-item.model';
 import { InputProductApiService } from '../../data/input-product-api.service';
 import { ToastService } from '../../../../core/services/toast.service';
@@ -37,6 +38,7 @@ import { buildProductForm } from '../../forms/product-form.builder';
     LoadingSpinnerComponent,
     BaseModalComponent,
     ProductFormComponent,
+    ConfirmationDialogComponent,
   ],
   templateUrl: './input-catalog.component.html',
   styleUrls: ['./input-catalog.component.scss'],
@@ -55,6 +57,9 @@ export class InputCatalogComponent {
   readonly isProductModalOpen = signal(false);
   readonly editingProductId = signal<number | null>(null);
   readonly isSavingProduct = signal(false);
+  readonly isDeactivateProductConfirmOpen = signal(false);
+  readonly deactivatingProductId = signal<number | null>(null);
+  readonly isDeactivatingProduct = signal(false);
   readonly productForm: FormGroup = buildProductForm(this.fb);
 
   private readonly currentPageSubject = new BehaviorSubject<number>(1);
@@ -138,15 +143,31 @@ export class InputCatalogComponent {
   }
 
   deactivateProduct(id: number): void {
+    this.deactivatingProductId.set(id);
+    this.isDeactivateProductConfirmOpen.set(true);
+  }
+
+  closeDeactivateProductConfirm(): void {
+    this.isDeactivateProductConfirmOpen.set(false);
+    this.deactivatingProductId.set(null);
+  }
+
+  onConfirmDeactivateProduct(): void {
+    const id = this.deactivatingProductId();
+    if (!id) return;
+    this.isDeactivatingProduct.set(true);
     this.productService.delete(id).subscribe({
       next: () => {
+        this.isDeactivatingProduct.set(false);
         this.toastService.showSuccess('Insumo desativado com sucesso.');
+        this.closeDeactivateProductConfirm();
         this.currentPageSubject.next(this.currentPage);
         if (this.selectedProductIdSubject.value === id) {
           this.selectedProductIdSubject.next(id);
         }
       },
       error: (error: unknown) => {
+        this.isDeactivatingProduct.set(false);
         this.toastService.showError('Erro ao desativar o insumo.');
         console.error(error);
       },

@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { LucideArrowLeft } from '@lucide/angular';
 import { ButtonComponent } from '../../ui/button/button-component';
 
@@ -7,7 +8,7 @@ import { ButtonComponent } from '../../ui/button/button-component';
  */
 @Component({
   selector: 'app-page-title',
-  imports: [LucideArrowLeft, ButtonComponent],
+  imports: [LucideArrowLeft, ButtonComponent, TranslocoPipe],
   templateUrl: './page-title.component.html',
 })
 export class PageTitleComponent {

@@ -6,7 +6,7 @@
 }
 
 .info-group {
-  @apply flex gap-4 items-center;
+  @apply flex gap-4 items-center min-w-0 flex-1;
 }
 
 .avatar-container {

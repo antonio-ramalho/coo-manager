@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { NgClass } from '@angular/common';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ButtonComponent } from '../../ui/button/button-component';
 
 /**
@@ -7,7 +8,7 @@ import { ButtonComponent } from '../../ui/button/button-component';
  */
 @Component({
   selector: 'app-stepper-layout',
-  imports: [ButtonComponent, NgClass],
+  imports: [ButtonComponent, NgClass, TranslocoPipe],
   templateUrl: './stepper.component.html',
   styleUrl: './stepper.component.scss',
 })

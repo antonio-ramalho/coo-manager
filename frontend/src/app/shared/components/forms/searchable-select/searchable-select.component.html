@@ -13,7 +13,7 @@
     <div class="flex items-center gap-1 shrink-0">
       <button type="button" (click)="clearSelection($event)"
         class="text-[var(--text-aux)] hover:text-[var(--red-alert)] p-1 rounded-sm transition-colors cursor-pointer"
-        title="Limpar seleção">
+        [title]="'common.forms.clearSelection' | transloco">
         <svg lucideX class="w-4 h-4"></svg>
       </button>
       <svg lucideChevronDown class="w-4 h-4 text-[var(--text-aux)] pointer-events-none"></svg>
@@ -52,7 +52,7 @@
         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
       </svg>
-      <span>Buscando registros...</span>
+      <span>{{ 'common.forms.searchingRecords' | transloco }}</span>
     </div>
     } @else if (displayedOptions.length === 0) {
     <div class="p-3 text-xs text-center text-[var(--text-aux)]">

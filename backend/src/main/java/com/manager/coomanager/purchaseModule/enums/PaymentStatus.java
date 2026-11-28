@@ -12,7 +12,7 @@ public enum PaymentStatus {
     CANCELED("Cancelado"),
     COMPLETED("Vencido"),
     PENDING("Pendente"),
-    REFUNDED("Estornado/Devolvido");
+    REFUNDED("Estornado");
 
     private final String description;
 
@@ -22,13 +22,15 @@ public enum PaymentStatus {
 
     public void validateCanModify() {
         if (!canBeModified()) {
-            throw new DomainException("Não é possível alterar uma venda que já foi totalmente liquidada, cancelada ou estornada.");
+            throw new DomainException(
+                    "Não é possível alterar uma venda que já foi totalmente liquidada, cancelada ou estornada.");
         }
     }
 
     public boolean canTransitionTo(PaymentStatus nextStatus) {
         if (this == PENDING) {
-            return nextStatus == PARTIALLY_PAID || nextStatus == PAID || nextStatus == CANCELED || nextStatus == COMPLETED;
+            return nextStatus == PARTIALLY_PAID || nextStatus == PAID || nextStatus == CANCELED
+                    || nextStatus == COMPLETED;
         }
         if (this == PARTIALLY_PAID) {
             return nextStatus == PAID || nextStatus == CANCELED || nextStatus == REFUNDED;

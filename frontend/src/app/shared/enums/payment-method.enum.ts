@@ -13,5 +13,5 @@ export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
   [PaymentMethod.BANK_SLIP]: 'Boleto Bancário',
   [PaymentMethod.CREDIT_CARD]: 'Cartão de Crédito',
   [PaymentMethod.DEBIT_CARD]: 'Cartão de Débito',
-  [PaymentMethod.BARTER]: 'Desconto em Safra / Barter',
+  [PaymentMethod.BARTER]: 'Desconto em Safra',
 };

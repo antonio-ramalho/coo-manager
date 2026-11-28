@@ -1,11 +1,11 @@
 <div class="basic-info-card">
-  <h3 class="card-title">Informações básicas</h3>
+  <h3 class="card-title">{{ 'common.person.basicInfo' | transloco }}</h3>
 
   <div class="info-row">
     <svg lucideCake class="row-icon"></svg>
     <div class="row-content">
       <span class="row-label">{{ documentLabel }}</span>
-      <span class="row-value">{{ documentNumber | cpfCnpj }}</span>
+      <span class="row-value truncate" [title]="documentNumber ? (documentNumber | cpfCnpj) : ''">{{ documentNumber | cpfCnpj }}</span>
     </div>
   </div>
 
@@ -13,8 +13,8 @@
     <div class="info-row">
       <svg lucideVenus class="row-icon"></svg>
       <div class="row-content">
-        <span class="row-label">Gênero</span>
-        <span class="row-value">{{ gender | genderLabel }}</span>
+        <span class="row-label">{{ 'common.person.gender' | transloco }}</span>
+        <span class="row-value truncate" [title]="gender ? (gender | genderLabel) : ''">{{ gender | genderLabel }}</span>
       </div>
     </div>
   }
@@ -23,23 +23,23 @@
     <svg lucideCake class="row-icon"></svg>
     <div class="row-content">
       <span class="row-label">{{ dataLabel }}</span>
-      <span class="row-value">{{ dataValue | date:'dd/MM/yyyy' }}</span>
+      <span class="row-value truncate" [title]="dataValue ? (dataValue | date:'dd/MM/yyyy') : ''">{{ dataValue | date:'dd/MM/yyyy' }}</span>
     </div>
   </div>
 
   <div class="info-row">
     <svg lucidePhone class="row-icon"></svg>
     <div class="row-content">
-      <span class="row-label">Número de celular</span>
-      <span class="row-value">{{ phone | phone }}</span>
+      <span class="row-label">{{ 'common.person.phone' | transloco }}</span>
+      <span class="row-value truncate" [title]="phone ? (phone | phone) : ''">{{ phone | phone }}</span>
     </div>
   </div>
 
   <div class="info-row">
     <svg lucideMail class="row-icon"></svg>
     <div class="row-content">
-      <span class="row-label">Email</span>
-      <span class="row-value break-email">{{ email }}</span>
+      <span class="row-label">{{ 'common.person.email' | transloco }}</span>
+      <span class="row-value truncate break-email" [title]="email">{{ email }}</span>
     </div>
   </div>
 </div>

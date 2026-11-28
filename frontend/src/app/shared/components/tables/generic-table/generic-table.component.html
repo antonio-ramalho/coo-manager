@@ -16,7 +16,7 @@
       <tr>
         <td [attr.colspan]="columns.length" class="text-center py-8">
           <div class="flex items-center justify-center gap-2 text-(--text-aux) text-sm">
-            <span class="animate-pulse">Carregando dados...</span>
+            <span class="animate-pulse">{{ 'common.feedback.loading' | transloco }}</span>
           </div>
         </td>
       </tr>
@@ -40,7 +40,7 @@
           <ng-container
             *ngTemplateOutlet="getTemplate(col.key)!; context: { $implicit: row, column: col }"></ng-container>
           } @else if (col.type === 'badge') {
-          <span class="badge" [ngClass]="col.cellClass ? col.cellClass(row) : ''">
+          <span class="badge truncate inline-block max-w-full" [title]="getCellValue(row, col) || ''" [ngClass]="col.cellClass ? col.cellClass(row) : ''">
             {{ getCellValue(row, col) }}
           </span>
           } @else if (col.type === 'date') {
@@ -48,7 +48,7 @@
           } @else if (col.type === 'currency') {
           <span>{{ getCellValue(row, col) | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
           } @else {
-          <span [ngClass]="col.cellClass ? col.cellClass(row) : ''">
+          <span class="truncate block max-w-full" [title]="getCellValue(row, col) || ''" [ngClass]="col.cellClass ? col.cellClass(row) : ''">
             {{ getCellValue(row, col) }}
           </span>
           }

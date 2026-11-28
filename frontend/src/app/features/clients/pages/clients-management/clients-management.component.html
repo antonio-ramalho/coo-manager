@@ -36,4 +36,14 @@
     </main>
   </div>
 </div>
+
+<app-confirmation-dialog
+  [isOpen]="isDeactivateConfirmOpen()"
+  variant="danger"
+  [title]="'common.dialogs.deactivateClientTitle' | transloco"
+  [message]="'common.dialogs.deactivateClientMessage' | transloco"
+  [isSubmitting]="isDeactivating()"
+  (confirm)="onConfirmDeactivateClient()"
+  (cancel)="closeDeactivateConfirm()">
+</app-confirmation-dialog>
 }

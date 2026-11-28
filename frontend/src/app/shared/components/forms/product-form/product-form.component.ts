@@ -1,6 +1,7 @@
 import { Component, DestroyRef, inject, Input, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { debounceTime, distinctUntilChanged, switchMap, tap } from 'rxjs';
 import { NgxMaskDirective } from 'ngx-mask';
 import { InputErrorComponent } from '../input-error/input-error-component';
@@ -20,6 +21,7 @@ const DEBOUNCE_TIME_MS = 350;
   imports: [
     FormsModule,
     ReactiveFormsModule,
+    TranslocoPipe,
     NgxMaskDirective,
     MeasureUnitPipe,
     InputErrorComponent,

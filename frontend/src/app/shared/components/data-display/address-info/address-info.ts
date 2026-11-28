@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { LucideEarth, LucideMapPin, LucideMapPinHouse, LucidePackage, LucideRoad, LucideSatellite } from '@lucide/angular';
 import { CepPipe } from '../../../pipes/location/cep.pipe';
 import { StateDescriptionPipe } from '../../../pipes/location/state-description.pipe';
@@ -6,6 +7,7 @@ import { StateDescriptionPipe } from '../../../pipes/location/state-description.
 @Component({
   selector: 'app-person-address-info',
   imports: [
+    TranslocoPipe,
     LucideEarth,
     LucideMapPin,
     LucideRoad,

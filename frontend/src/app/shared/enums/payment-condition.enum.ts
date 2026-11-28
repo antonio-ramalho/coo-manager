@@ -5,5 +5,5 @@ export enum PaymentCondition {
 
 export const PAYMENT_CONDITION_LABELS: Record<PaymentCondition, string> = {
   [PaymentCondition.IN_CASH]: 'À Vista',
-  [PaymentCondition.INSTALLMENT]: 'A Prazo / Parcelado',
+  [PaymentCondition.INSTALLMENT]: 'A Prazo',
 };

@@ -68,4 +68,14 @@
     </button>
   </div>
 </app-base-modal>
+
+<app-confirmation-dialog
+  [isOpen]="isDeactivateProductConfirmOpen()"
+  variant="danger"
+  [title]="'common.dialogs.deactivateProductTitle' | transloco"
+  [message]="'common.dialogs.deactivateProductMessage' | transloco"
+  [isSubmitting]="isDeactivatingProduct()"
+  (confirm)="onConfirmDeactivateProduct()"
+  (cancel)="closeDeactivateProductConfirm()">
+</app-confirmation-dialog>
 }

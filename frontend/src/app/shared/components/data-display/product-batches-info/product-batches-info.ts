@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule, DatePipe, DecimalPipe } from '@angular/common';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { LucideCalendarClock, LucideCalendarPlus, LucidePackageSearch } from '@lucide/angular';
 import { MeasureUnitPipe } from '../../../pipes/products/measure-unit.pipe';
 import { MeasureUnit } from '../../../enums/measure-unit';
@@ -17,6 +18,7 @@ import { InputProductBatchSummary } from '../../../../features/inputs/models/inp
     CommonModule,
     DatePipe,
     DecimalPipe,
+    TranslocoPipe,
     MeasureUnitPipe,
     LucideCalendarClock,
     LucideCalendarPlus,

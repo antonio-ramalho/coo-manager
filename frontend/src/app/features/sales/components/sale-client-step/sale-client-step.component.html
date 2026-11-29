@@ -1,25 +1,25 @@
 @if (isLoadingDetails) {
 <div class="loading-container">
-  <app-loading-spinner size="md" message="Carregando dados cadastrais do cliente..."></app-loading-spinner>
+  <app-loading-spinner size="md" [message]="'sales.wizard.clientLoading' | transloco"></app-loading-spinner>
 </div>
 } @else if (clientPreview) {
 <div class="client-preview-container">
   <div class="client-header">
     <div>
-      <span class="client-tag">Cliente Selecionado</span>
+      <span class="client-tag">{{ 'sales.wizard.selectedClientTitle' | transloco }}</span>
       <h3 class="client-name">{{ clientPreview.legalName }}</h3>
     </div>
     <span class="status-pill"
       [class.status-active]="clientPreview.status === Status.ACTIVE"
       [class.status-inactive]="clientPreview.status !== Status.ACTIVE">
-      {{ clientPreview.status === Status.ACTIVE ? 'Cadastro Ativo' : 'Cadastro Inativo' }}
+      {{ (clientPreview.status === Status.ACTIVE ? 'sales.details.clientActive' : 'sales.details.clientInactive') | transloco }}
     </span>
   </div>
 
   <div class="info-cards-grid">
     <div class="info-card">
       <span class="info-card-label">
-        <svg lucideUser class="info-icon"></svg> Nome Completo
+        <svg lucideUser class="info-icon"></svg> {{ 'sales.wizard.fullName' | transloco }}
       </span>
       <span class="info-card-value" [title]="clientPreview.legalName">
         {{ clientPreview.legalName }}
@@ -28,7 +28,7 @@
 
     <div class="info-card">
       <span class="info-card-label">
-        <svg lucideFileText class="info-icon"></svg> CPF / CNPJ
+        <svg lucideFileText class="info-icon"></svg> {{ 'sales.details.document' | transloco }}
       </span>
       <span class="info-card-value font-mono">
         {{ formatDoc(clientPreview.documentNumber) }}
@@ -37,10 +37,10 @@
 
     <div class="info-card">
       <span class="info-card-label">
-        <svg lucideCalendar class="info-icon"></svg> Data de Nascimento
+        <svg lucideCalendar class="info-icon"></svg> {{ 'sales.wizard.birthDate' | transloco }}
       </span>
       <span class="info-card-value">
-        {{ clientPreview.birthDate ? (clientPreview.birthDate | date:'dd/MM/yyyy') : 'Não informada' }}
+        {{ clientPreview.birthDate ? (clientPreview.birthDate | date:'dd/MM/yyyy') : ('sales.wizard.notInformed' | transloco) }}
       </span>
     </div>
   </div>
@@ -50,9 +50,9 @@
   <div class="empty-icon-wrapper">
     <svg lucideUserCheck class="empty-icon"></svg>
   </div>
-  <p class="empty-title">Nenhum cliente selecionado</p>
+  <p class="empty-title">{{ 'sales.wizard.noClientSelected' | transloco }}</p>
   <p class="empty-desc">
-    Pesquise e selecione um cliente no campo acima para visualizar seus dados cadastrais.
+    {{ 'sales.wizard.noClientSelectedDesc' | transloco }}
   </p>
 </div>
 }

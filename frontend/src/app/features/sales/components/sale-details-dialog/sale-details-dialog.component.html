@@ -2,7 +2,7 @@
   [isOpen]="isOpen"
   size="lg"
   (close)="onClose()"
-  ariaLabel="Detalhes da venda"
+  [ariaLabel]="'sales.details.title' | transloco"
 >
   <div modal-header-icon class="dialog-header-icon">
     <svg lucideReceiptText class="w-5 h-5"></svg>
@@ -11,9 +11,9 @@
   <div modal-title class="dialog-title-wrapper">
     <h3 class="dialog-title">
       @if (sale) {
-        Venda {{ sale.uuid | receiptCode }}
+        {{ 'sales.details.salePrefix' | transloco }} {{ sale.uuid | receiptCode }}
       } @else {
-        Detalhes da Venda
+        {{ 'sales.details.title' | transloco }}
       }
     </h3>
   </div>
@@ -29,32 +29,32 @@
   <div modal-body>
     @if (sale) {
       <p class="dialog-subtitle">
-        Registrada em {{ sale.purchaseDate | date:'dd/MM/yyyy' }} • Visualização somente leitura
+        {{ 'sales.details.registeredAt' | transloco: { date: (sale.purchaseDate | date:'dd/MM/yyyy') } }}
       </p>
     }
 
     @if (loading) {
       <div class="py-12 flex items-center justify-center">
-        <app-loading-spinner size="md" message="Carregando detalhes da venda..."></app-loading-spinner>
+        <app-loading-spinner size="md" [message]="'common.feedback.loading' | transloco"></app-loading-spinner>
       </div>
     } @else if (sale) {
-      <!-- Dados do Cliente -->
+      <!-- Dados do Cliente e Pagamento -->
       <div class="client-summary-card">
         <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[var(--border-neutral)]">
           <span class="text-xs font-semibold text-[var(--text-aux)] uppercase tracking-wider">
-            Dados do Cliente
+            {{ 'sales.details.clientAndPaymentHeader' | transloco }}
           </span>
           <span class="client-status-pill"
             [class.status-active]="sale.clientStatus === Status.ACTIVE"
             [class.status-inactive]="sale.clientStatus !== Status.ACTIVE">
-            {{ sale.clientStatus === Status.ACTIVE ? 'Cadastro Ativo' : 'Cadastro Inativo' }}
+            {{ (sale.clientStatus === Status.ACTIVE ? 'sales.details.clientActive' : 'sales.details.clientInactive') | transloco }}
           </span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <div class="flex flex-col gap-0.5">
             <span class="text-[11px] text-[var(--text-aux)] font-medium flex items-center gap-1">
-              <svg lucideUser class="w-3 h-3"></svg> Nome
+              <svg lucideUser class="w-3 h-3"></svg> {{ 'sales.details.clientName' | transloco }}
             </span>
             <span class="text-sm font-semibold text-[var(--text-main)] truncate" [title]="sale.clientName">
               {{ sale.clientName }}
@@ -63,19 +63,28 @@
 
           <div class="flex flex-col gap-0.5">
             <span class="text-[11px] text-[var(--text-aux)] font-medium flex items-center gap-1">
-              <svg lucideFileText class="w-3 h-3"></svg> CPF / CNPJ
+              <svg lucideFileText class="w-3 h-3"></svg> {{ 'sales.details.document' | transloco }}
             </span>
             <span class="text-sm font-semibold text-[var(--text-main)] font-mono">
-              {{ (sale.clientDocument | cpfCnpj) || 'Não informado' }}
+              {{ (sale.clientDocument | cpfCnpj) || '—' }}
             </span>
           </div>
 
           <div class="flex flex-col gap-0.5">
             <span class="text-[11px] text-[var(--text-aux)] font-medium flex items-center gap-1">
-              <svg lucideCalendar class="w-3 h-3"></svg> Data de Nascimento
+              <svg lucideCreditCard class="w-3 h-3"></svg> {{ 'sales.details.condition' | transloco }}
             </span>
             <span class="text-sm font-semibold text-[var(--text-main)]">
-              {{ sale.clientBirthDate ? (sale.clientBirthDate | date:'dd/MM/yyyy') : 'Não informada' }}
+              {{ sale.paymentCondition | paymentCondition }}
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-0.5">
+            <span class="text-[11px] text-[var(--text-aux)] font-medium flex items-center gap-1">
+              <svg lucideCreditCard class="w-3 h-3"></svg> {{ 'sales.details.paymentMethod' | transloco }}
+            </span>
+            <span class="text-sm font-semibold text-[var(--text-main)]">
+              {{ sale.paymentMethod | paymentMethod }}
             </span>
           </div>
         </div>
@@ -84,17 +93,17 @@
       <!-- Itens Vendidos -->
       <div class="items-summary-container">
         <span class="text-xs font-semibold text-[var(--text-aux)] uppercase tracking-wider mb-2 block">
-          Itens da Venda ({{ sale.items.length }})
+          {{ 'sales.details.itemsTitle' | transloco: { count: sale.items.length } }}
         </span>
 
         <div class="table-container custom-scrollbar">
           <table class="items-table">
             <thead>
               <tr>
-                <th>Produto / Lote</th>
-                <th class="text-center">Qtd.</th>
-                <th class="text-right">Unitário</th>
-                <th class="text-right">Subtotal</th>
+                <th>{{ 'sales.details.itemProduct' | transloco }}</th>
+                <th class="text-center">{{ 'sales.details.itemQty' | transloco }}</th>
+                <th class="text-right">{{ 'sales.details.itemUnit' | transloco }}</th>
+                <th class="text-right">{{ 'sales.details.itemSubtotal' | transloco }}</th>
               </tr>
             </thead>
             <tbody>
@@ -122,23 +131,87 @@
         </div>
       </div>
 
+      <!-- Cronograma de Parcelas (se houver) -->
+      @if (sale.installments && sale.installments.length > 0) {
+        <div class="items-summary-container">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-[var(--text-aux)] uppercase tracking-wider">
+              {{ (sale.installments.length > 1 ? 'sales.details.installmentsScheduleTitle' : 'sales.details.installmentsScheduleTitleSingular') | transloco: { count: sale.installments.length } }}
+            </span>
+          </div>
+
+          <div class="table-container custom-scrollbar">
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th>{{ 'sales.details.installmentColumn' | transloco }}</th>
+                  <th>{{ 'sales.details.dueDateColumn' | transloco }}</th>
+                  <th>{{ 'sales.details.paymentDateColumn' | transloco }}</th>
+                  <th class="text-right">{{ 'sales.details.installmentValueColumn' | transloco }}</th>
+                  <th class="text-center">{{ 'sales.details.installmentStatusColumn' | transloco }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (inst of sale.installments; track inst.id) {
+                <tr>
+                  <td class="font-medium text-[var(--text-main)]">
+                    {{ 'sales.details.installmentColumn' | transloco }} {{ inst.installmentNumber | number:'2.0-0' }}
+                  </td>
+                  <td class="font-mono text-xs text-[var(--text-aux)]">
+                    {{ inst.dueDate | date:'dd/MM/yyyy' }}
+                  </td>
+                  <td class="font-mono text-xs text-[var(--text-aux)]">
+                    {{ inst.paymentDate ? (inst.paymentDate | date:'dd/MM/yyyy') : '—' }}
+                  </td>
+                  <td class="text-right font-bold text-[var(--text-main)]">
+                    {{ inst.value | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                  </td>
+                  <td class="text-center">
+                    <span class="status-pill text-[10px]" [ngClass]="getInstallmentBadgeClass(inst.status)">
+                      {{ inst.status | installmentStatus }}
+                    </span>
+                  </td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      }
+
       <!-- Total da Venda -->
       <div class="total-summary-card">
-        <span class="text-xs uppercase font-semibold text-[var(--text-aux)]">Valor Total da Venda</span>
+        <span class="text-xs uppercase font-semibold text-[var(--text-aux)]">{{ 'sales.details.totalSaleValue' | transloco }}</span>
         <span class="text-2xl font-extrabold text-[var(--primary-base)]">
           {{ sale.totalValue | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
         </span>
       </div>
     } @else {
       <div class="py-8 text-center text-sm text-[var(--text-aux)]">
-        Não foi possível carregar os detalhes desta venda.
+        {{ 'sales.details.loadError' | transloco }}
       </div>
     }
   </div>
 
-  <div modal-footer>
+  <div modal-footer class="dialog-footer-actions">
+    <div class="flex items-center gap-2">
+      @if (sale) {
+        <button type="button" appButton variant="surface" (click)="onPrintReceipt()">
+          <svg lucidePrinter class="w-4 h-4 mr-1.5"></svg>
+          {{ 'sales.actions.printReceipt' | transloco }}
+        </button>
+
+        @if (sale.paymentStatus === PaymentStatus.PAID || sale.paymentStatus === PaymentStatus.PARTIALLY_PAID) {
+          <button type="button" appButton variant="surface" class="btn-refund" (click)="onRefundSale()">
+            <svg lucideRotateCcw class="w-4 h-4 mr-1.5"></svg>
+            {{ 'sales.actions.refundSale' | transloco }}
+          </button>
+        }
+      }
+    </div>
+
     <button type="button" appButton variant="surface" (click)="onClose()">
-      Fechar
+      {{ 'common.actions.close' | transloco }}
     </button>
   </div>
 </app-base-modal>

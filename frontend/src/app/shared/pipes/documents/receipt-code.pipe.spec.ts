@@ -5,7 +5,7 @@ describe('ReceiptCodePipe', () => {
   const pipe = new ReceiptCodePipe();
 
   it('deve formatar UUID em código legível com prefixo padrão', () => {
-    expect(pipe.transform('c9a0d8e1-550e-4840-8c29-4b3e8e2d4f1a')).toBe('VND-C9A0D8E1');
+    expect(pipe.transform('c9a0d8e1-550e-4840-8c29-4b3e8e2d4f1a')).toBe('C9A0D8E1');
   });
 
   it('deve permitir prefixo customizado', () => {

@@ -1,37 +1,29 @@
-<app-standard-form-layout
-  [title]="isEditing ? 'Edição de cliente' : 'Cadastro de cliente'"
-  featureName="Cadastro de Clientes"
-  (cancel)="cancel()"
->
+<app-immersive-form-layout [title]="(isEditing ? 'clients.form.titleEdit' : 'clients.form.titleNew') | transloco"
+  [subtitle]="'clients.title' | transloco" [steps]="stepLabels" [currentStep]="currentPage"
+  [nextDisabled]="isCurrentStepInvalid" [submitDisabled]="masterForm.invalid" [isSubmitting]="isSubmitting()"
+  (next)="onNext()" (finish)="save()" (back)="backPage()" (cancel)="cancel()">
   <form [formGroup]="masterForm" (ngSubmit)="save()" (submit)="$event.preventDefault()" class="form-container">
-    <app-stepper-layout
-      [steps]="stepLabels"
-      [currentStep]="currentPage"
-      [nextDisabled]="isCurrentStepInvalid"
-      [submitDisabled]="masterForm.invalid"
-      [isSubmitting]="isSubmitting"
-      (next)="nextPage()"
-      (back)="backPage()"
-      (cancel)="cancel()"
-    >
-      @switch (currentPage) {
-        @case (1) {
-          <h3 class="step-title">Informações Básicas</h3>
-          <app-person-form [group]="basicInfoGroup"></app-person-form>
-        }
-        @case (2) {
-          <h3 class="step-title">Dados Específicos</h3>
-          @if (personType === PersonType.NATURAL) {
-            <app-natural-person-form-component [group]="specificDataGroup"></app-natural-person-form-component>
-          } @else {
-            <app-juridic-person-form [group]="specificDataGroup"></app-juridic-person-form>
-          }
-        }
-        @case (3) {
-          <h3 class="step-title">Endereço</h3>
-          <app-address-form [group]="addressGroup"></app-address-form>
-        }
-      }
-    </app-stepper-layout>
+    @switch (currentPage) {
+    @case (1) {
+    <h3 class="step-title">{{ 'clients.form.stepBasic' | transloco }}</h3>
+    <app-person-form [group]="basicInfoGroup"></app-person-form>
+    }
+    @case (2) {
+    <h3 class="step-title">{{ 'clients.form.stepSpecific' | transloco }}</h3>
+    @if (personType === PersonType.NATURAL) {
+    <app-natural-person-form-component [group]="specificDataGroup"></app-natural-person-form-component>
+    } @else {
+    <app-juridic-person-form [group]="specificDataGroup"></app-juridic-person-form>
+    }
+    }
+    @case (3) {
+    <h3 class="step-title">{{ 'clients.form.stepAddress' | transloco }}</h3>
+    <app-address-form [group]="addressGroup"></app-address-form>
+    }
+    }
   </form>
-</app-standard-form-layout>
+</app-immersive-form-layout>
+
+<app-confirmation-dialog [isOpen]="isExitConfirmOpen()" variant="warning"
+  [title]="'common.dialogs.exitFormTitle' | transloco" [message]="'common.dialogs.exitFormMessage' | transloco"
+  (confirm)="confirmExit()" (cancel)="isExitConfirmOpen.set(false)"></app-confirmation-dialog>

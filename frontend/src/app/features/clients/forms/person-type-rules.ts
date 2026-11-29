@@ -1,5 +1,7 @@
 import { FormGroup, ValidatorFn, Validators } from '@angular/forms';
-import { CustomValidators } from '../../../shared/validators';
+import { cpfValidator } from '../../../shared/validators/documents/cpf.validator';
+import { cnpjValidator } from '../../../shared/validators/documents/cnpj.validator';
+import { birthDateValidator } from '../../../shared/validators/dates/birth-date.validator';
 import { Gender } from '../../../shared/enums/gender';
 import { PersonType } from '../../../shared/enums/person-type';
 import { Client, ClientOf } from '../models/client.model';
@@ -26,8 +28,8 @@ export const PERSON_TYPE_RULES: Record<PersonType, PersonTypeRule> = {
     dateLabel: 'Data de nascimento',
     documentField: 'cpf',
     validators: {
-      cpf: [Validators.required, CustomValidators.cpf],
-      birthDate: [Validators.required, CustomValidators.birthDate],
+      cpf: [Validators.required, cpfValidator],
+      birthDate: [Validators.required, birthDateValidator],
       gender: [Validators.required],
     },
     toDetails: (client) => {
@@ -44,7 +46,7 @@ export const PERSON_TYPE_RULES: Record<PersonType, PersonTypeRule> = {
     dateLabel: 'Data de fundação',
     documentField: 'cnpj',
     validators: {
-      cnpj: [Validators.required, CustomValidators.cnpj],
+      cnpj: [Validators.required, cnpjValidator],
       tradeName: [Validators.required],
       foundationDate: [Validators.required],
     },

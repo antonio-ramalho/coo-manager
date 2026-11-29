@@ -15,6 +15,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslocoPipe } from '@jsverse/transloco';
 import {
   ControlValueAccessor,
   FormControl,
@@ -40,6 +41,7 @@ const REMOTE_DEBOUNCE_MS = 300;
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
+    TranslocoPipe,
     LucideSearch,
     LucideX,
     LucideChevronDown,

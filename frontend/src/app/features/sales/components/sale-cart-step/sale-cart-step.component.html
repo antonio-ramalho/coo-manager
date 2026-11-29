@@ -3,13 +3,13 @@
     <div class="header-title-group">
       <svg lucidePackage class="package-icon"></svg>
       <h3 class="header-title">
-        Itens da Venda ({{ itemsArray.length }})
+        {{ 'sales.wizard.cartTitle' | transloco }} ({{ itemsArray.length }})
       </h3>
     </div>
 
     <button type="button" appButton variant="primary" (click)="startAddingItem()" [disabled]="isAddingItem()"
       class="btn-new-item">
-      <span>Novo item</span>
+      <span>{{ 'sales.wizard.newItem' | transloco }}</span>
     </button>
   </div>
 
@@ -18,9 +18,9 @@
     <div class="empty-cart-icon">
       <svg lucideShoppingCart class="cart-icon"></svg>
     </div>
-    <p class="empty-cart-title">O carrinho está vazio</p>
+    <p class="empty-cart-title">{{ 'sales.wizard.emptyCartTitle' | transloco }}</p>
     <p class="empty-cart-desc">
-      Clique em <strong>Novo item</strong> para pesquisar e adicionar lotes à venda.
+      {{ 'sales.wizard.emptyCartDesc' | transloco }}
     </p>
   </div>
   } @else {
@@ -28,12 +28,12 @@
     <table class="cart-table">
       <thead>
         <tr class="table-head-row">
-          <th class="col-head text-left">Produto / Lote</th>
-          <th class="col-head text-left">Estoque Disp.</th>
-          <th class="col-head text-left">Preço Unitário</th>
-          <th class="col-head text-left w-32">Quantidade</th>
-          <th class="col-head text-left">Subtotal</th>
-          <th class="col-head text-center w-20">Remover</th>
+          <th class="col-head text-left">{{ 'sales.details.itemProduct' | transloco }}</th>
+          <th class="col-head text-left">{{ 'sales.wizard.availableStock' | transloco }}</th>
+          <th class="col-head text-left">{{ 'sales.wizard.unitPrice' | transloco }}</th>
+          <th class="col-head text-left w-32">{{ 'sales.wizard.quantity' | transloco }}</th>
+          <th class="col-head text-left">{{ 'sales.wizard.subtotal' | transloco }}</th>
+          <th class="col-head text-center w-20">{{ 'sales.wizard.removeItem' | transloco }}</th>
         </tr>
       </thead>
       <tbody class="table-body">
@@ -74,10 +74,10 @@
                 </span>
               </div>
               @if (itemGroup.get('quantity')?.hasError('max')) {
-              <span class="qty-error-msg">Excede estoque!</span>
+              <span class="qty-error-msg">{{ 'sales.wizard.stockExceeded' | transloco }}</span>
               } @else if (itemGroup.get('quantity')?.hasError('min') ||
               itemGroup.get('quantity')?.hasError('required')) {
-              <span class="qty-error-msg">Qtd. inválida</span>
+              <span class="qty-error-msg">{{ 'sales.wizard.invalidQty' | transloco }}</span>
               }
             </div>
           </td>
@@ -87,7 +87,7 @@
           </td>
 
           <td class="col-cell text-center">
-            <button type="button" (click)="onRemove(i)" title="Remover item do carrinho" class="btn-action-icon">
+            <button type="button" (click)="onRemove(i)" [title]="'sales.wizard.removeItem' | transloco" class="btn-action-icon">
               <svg lucideTrash2 class="action-icon"></svg>
             </button>
           </td>
@@ -99,8 +99,8 @@
           <td class="col-cell col-search">
             <app-searchable-select id="batchSearchInline" [searchFn]="searchBatchesFn"
               [labelFormatter]="batchLabelFormatter" (selectedOptionChange)="onBatchChosen($event)"
-              placeholder="Pesquisar produto ou código..."
-              notFoundText="Nenhum lote com estoque disponível encontrado.">
+              [placeholder]="'sales.wizard.searchProductPlaceholder' | transloco"
+              [notFoundText]="'sales.wizard.noBatchAvailable' | transloco">
             </app-searchable-select>
           </td>
           <td class="col-cell col-empty-dash">—</td>
@@ -108,7 +108,7 @@
           <td class="col-cell col-empty-dash">—</td>
           <td class="col-cell col-empty-dash">—</td>
           <td class="col-cell text-center">
-            <button type="button" (click)="cancelAddingItem()" title="Cancelar adição de item" class="btn-action-icon">
+            <button type="button" (click)="cancelAddingItem()" [title]="'common.actions.cancel' | transloco" class="btn-action-icon">
               <svg lucideX class="action-icon"></svg>
             </button>
           </td>

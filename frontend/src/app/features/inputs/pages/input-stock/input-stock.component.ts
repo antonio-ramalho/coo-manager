@@ -3,6 +3,7 @@ import { CommonModule, AsyncPipe } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { BehaviorSubject, combineLatest, map, Observable, switchMap, catchError, of, tap } from 'rxjs';
 import { ButtonComponent } from '../../../../shared/components/ui/button/button-component';
 import { DesktopOnlyNoticeComponent } from '../../../../shared/components/feedback/desktop-only-notice/desktop-only-notice.component';
@@ -12,6 +13,7 @@ import { StockSidebarWidgetsComponent } from '../../components/stock-sidebar-wid
 import { LoadingSpinnerComponent } from '../../../../shared/components/ui/loading-spinner/loading-spinner.component';
 import { BaseModalComponent } from '../../../../shared/components/feedback/base-modal/base-modal.component';
 import { BatchFormComponent } from '../../../../shared/components/forms/batch-form/batch-form.component';
+import { ConfirmationDialogComponent } from '../../../../shared/components/feedback/confirmation-dialog/confirmation-dialog.component';
 import { InventoryApiService } from '../../data/inventory-api.service';
 import { InputBatchApiService } from '../../data/input-batch-api.service';
 import { InputProductApiService } from '../../data/input-product-api.service';
@@ -34,6 +36,7 @@ import { Page } from '../../../../core/models/page.model';
     CommonModule,
     ReactiveFormsModule,
     AsyncPipe,
+    TranslocoPipe,
     ButtonComponent,
     DesktopOnlyNoticeComponent,
     StockKpiCardsComponent,
@@ -42,6 +45,7 @@ import { Page } from '../../../../core/models/page.model';
     LoadingSpinnerComponent,
     BaseModalComponent,
     BatchFormComponent,
+    ConfirmationDialogComponent,
   ],
   templateUrl: './input-stock.component.html',
   styleUrls: ['./input-stock.component.scss'],
@@ -72,8 +76,6 @@ export class InputStockComponent {
     );
   };
 
-  readonly expiringDays$ = new BehaviorSubject<number>(3);
-  readonly expiredDays$ = new BehaviorSubject<number>(3);
   readonly pageIndex$ = new BehaviorSubject<number>(0);
   readonly searchTerm$ = new BehaviorSubject<string>('');
   private readonly refreshTrigger$ = new BehaviorSubject<void>(undefined);
@@ -81,6 +83,10 @@ export class InputStockComponent {
   loadingBatches = false;
   loadingExpiring = false;
   loadingExpired = false;
+
+  readonly isDeactivateBatchConfirmOpen = signal(false);
+  readonly deactivatingBatchId = signal<number | null>(null);
+  readonly isDeactivatingBatch = signal(false);
 
   readonly summary$: Observable<InventoryDashboard | null> = this.refreshTrigger$.pipe(
     switchMap(() =>
@@ -93,13 +99,10 @@ export class InputStockComponent {
     ),
   );
 
-  readonly expiringBatches$: Observable<ExpiringBatch[]> = combineLatest([
-    this.expiringDays$,
-    this.refreshTrigger$,
-  ]).pipe(
+  readonly expiringBatches$: Observable<ExpiringBatch[]> = this.refreshTrigger$.pipe(
     tap(() => (this.loadingExpiring = true)),
-    switchMap(([days]) =>
-      this.inventoryService.getExpiringBatches(days).pipe(
+    switchMap(() =>
+      this.inventoryService.getExpiringBatches(30).pipe(
         catchError((err) => {
           console.error('Erro ao buscar lotes a vencer:', err);
           return of([]);
@@ -109,21 +112,18 @@ export class InputStockComponent {
     tap(() => (this.loadingExpiring = false)),
   );
 
-        readonly expiredBatches$: Observable<ExpiredBatch[]> = combineLatest([
-          this.expiredDays$,
-          this.refreshTrigger$,
-        ]).pipe(
-          tap(() => (this.loadingExpired = true)),
-          switchMap(([days]) =>
-            this.inventoryService.getExpiredBatches(days).pipe(
-              catchError((err) => {
-                console.error('Erro ao buscar lotes vencidos:', err);
-                return of([]);
-              }),
-            ),
-          ),
-          tap(() => (this.loadingExpired = false)),
-        );
+  readonly expiredBatches$: Observable<ExpiredBatch[]> = this.refreshTrigger$.pipe(
+    tap(() => (this.loadingExpired = true)),
+    switchMap(() =>
+      this.inventoryService.getExpiredBatches(30).pipe(
+        catchError((err) => {
+          console.error('Erro ao buscar lotes vencidos:', err);
+          return of([]);
+        }),
+      ),
+    ),
+    tap(() => (this.loadingExpired = false)),
+  );
 
   readonly pagedBatches$: Observable<Page<InputBatchTableItem>> = combineLatest([
     this.pageIndex$,
@@ -158,15 +158,7 @@ export class InputStockComponent {
     this.pageIndex$.next(page1Indexed - 1);
   }
 
-  onExpiringDaysChange(days: number): void {
-    this.expiringDays$.next(days);
-  }
-
-    onExpiredDaysChange(days: number): void {
-      this.expiredDays$.next(days);
-    }
-
-    onEditBatch(id: number): void {
+  onEditBatch(id: number): void {
       this.editingBatchId.set(id);
       this.batchForm.reset();
       this.isBatchModalOpen.set(true);
@@ -189,12 +181,28 @@ export class InputStockComponent {
     }
 
     onDeactivateBatch(id: number): void {
+      this.deactivatingBatchId.set(id);
+      this.isDeactivateBatchConfirmOpen.set(true);
+    }
+
+    closeDeactivateBatchConfirm(): void {
+      this.isDeactivateBatchConfirmOpen.set(false);
+      this.deactivatingBatchId.set(null);
+    }
+
+    onConfirmDeactivateBatch(): void {
+      const id = this.deactivatingBatchId();
+      if (!id) return;
+      this.isDeactivatingBatch.set(true);
       this.batchService.delete(id).subscribe({
         next: () => {
+          this.isDeactivatingBatch.set(false);
           this.toastService.showSuccess('Lote desativado com sucesso.');
+          this.closeDeactivateBatchConfirm();
           this.refreshTrigger$.next();
         },
         error: (err: unknown) => {
+          this.isDeactivatingBatch.set(false);
           this.toastService.showError('Erro ao desativar o lote.');
           console.error(err);
         },

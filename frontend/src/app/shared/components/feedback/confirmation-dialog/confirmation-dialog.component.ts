@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslocoPipe } from '@jsverse/transloco';
 import {
   LucideAlertCircle,
   LucideAlertTriangle,
@@ -19,6 +20,7 @@ export type ConfirmationDialogVariant = 'primary' | 'danger' | 'warning';
   standalone: true,
   imports: [
     CommonModule,
+    TranslocoPipe,
     ButtonComponent,
     LucideAlertTriangle,
     LucideAlertCircle,

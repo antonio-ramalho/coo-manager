@@ -2,7 +2,7 @@
 
 :host {
   @apply flex flex-col flex-1 w-full;
-  min-height: 380px;
+  min-height: 280px;
 }
 
 .loading-container {
@@ -10,7 +10,10 @@
 }
 
 .client-preview-container {
-  @apply flex flex-col gap-5 w-full flex-1;
+  @apply flex flex-col gap-5 w-full flex-1 p-5 rounded-lg border;
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-neutral);
+  min-height: 280px;
 }
 
 .client-header {
@@ -48,7 +51,7 @@
 
 .info-card {
   @apply p-3.5 rounded-lg border flex flex-col gap-1;
-  background-color: var(--bg-surface-hover);
+  background-color: var(--bg-surface);
   border-color: var(--border-neutral);
 
   .info-card-label {
@@ -67,11 +70,14 @@
 }
 
 .empty-client-state {
-  @apply flex-1 flex flex-col items-center justify-center text-center py-10;
+  @apply flex-1 flex flex-col items-center justify-center text-center py-12 rounded-lg border border-dashed;
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-neutral);
+  min-height: 280px;
 
   .empty-icon-wrapper {
     @apply w-12 h-12 rounded-full border flex items-center justify-center mb-3;
-    background-color: var(--bg-surface-hover);
+    background-color: var(--bg-surface);
     border-color: var(--border-neutral);
     color: var(--text-aux);
 
@@ -81,7 +87,7 @@
   }
 
   .empty-title {
-    @apply text-sm font-medium;
+    @apply text-sm font-semibold;
     color: var(--text-main);
   }
 

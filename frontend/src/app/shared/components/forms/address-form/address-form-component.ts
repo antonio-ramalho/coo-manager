@@ -1,6 +1,7 @@
 import { Component, DestroyRef, ElementRef, inject, Input, OnInit, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { debounceTime, filter, switchMap } from 'rxjs';
 import { NgxMaskDirective } from 'ngx-mask';
 import { InputErrorComponent } from '../input-error/input-error-component';
@@ -15,7 +16,7 @@ const ZIP_CODE_DEBOUNCE_MS = 300;
  */
 @Component({
   selector: 'app-address-form',
-  imports: [ReactiveFormsModule, NgxMaskDirective, InputErrorComponent],
+  imports: [ReactiveFormsModule, NgxMaskDirective, InputErrorComponent, TranslocoPipe],
   templateUrl: './address-form-component.html',
 })
 export class AddressFormComponent implements OnInit {

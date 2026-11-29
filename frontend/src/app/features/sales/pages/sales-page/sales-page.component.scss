@@ -23,7 +23,7 @@
   }
 
   .sidebar-column {
-    @apply shrink-0 flex flex-col h-full min-h-0 overflow-y-auto;
+    @apply shrink-0 flex flex-col h-full min-h-0 overflow-hidden;
     width: 250px;
     gap: var(--space-layout);
   }
@@ -49,4 +49,3 @@
     }
   }
 }
-

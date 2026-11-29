@@ -1,11 +1,8 @@
 package com.manager.coomanager.purchaseModule.services.interfaces;
 
-import com.manager.coomanager.purchaseModule.dto.inputPurchase.InputPurchaseDto;
-import com.manager.coomanager.purchaseModule.dto.inputPurchase.InputPurchaseInsertDto;
-import com.manager.coomanager.purchaseModule.dto.inputPurchase.InputPurchaseMinDto;
-import com.manager.coomanager.purchaseModule.dto.inputPurchase.InputPurchaseTableDto;
-import com.manager.coomanager.purchaseModule.dto.inputPurchase.RecentSaleDto;
+import com.manager.coomanager.purchaseModule.dto.inputPurchase.*;
 import org.springframework.data.domain.Page;
+import java.time.LocalDate;
 import java.util.List;
 
 public interface InputPurchaseService {
@@ -14,8 +11,6 @@ public interface InputPurchaseService {
 
     Page<InputPurchaseTableDto> searchPurchases(int page, int size, String searchTerm);
 
-    List<RecentSaleDto> findRecentPurchases();
-
     InputPurchaseDto findById(Long id);
 
     InputPurchaseDto processPurchase(InputPurchaseInsertDto dto);
@@ -23,4 +18,12 @@ public interface InputPurchaseService {
     InputPurchaseDto registerPayment(Long id);
 
     void cancelPurchase(Long id);
+
+    InputPurchaseDto payInstallment(Long purchaseId, Long installmentId, LocalDate paymentDate);
+
+    InputPurchaseDto refundPurchase(Long purchaseId, String reason);
+
+    InstallmentAlertDto getInstallmentAlerts(int days);
+
+    byte[] generateReceiptPdf(Long purchaseId);
 }

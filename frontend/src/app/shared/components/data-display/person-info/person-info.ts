@@ -1,13 +1,15 @@
 import { Component, Input } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { LucideCake, LucideMail, LucidePhone, LucideVenus } from '@lucide/angular';
 import { DatePipe } from '@angular/common';
-import { PhonePipe } from '../../../pipes/phone-pipe';
-import { CpfCnpjPipe } from '../../../pipes/cpf-cnpj-pipe';
-import { GenderPipe } from '../../../pipes/gender-pipe';
+import { PhonePipe } from '../../../pipes/location/phone.pipe';
+import { CpfCnpjPipe } from '../../../pipes/documents/cpf-cnpj.pipe';
+import { GenderPipe } from '../../../pipes/text/gender.pipe';
 
 @Component({
   selector: 'app-person-basic-info-card',
   imports: [
+    TranslocoPipe,
     LucideCake,
     LucideMail,
     LucidePhone,

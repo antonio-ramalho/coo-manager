@@ -1,5 +1,6 @@
 package com.manager.coomanager.customerModule.dto.client;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.manager.coomanager.shared.domain.valueobjects.dto.AddressDto;
 import com.manager.coomanager.shared.domain.person.NaturalPerson;
 import com.manager.coomanager.shared.domain.person.enums.Gender;
@@ -7,6 +8,7 @@ import com.manager.coomanager.shared.domain.enums.Status;
 import com.manager.coomanager.customerModule.interfaces.IClientDto;
 import java.time.LocalDate;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public record NaturalClientDto(
         Long id,
         String legalName,

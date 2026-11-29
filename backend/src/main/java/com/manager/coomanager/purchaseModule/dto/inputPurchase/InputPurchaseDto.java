@@ -19,7 +19,12 @@ public record InputPurchaseDto(
         LocalDate purchaseDate,
         String paymentStatus,
         String paymentStatusDescription,
-        List<InputPurchaseItemDto> items
+        String paymentMethod,
+        String paymentMethodDescription,
+        String paymentCondition,
+        String paymentConditionDescription,
+        List<InputPurchaseItemDto> items,
+        List<PurchaseInstallmentDto> installments
 ) {
     public InputPurchaseDto(InputPurchase entity) {
         this(
@@ -37,8 +42,15 @@ public record InputPurchaseDto(
                 entity.getEmissionDate() != null ? entity.getEmissionDate().toLocalDate() : null,
                 entity.getStatus() != null ? entity.getStatus().name() : "",
                 entity.getStatus() != null ? entity.getStatus().getDescription() : "",
+                entity.getPaymentMethod() != null ? entity.getPaymentMethod().name() : "",
+                entity.getPaymentMethod() != null ? entity.getPaymentMethod().getDescription() : "",
+                entity.getPaymentCondition() != null ? entity.getPaymentCondition().name() : "",
+                entity.getPaymentCondition() != null ? entity.getPaymentCondition().getDescription() : "",
                 entity.getPurchaseItems().stream()
                         .map(InputPurchaseItemDto::new)
+                        .toList(),
+                entity.getInstallments().stream()
+                        .map(PurchaseInstallmentDto::new)
                         .toList()
         );
     }

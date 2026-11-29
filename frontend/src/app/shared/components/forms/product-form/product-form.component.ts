@@ -1,11 +1,12 @@
 import { Component, DestroyRef, inject, Input, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { debounceTime, distinctUntilChanged, switchMap, tap } from 'rxjs';
 import { NgxMaskDirective } from 'ngx-mask';
 import { InputErrorComponent } from '../input-error/input-error-component';
 import { MeasureUnit } from '../../../enums/measure-unit';
-import { MeasureUnitPipe } from '../../../pipes/measure-unit-pipe';
+import { MeasureUnitPipe } from '../../../pipes/products/measure-unit.pipe';
 import { NcmItem, NcmLookupService } from '../../../../core/services/ncm-lookup.service';
 
 const DEBOUNCE_TIME_MS = 350;
@@ -20,6 +21,7 @@ const DEBOUNCE_TIME_MS = 350;
   imports: [
     FormsModule,
     ReactiveFormsModule,
+    TranslocoPipe,
     NgxMaskDirective,
     MeasureUnitPipe,
     InputErrorComponent,

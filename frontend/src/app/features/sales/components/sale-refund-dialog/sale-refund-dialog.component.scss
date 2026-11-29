@@ -1,0 +1,57 @@
+@use "tailwind-ref" as tw;
+
+.dialog-header-icon {
+  @apply w-9 h-9 rounded-full bg-(--red-light) flex items-center justify-center shrink-0;
+}
+
+.dialog-title-wrapper {
+  @apply flex items-center;
+}
+
+.dialog-title {
+  @apply text-base font-semibold text-(--text-main);
+}
+
+.dialog-subtitle {
+  @apply text-sm text-(--text-aux) leading-relaxed mb-4;
+}
+
+.refund-form {
+  @apply flex flex-col gap-3;
+}
+
+.form-group {
+  @apply flex flex-col gap-1.5;
+}
+
+.form-label {
+  @apply text-xs font-semibold text-(--text-main);
+}
+
+.form-textarea {
+  @apply w-full px-3.5 py-2.5 text-sm rounded-lg border border-(--border-neutral) bg-(--bg-white) text-(--text-main) placeholder-(--text-aux) focus:outline-none focus:ring-2 focus:ring-(--red-alert) focus:border-transparent transition resize-none;
+}
+
+.char-counter-row {
+  @apply flex justify-end mt-1;
+}
+
+.char-counter-text {
+  @apply text-xs text-(--text-aux) font-medium transition-colors;
+}
+
+.valid-counter {
+  @apply text-(--primary-base);
+}
+
+.invalid-counter {
+  @apply text-(--red-alert);
+}
+
+.dialog-footer-actions {
+  @apply flex items-center justify-end gap-3 w-full;
+}
+
+.btn-danger-refund {
+  @apply bg-(--red-alert) text-(--bg-white) hover:opacity-90;
+}

@@ -1,9 +1,15 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
-import { LucideCheckCircle } from '@lucide/angular';
+import { TranslocoPipe } from '@jsverse/transloco';
+import {
+  LucideCheckCircle2,
+  LucideCreditCard,
+  LucidePackage,
+  LucideUser,
+} from '@lucide/angular';
 import { ButtonComponent } from '../../../../shared/components/ui/button/button-component';
 import { BaseModalComponent } from '../../../../shared/components/feedback/base-modal/base-modal.component';
-import { MeasureUnitAbbrPipe } from '../../../../shared/pipes/measure-unit-abbr.pipe';
+import { MeasureUnitAbbrPipe } from '../../../../shared/pipes/products/measure-unit-abbr.pipe';
 
 export interface SaleConfirmationItem {
   productName: string;
@@ -16,7 +22,7 @@ export interface SaleConfirmationItem {
 
 /**
  * Dumb Component que renderiza a caixa de diálogo modal de confirmação
- * de venda/saída antes de enviar a requisição de finalização ao backend.
+ * de venda de insumos antes de enviar a requisição de finalização ao backend.
  */
 @Component({
   selector: 'app-sale-confirmation-dialog',
@@ -24,10 +30,14 @@ export interface SaleConfirmationItem {
   imports: [
     CommonModule,
     CurrencyPipe,
+    TranslocoPipe,
     ButtonComponent,
     BaseModalComponent,
     MeasureUnitAbbrPipe,
-    LucideCheckCircle,
+    LucideCheckCircle2,
+    LucideCreditCard,
+    LucidePackage,
+    LucideUser,
   ],
   templateUrl: './sale-confirmation-dialog.component.html',
   styleUrls: ['./sale-confirmation-dialog.component.scss'],
@@ -36,6 +46,8 @@ export class SaleConfirmationDialogComponent {
   @Input() isOpen = false;
   @Input() clientName = '';
   @Input() clientDocument = '';
+  @Input() paymentCondition = '';
+  @Input() paymentMethod = '';
   @Input() items: SaleConfirmationItem[] = [];
   @Input() totalValue = 0;
   @Input() isSubmitting = false;

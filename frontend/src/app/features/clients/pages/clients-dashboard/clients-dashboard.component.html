@@ -1,0 +1,154 @@
+@if (!isDesktop()) {
+<app-desktop-only-notice [featureName]="'clients.bi.title' | transloco">
+  <a appButton variant="primary" routerLink="/home/clientes/gestao">{{ 'clients.title' | transloco }}</a>
+</app-desktop-only-notice>
+} @else {
+<div class="content-interface dashboard-container custom-scrollbar">
+  <header class="header-container">
+    <div>
+      <h1 class="txt-h1">{{ 'clients.bi.title' | transloco }}</h1>
+    </div>
+
+    <app-period-filter [selectedMonth]="selectedMonth" [selectedYear]="selectedYear" [years]="years"
+      [disabled]="loading" (periodChange)="onPeriodChange($event)" />
+  </header>
+
+  @if (dashboard$ | async; as data) {
+  <section class="dashboard-content">
+    <!-- 4 KPIs de CRM -->
+    <app-client-kpi-cards [activeClients]="data.activeClients" [retentionRate]="data.retentionRate"
+      [repurchaseRate]="data.repurchaseRate" [churnRiskCount]="data.churnRiskCount"
+      [loading]="loading"></app-client-kpi-cards>
+
+    <!-- Segmentação da Carteira (Matriz RFV) -->
+    <div class="card clusters-card">
+      <div class="clusters-header">
+        <div>
+          <div class="title-with-tooltip">
+            <h3 class="clusters-title">{{ 'clients.bi.clusters.title' | transloco }}</h3>
+            <app-metric-tooltip
+              [title]="'clients.bi.rfvTooltip.title' | transloco"
+              [description]="'clients.bi.rfvTooltip.desc' | transloco"
+              customWidth="w-80 md:w-96">
+              <div class="rfv-criteria-list">
+                <div class="criteria-row">
+                  <span class="criteria-badge badge-champions">{{ 'clients.bi.rfvTooltip.championsTitle' | transloco }}</span>
+                  <span class="criteria-desc">{{ 'clients.bi.rfvTooltip.championsDesc' | transloco }}</span>
+                </div>
+                <div class="criteria-row">
+                  <span class="criteria-badge badge-loyal">{{ 'clients.bi.rfvTooltip.loyalTitle' | transloco }}</span>
+                  <span class="criteria-desc">{{ 'clients.bi.rfvTooltip.loyalDesc' | transloco }}</span>
+                </div>
+                <div class="criteria-row">
+                  <span class="criteria-badge badge-potential">{{ 'clients.bi.rfvTooltip.potentialTitle' | transloco }}</span>
+                  <span class="criteria-desc">{{ 'clients.bi.rfvTooltip.potentialDesc' | transloco }}</span>
+                </div>
+                <div class="criteria-row">
+                  <span class="criteria-badge badge-risk">{{ 'clients.bi.rfvTooltip.riskTitle' | transloco }}</span>
+                  <span class="criteria-desc">{{ 'clients.bi.rfvTooltip.riskDesc' | transloco }}</span>
+                </div>
+                <div class="criteria-row">
+                  <span class="criteria-badge badge-inactive">{{ 'clients.bi.rfvTooltip.inactiveTitle' | transloco }}</span>
+                  <span class="criteria-desc">{{ 'clients.bi.rfvTooltip.inactiveDesc' | transloco }}</span>
+                </div>
+              </div>
+            </app-metric-tooltip>
+          </div>
+          <p class="clusters-subtitle">{{ 'clients.bi.clusters.subtitle' | transloco }}</p>
+        </div>
+      </div>
+
+      <div class="clusters-grid">
+        @for (cluster of data.rfvClusters; track cluster.cluster) {
+        <div class="cluster-item" [class]="getClusterBadgeClass(cluster.cluster)">
+          <div class="cluster-top">
+            <span class="cluster-name">{{ cluster.label }}</span>
+            <span class="cluster-pct">{{ cluster.percentage | number:'1.1-1':'pt-BR' }}%</span>
+          </div>
+          <div class="cluster-count">
+            {{ 'clients.bi.clusters.clientsCount' | transloco:{ count: cluster.count } }}
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- Tabela Detalhada de Clientes RFV -->
+    <div class="card table-card">
+      <div class="table-card-header">
+        <div>
+          <h3 class="table-card-title">{{ 'clients.bi.table.title' | transloco }}</h3>
+          <p class="table-card-subtitle">{{ 'clients.bi.table.subtitle' | transloco }}</p>
+        </div>
+      </div>
+
+      <div class="table-card-body">
+        @if (!data.clients || data.clients.length === 0) {
+        <div class="table-empty-msg">
+          <span>{{ 'clients.bi.table.empty' | transloco }}</span>
+        </div>
+        } @else {
+        <div class="table-wrapper custom-scrollbar">
+          <table class="rfv-table">
+            <thead>
+              <tr>
+                <th class="col-client">{{ 'clients.bi.table.client' | transloco }}</th>
+                <th class="col-recency">{{ 'clients.bi.table.recency' | transloco }}</th>
+                <th class="col-freq">{{ 'clients.bi.table.frequency' | transloco }}</th>
+                <th class="col-val">{{ 'clients.bi.table.monetary' | transloco }}</th>
+                <th class="col-segment">{{ 'clients.bi.table.cluster' | transloco }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of getPaginatedClients(data.clients); track item.clientId) {
+              <tr>
+                <td class="col-client font-semibold text-sm truncate max-w-[200px]" [title]="item.clientName">
+                  {{ item.clientName }}
+                </td>
+                <td class="col-recency text-xs">
+                  @if (item.recencyDays >= 0) {
+                  {{ 'clients.bi.table.recencyDays' | transloco:{ days: item.recencyDays } }}
+                  } @else {
+                  <span class="text-neutral-400 italic">{{ 'clients.bi.table.neverPurchased' | transloco }}</span>
+                  }
+                </td>
+                <td class="col-freq text-xs font-semibold">{{ item.frequency }}</td>
+                <td class="col-val text-xs font-bold">
+                  {{ item.monetary | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                </td>
+                <td class="col-segment">
+                  <span class="cluster-pill" [class]="getClusterBadgeClass(item.cluster)">
+                    {{ item.clusterLabel }}
+                  </span>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        @if (data.clients && data.clients.length > itemsPerPage) {
+        <div class="table-pagination-footer">
+          <app-pagination-component
+            [currentPage]="currentPage"
+            [totalItens]="data.clients.length"
+            [itensPerPage]="itemsPerPage"
+            (swappedPage)="onPageChange($event)"
+          />
+        </div>
+        }
+        }
+      </div>
+    </div>
+  </section>
+  } @else if (loading) {
+  <div class="card dashboard-feedback-card">
+    <app-loading-spinner size="lg" [message]="'clients.bi.kpi.activeClientsTooltipDesc' | transloco"></app-loading-spinner>
+  </div>
+  } @else {
+  <div class="card dashboard-feedback-card">
+    <span class="error-msg">{{ 'clients.bi.loadError' | transloco }}</span>
+  </div>
+  }
+</div>
+}

@@ -1,14 +1,16 @@
-import { Component, EventEmitter, Input, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
+import { Component, EventEmitter, inject, Input, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { SearchBarComponent } from '../../../../shared/components/lists/search-bar/search-bar-component';
 import { PaginationComponent } from '../../../../shared/components/lists/generic-pagination/pagination-component';
 import { GenericTableComponent } from '../../../../shared/components/tables/generic-table/generic-table.component';
 import { TableColumn } from '../../../../shared/components/tables/generic-table/table-column.model';
 import { ActionMenuComponent } from '../../../../shared/components/ui/action-menu/action-menu.component';
 import { ActionMenuItem } from '../../../../shared/components/ui/action-menu/action-menu-item.model';
-import { ReceiptCodePipe } from '../../../../shared/pipes/receipt-code.pipe';
+import { ReceiptCodePipe } from '../../../../shared/pipes/documents/receipt-code.pipe';
 import { SalesTableItem } from '../../models/sales-transaction.model';
 import { PaymentStatus } from '../../../../shared/enums/payment-status.enum';
+import { PaymentCondition } from '../../../../shared/enums/payment-condition.enum';
 
 /**
  * Dumb Component que empacota a visualização da tabela densa de vendas/saídas,
@@ -19,6 +21,7 @@ import { PaymentStatus } from '../../../../shared/enums/payment-status.enum';
   standalone: true,
   imports: [
     CommonModule,
+    TranslocoPipe,
     SearchBarComponent,
     PaginationComponent,
     GenericTableComponent,
@@ -28,6 +31,7 @@ import { PaymentStatus } from '../../../../shared/enums/payment-status.enum';
   styleUrls: ['./sales-table.component.scss'],
 })
 export class SalesTableComponent implements OnInit {
+  private readonly transloco = inject(TranslocoService);
   private readonly receiptCodePipe = new ReceiptCodePipe();
 
   @Input() sales: SalesTableItem[] = [];
@@ -39,8 +43,11 @@ export class SalesTableComponent implements OnInit {
   @Output() pageChange = new EventEmitter<number>();
   @Output() filterClick = new EventEmitter<void>();
   @Output() viewDetails = new EventEmitter<number>();
+  @Output() manageInstallments = new EventEmitter<number>();
   @Output() registerPayment = new EventEmitter<number>();
   @Output() cancelSale = new EventEmitter<number>();
+  @Output() printReceipt = new EventEmitter<number>();
+  @Output() refundSale = new EventEmitter<number>();
 
   @ViewChild('actionsTemplate', { static: true }) actionsTemplate!: TemplateRef<any>;
 
@@ -48,22 +55,32 @@ export class SalesTableComponent implements OnInit {
 
   ngOnInit(): void {
     this.columns = [
-      { key: 'clientName', header: 'CLIENTE', field: 'clientName' },
+      { key: 'clientName', header: this.transloco.translate('sales.table.client'), field: 'clientName' },
       {
         key: 'uuid',
-        header: 'CÓDIGO',
+        header: this.transloco.translate('sales.table.code'),
         formatter: (row) => this.receiptCodePipe.transform(row.uuid),
       },
-      { key: 'purchaseDate', header: 'DATA', field: 'purchaseDate', type: 'date' },
+      { key: 'purchaseDate', header: this.transloco.translate('sales.table.date'), field: 'purchaseDate', type: 'date' },
+      {
+        key: 'payment',
+        header: this.transloco.translate('sales.table.payment'),
+        formatter: (row) => {
+          const isInst = row.paymentCondition === 'INSTALLMENT';
+          const cond = isInst ? `${row.installmentCount || 1}x` : 'À vista';
+          const method = row.paymentMethodDescription || '';
+          return method ? `${cond} (${method})` : cond;
+        },
+      },
       {
         key: 'totalValue',
-        header: 'VALOR',
+        header: this.transloco.translate('sales.table.value'),
         field: 'totalValue',
         type: 'currency',
       },
       {
         key: 'status',
-        header: 'STATUS',
+        header: this.transloco.translate('sales.table.status'),
         field: 'paymentStatusDescription',
         type: 'badge',
         cellClass: (row) => this.getStatusClass(row.paymentStatus),
@@ -81,21 +98,40 @@ export class SalesTableComponent implements OnInit {
   getRowActions(row: SalesTableItem): ActionMenuItem[] {
     const actions: ActionMenuItem[] = [
       {
-        label: 'Ver Detalhes',
+        label: this.transloco.translate('sales.actions.viewDetails'),
         action: () => this.viewDetails.emit(row.id),
       },
     ];
 
+    if (row.paymentCondition === PaymentCondition.INSTALLMENT) {
+      actions.push({
+        label: this.transloco.translate('sales.actions.installments'),
+        action: () => this.manageInstallments.emit(row.id),
+      });
+    }
+
+    actions.push({
+      label: this.transloco.translate('sales.actions.printReceipt'),
+      action: () => this.printReceipt.emit(row.id),
+    });
+
     if (row.paymentStatus === PaymentStatus.PENDING) {
       actions.push({
-        label: 'Registrar Pagamento',
+        label: this.transloco.translate('sales.actions.fullPayment'),
         action: () => this.registerPayment.emit(row.id),
       });
     }
 
-    if (row.paymentStatus !== PaymentStatus.CANCELED) {
+    if (row.paymentStatus === PaymentStatus.PAID || row.paymentStatus === PaymentStatus.PARTIALLY_PAID) {
       actions.push({
-        label: 'Cancelar Venda',
+        label: this.transloco.translate('sales.actions.refundSale'),
+        action: () => this.refundSale.emit(row.id),
+      });
+    }
+
+    if (row.paymentStatus !== PaymentStatus.CANCELED && row.paymentStatus !== PaymentStatus.REFUNDED) {
+      actions.push({
+        label: this.transloco.translate('sales.actions.cancelSale'),
         danger: true,
         dividerAbove: true,
         action: () => this.cancelSale.emit(row.id),
@@ -109,11 +145,15 @@ export class SalesTableComponent implements OnInit {
     switch (status) {
       case PaymentStatus.PAID:
         return 'badge-success';
+      case PaymentStatus.PARTIALLY_PAID:
+        return 'badge-warning';
       case PaymentStatus.PENDING:
         return 'badge-pending';
       case PaymentStatus.CANCELED:
       case PaymentStatus.COMPLETED:
         return 'badge-danger';
+      case PaymentStatus.REFUNDED:
+        return 'badge-neutral';
       default:
         return 'badge-neutral';
     }

@@ -12,7 +12,8 @@
     variant="surface"
     size="icon"
     class="w-10 h-10 shrink-0"
-    aria-label="Filtros"
+    [attr.aria-label]="'common.actions.filter' | transloco"
+    [title]="'common.actions.filter' | transloco"
     (click)="filterClick.emit()"
   >
     <svg lucideFunnel class="w-5 h-5"></svg>

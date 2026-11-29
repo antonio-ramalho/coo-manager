@@ -28,7 +28,7 @@ export class ToastService {
   }
 
   private emit(message: string, type: ToastType): void {
-    const normalized = message.trim();
+    const normalized = message?.trim();
     if (!normalized) {
       return;
     }

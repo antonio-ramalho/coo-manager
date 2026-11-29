@@ -21,6 +21,7 @@ import { LucideCalendar } from '@lucide/angular';
 import flatpickr from 'flatpickr';
 import { Portuguese } from 'flatpickr/dist/l10n/pt.js';
 import { Instance } from 'flatpickr/dist/types/instance';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 /**
  * Componente reutilizável de entrada de data em português (pt-BR) que permite
@@ -29,7 +30,7 @@ import { Instance } from 'flatpickr/dist/types/instance';
 @Component({
   selector: 'app-date-input',
   standalone: true,
-  imports: [LucideCalendar],
+  imports: [LucideCalendar, TranslocoPipe],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

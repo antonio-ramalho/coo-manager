@@ -1,24 +1,24 @@
 <div class="product-batches-container">
-  <h3 class="h3">Lotes e Validades</h3>
+  <h3 class="h3">{{ 'common.product.batchesTitle' | transloco }}</h3>
 
   @if (!hasBatches) {
     <div class="empty-state">
       <svg lucidePackageSearch class="empty-icon"></svg>
-      <span class="empty-text">Nenhum lote registrado para este insumo.</span>
+      <span class="empty-text">{{ 'common.product.noBatchesRegistered' | transloco }}</span>
     </div>
   } @else {
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-3 border-b border-(--border-neutral)">
       <div class="data-container">
         <svg lucideCalendarClock class="icon-container"></svg>
         <div class="spans-container">
-          <span class="title-data">Próximo vencimento</span>
+          <span class="title-data">{{ 'common.product.nextExpiration' | transloco }}</span>
           @if (nextExpiringBatch) {
-            <span class="span-data">
+            <span class="span-data truncate" [title]="nextExpiringBatch.expirationDate | date:'dd/MM/yyyy'">
               {{ nextExpiringBatch.expirationDate | date:'dd/MM/yyyy' }}
               <span class="text-xs text-(--text-aux) ml-1 font-normal">({{ nextExpiringBatch.batchCode }})</span>
             </span>
           } @else {
-            <span class="span-data text-(--text-aux)">Sem lotes ativos</span>
+            <span class="span-data text-(--text-aux)">{{ 'common.product.noActiveBatches' | transloco }}</span>
           }
         </div>
       </div>
@@ -26,9 +26,9 @@
       <div class="data-container">
         <svg lucideCalendarPlus class="icon-container"></svg>
         <div class="spans-container">
-          <span class="title-data">Última entrada</span>
+          <span class="title-data">{{ 'common.product.lastEntry' | transloco }}</span>
           @if (latestEntryBatch) {
-            <span class="span-data">
+            <span class="span-data truncate" [title]="latestEntryBatch.entryDate | date:'dd/MM/yyyy'">
               {{ latestEntryBatch.entryDate | date:'dd/MM/yyyy' }}
               <span class="text-xs text-(--text-aux) ml-1 font-normal">({{ latestEntryBatch.batchCode }})</span>
             </span>
@@ -40,21 +40,21 @@
     </div>
 
     <div class="batches-list-wrapper">
-      <span class="title-data mb-2 block font-medium">Histórico de lotes vinculados ({{ batches.length }})</span>
+      <span class="title-data mb-2 block font-medium">{{ 'common.product.linkedBatchesHistory' | transloco: { count: batches.length } }}</span>
       <div class="batches-scroll-area custom-scrollbar">
         <table class="batches-table">
           <thead>
             <tr>
-              <th class="text-left">Lote</th>
-              <th class="text-right">Saldo ({{ measureUnit | measureUnitLabel }})</th>
-              <th class="text-center">Validade</th>
-              <th class="text-right">Status</th>
+              <th class="text-left">{{ 'common.product.batch' | transloco }}</th>
+              <th class="text-right">{{ 'common.product.balance' | transloco }} ({{ measureUnit | measureUnitLabel }})</th>
+              <th class="text-center">{{ 'common.product.expiration' | transloco }}</th>
+              <th class="text-right">{{ 'common.product.status' | transloco }}</th>
             </tr>
           </thead>
           <tbody>
             @for (batch of batches; track batch.id) {
               <tr>
-                <td class="font-medium text-left">
+                <td class="font-medium text-left truncate max-w-[120px]" [title]="batch.batchCode">
                   {{ batch.batchCode }}
                 </td>
                 <td class="text-right font-medium">

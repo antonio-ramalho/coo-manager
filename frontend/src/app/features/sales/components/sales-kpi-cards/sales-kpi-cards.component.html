@@ -1,38 +1,114 @@
 <div class="kpi-grid">
-  <!-- Card 1: Ticket Médio -->
-  <div class="card kpi-card">
-    <div class="icon-wrapper icon-ticket">
-      <svg lucideTrendingUp class="kpi-icon"></svg>
-    </div>
-    <div class="kpi-content">
-      <span class="txt-tag">Ticket Médio por Venda</span>
-      <div class="kpi-main-value">
-        @if (loading) {
-        <span class="loading-placeholder">Calculando...</span>
-        } @else {
-        {{ averageTicket | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
-        }
-      </div>
-      <span class="kpi-subtext">Valor financeiro médio por transação concluída</span>
-    </div>
-  </div>
+  <!-- Card 1: Faturamento Real com MoM e YoY -->
+  <app-kpi-card [title]="'sales.bi.kpi.revenueTitle' | transloco" [loading]="loading"
+    [loadingText]="'sales.bi.kpi.calculating' | transloco" iconVariant="revenue" [tooltip]="{
+      title: 'sales.bi.kpi.revenueTooltipTitle' | transloco,
+      description: 'sales.bi.kpi.revenueTooltipDesc' | transloco,
+      recommendation: 'sales.bi.kpi.revenueTooltipRecommendation' | transloco
+    }">
+    <svg kpi-icon lucideDollarSign></svg>
 
-  <!-- Card 2: Risco de Vencimento -->
-  <div class="card kpi-card">
-    <div class="icon-wrapper icon-risk" [class.high-risk]="expirationRiskRate > 20">
-      <svg lucideAlertTriangle class="kpi-icon"></svg>
-    </div>
-    <div class="kpi-content">
-      <span class="txt-tag">Taxa de Risco de Vencimento</span>
-      <div class="kpi-main-value" [class.text-amber-600]="expirationRiskRate > 15" [class.text-red-600]="expirationRiskRate > 30">
-        @if (loading) {
-        <span class="loading-placeholder">Calculando...</span>
+    <span kpi-value>
+      {{ totalRevenue | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+    </span>
+
+    <div kpi-extra class="kpi-growth-row">
+      <span class="growth-badge" [class.positive]="growthMoM >= 0" [class.negative]="growthMoM < 0"
+        [title]="'sales.bi.kpi.momLabel' | transloco">
+        @if (growthMoM >= 0) {
+        <svg lucideArrowUpRight class="growth-icon"></svg>
         } @else {
-        {{ expirationRiskRate | number:'1.1-1':'pt-BR' }}%
+        <svg lucideArrowDownRight class="growth-icon"></svg>
         }
-      </div>
-      <span class="kpi-subtext">Proporção do valor de estoque vencendo nos próximos 90 dias</span>
+        {{ growthMoM >= 0 ? '+' : '' }}{{ growthMoM | number:'1.1-1':'pt-BR' }}% {{ 'sales.bi.kpi.momLabel' | transloco
+        }}
+      </span>
+
+      @if (growthYoY !== 0) {
+      <span class="growth-badge yoy-badge" [class.positive]="growthYoY >= 0" [class.negative]="growthYoY < 0"
+        [title]="'sales.bi.kpi.yoyLabel' | transloco">
+        {{ growthYoY >= 0 ? '+' : '' }}{{ growthYoY | number:'1.1-1':'pt-BR' }}% YoY
+      </span>
+      }
     </div>
-  </div>
+  </app-kpi-card>
+
+  <!-- Card 2: Ticket Médio -->
+  <app-kpi-card [title]="'sales.bi.kpi.ticketTitle' | transloco" [loading]="loading"
+    [loadingText]="'sales.bi.kpi.calculating' | transloco" iconVariant="ticket" [tooltip]="{
+      title: 'sales.bi.kpi.ticketTooltipTitle' | transloco,
+      description: 'sales.bi.kpi.ticketTooltipDesc' | transloco,
+      recommendation: 'sales.bi.kpi.ticketTooltipRecommendation' | transloco
+    }">
+    <svg kpi-icon lucideTrendingUp></svg>
+
+    <span kpi-value>
+      {{ averageTicket | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+    </span>
+
+    <div kpi-extra class="kpi-growth-row">
+      <span class="growth-badge" [class.positive]="ticketMoM >= 0" [class.negative]="ticketMoM < 0"
+        [title]="'sales.bi.kpi.momLabel' | transloco">
+        @if (ticketMoM >= 0) {
+        <svg lucideArrowUpRight class="growth-icon"></svg>
+        } @else {
+        <svg lucideArrowDownRight class="growth-icon"></svg>
+        }
+        {{ ticketMoM >= 0 ? '+' : '' }}{{ ticketMoM | number:'1.1-1':'pt-BR' }}% {{ 'sales.bi.kpi.momLabel' | transloco }}
+      </span>
+    </div>
+  </app-kpi-card>
+
+  <!-- Card 3: Itens por Pedido -->
+  <app-kpi-card [title]="'sales.bi.kpi.basketDepthTitle' | transloco" [loading]="loading"
+    [loadingText]="'sales.bi.kpi.calculating' | transloco" iconVariant="basket" [tooltip]="{
+      title: 'sales.bi.kpi.basketDepthTooltipTitle' | transloco,
+      description: 'sales.bi.kpi.basketDepthTooltipDesc' | transloco,
+      recommendation: 'sales.bi.kpi.basketDepthTooltipRecommendation' | transloco
+    }">
+    <svg kpi-icon lucideShoppingBag></svg>
+
+    <span kpi-value class="flex items-baseline gap-1.5 truncate">
+      <span>{{ itemsPerOrder | number:'1.1-1':'pt-BR' }}</span>
+      <span class="text-xs font-normal text-neutral-500">{{ 'sales.bi.kpi.itemsPerOrderUnit' | transloco }}</span>
+    </span>
+
+    <div kpi-extra class="kpi-growth-row">
+      <span class="growth-badge" [class.positive]="itemsPerOrderMoM >= 0" [class.negative]="itemsPerOrderMoM < 0"
+        [title]="'sales.bi.kpi.momLabel' | transloco">
+        @if (itemsPerOrderMoM >= 0) {
+        <svg lucideArrowUpRight class="growth-icon"></svg>
+        } @else {
+        <svg lucideArrowDownRight class="growth-icon"></svg>
+        }
+        {{ itemsPerOrderMoM >= 0 ? '+' : '' }}{{ itemsPerOrderMoM | number:'1.1-1':'pt-BR' }}% {{ 'sales.bi.kpi.momLabel' | transloco }}
+      </span>
+    </div>
+  </app-kpi-card>
+
+  <!-- Card 4: Índice de Inadimplência -->
+  <app-kpi-card [title]="'sales.bi.kpi.defaultRateTitle' | transloco" [loading]="loading"
+    [loadingText]="'sales.bi.kpi.calculating' | transloco" iconVariant="default" [tooltip]="{
+      title: 'sales.bi.kpi.defaultRateTooltipTitle' | transloco,
+      description: 'sales.bi.kpi.defaultRateTooltipDesc' | transloco,
+      recommendation: 'sales.bi.kpi.defaultRateTooltipRecommendation' | transloco
+    }">
+    <svg kpi-icon lucideAlertCircle></svg>
+
+    <span kpi-value [class.text-amber-600]="defaultRate > 5" [class.text-red-600]="defaultRate > 10">
+      {{ defaultRate | number:'1.1-1':'pt-BR' }}%
+    </span>
+
+    <div kpi-extra class="kpi-growth-row">
+      <span class="growth-badge" [class.positive]="defaultRateMoM <= 0" [class.negative]="defaultRateMoM > 0"
+        [title]="'sales.bi.kpi.momLabel' | transloco">
+        @if (defaultRateMoM <= 0) {
+        <svg lucideArrowDownRight class="growth-icon"></svg>
+        } @else {
+        <svg lucideArrowUpRight class="growth-icon"></svg>
+        }
+        {{ defaultRateMoM > 0 ? '+' : '' }}{{ defaultRateMoM | number:'1.1-1':'pt-BR' }}% {{ 'sales.bi.kpi.momLabel' | transloco }}
+      </span>
+    </div>
+  </app-kpi-card>
 </div>
-

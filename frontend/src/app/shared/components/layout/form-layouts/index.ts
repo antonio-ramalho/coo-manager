@@ -1,2 +1,1 @@
-export * from './standard-form-layout/standard-form-layout.component';
-export * from './transactional-form-layout/transactional-form-layout.component';
+export * from './immersive-form-layout/immersive-form-layout.component';

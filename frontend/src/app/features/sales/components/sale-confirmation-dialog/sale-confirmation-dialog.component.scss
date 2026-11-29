@@ -1,116 +1,223 @@
 @use "tailwind-ref";
 
-.dialog-header-icon {
-  @apply w-8 h-8 rounded-full flex items-center justify-center shrink-0;
+.dialog-icon-wrapper {
+  @apply w-10 h-10 rounded-full flex items-center justify-center shrink-0;
   background-color: var(--primary-light);
   color: var(--primary-base);
+
+  .dialog-icon {
+    @apply w-5 h-5;
+  }
 }
 
-.summary-label {
-  @apply text-xs font-semibold uppercase tracking-wider block;
-  color: var(--text-aux);
-}
+.dialog-title-wrapper {
+  @apply min-w-0;
 
-.client-row {
-  @apply flex items-baseline justify-between mt-1;
-
-  .client-name {
-    @apply text-sm font-bold;
+  .dialog-title {
+    @apply text-base font-bold truncate;
     color: var(--text-main);
   }
+}
 
-  .client-doc {
-    @apply text-xs font-mono;
+.dialog-body {
+  @apply flex flex-col gap-4 text-sm;
+  color: var(--text-main);
+
+  .dialog-description {
+    @apply text-xs leading-relaxed;
     color: var(--text-aux);
   }
 }
 
-.items-count-label {
-  @apply mb-2;
+.summary-cards-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-3;
 }
 
-.item-product-name {
-  @apply font-medium block;
-  color: var(--text-main);
+.summary-card {
+  @apply p-3 rounded-[var(--radius-card)] border flex flex-col gap-2;
+  background-color: var(--bg-surface);
+  border-color: var(--border-neutral);
+
+  .summary-card-header {
+    @apply flex items-center gap-2;
+
+    .summary-card-icon-box {
+      @apply w-6 h-6 rounded flex items-center justify-center shrink-0;
+      background-color: var(--primary-light);
+      color: var(--primary-base);
+
+      .summary-card-icon {
+        @apply w-3.5 h-3.5;
+      }
+    }
+
+    .summary-card-label {
+      @apply text-[11px] font-semibold uppercase tracking-wider truncate;
+      color: var(--text-aux);
+    }
+  }
+
+  .summary-card-content {
+    @apply flex flex-col gap-1 min-w-0;
+
+    .summary-card-title {
+      @apply text-sm font-semibold;
+      color: var(--text-main);
+    }
+
+    .summary-card-badge {
+      @apply inline-block text-[11px] font-mono px-1.5 py-0.5 rounded w-fit;
+      background-color: var(--bg-app);
+      color: var(--text-aux);
+      border: 1px solid var(--border-neutral);
+    }
+  }
 }
 
-.item-batch-code {
-  @apply text-xs font-mono;
-  color: var(--text-aux);
+.items-section {
+  @apply rounded-[var(--radius-card)] border flex flex-col overflow-hidden;
+  border-color: var(--border-neutral);
+
+  .items-section-header {
+    @apply px-3 py-2 border-b flex items-center justify-between;
+    background-color: var(--bg-surface-hover);
+    border-color: var(--border-neutral);
+
+    .items-header-title-box {
+      @apply flex items-center gap-2;
+
+      .items-header-icon {
+        @apply w-4 h-4 text-[var(--primary-base)];
+      }
+
+      .items-header-title {
+        @apply text-xs font-semibold;
+        color: var(--text-main);
+      }
+    }
+  }
+
+  .items-table-container {
+    @apply max-h-48 overflow-y-auto;
+  }
+
+  .items-table {
+    @apply w-full border-collapse text-left;
+
+    thead {
+      @apply sticky top-0 z-10;
+      background-color: var(--bg-surface);
+
+      tr {
+        @apply border-b;
+        border-color: var(--border-neutral);
+      }
+
+      th {
+        @apply px-3 py-2 text-[11px] font-semibold uppercase tracking-wider;
+        color: var(--text-aux);
+      }
+
+      .th-product {
+        @apply w-2/5;
+      }
+
+      .th-quantity {
+        @apply text-right w-1/5;
+      }
+
+      .th-price {
+        @apply text-right w-1/5;
+      }
+
+      .th-total {
+        @apply text-right w-1/5;
+      }
+    }
+
+    tbody {
+      .table-row {
+        @apply border-b transition-colors;
+        border-color: var(--border-neutral);
+
+        &:last-child {
+          @apply border-b-0;
+        }
+
+        &:hover {
+          background-color: var(--bg-surface-hover);
+        }
+      }
+
+      td {
+        @apply px-3 py-2 text-xs align-middle;
+      }
+
+      .td-product {
+        .product-cell-wrapper {
+          @apply flex flex-col gap-0.5;
+
+          .product-name {
+            @apply font-medium;
+            color: var(--text-main);
+          }
+
+          .batch-badge {
+            @apply text-[10px] font-mono;
+            color: var(--text-aux);
+          }
+        }
+      }
+
+      .td-quantity {
+        @apply text-right;
+
+        .quantity-text {
+          @apply font-medium;
+          color: var(--text-main);
+        }
+      }
+
+      .td-price {
+        @apply text-right;
+
+        .price-text {
+          color: var(--text-aux);
+        }
+      }
+
+      .td-total {
+        @apply text-right;
+
+        .total-text {
+          @apply font-semibold;
+          color: var(--primary-base);
+        }
+      }
+    }
+  }
 }
 
-.total-value {
-  @apply text-2xl font-extrabold;
-  color: var(--primary-base);
+.total-banner {
+  @apply p-3.5 rounded-[var(--radius-card)] border flex items-center justify-between;
+  background-color: var(--primary-light);
+  border-color: var(--border-neutral);
+
+  .total-banner-info {
+    @apply flex flex-col gap-0.5;
+
+    .total-banner-label {
+      @apply text-xs font-bold uppercase tracking-wider;
+      color: var(--text-aux);
+    }
+  }
+
+  .total-banner-value {
+    @apply text-xl font-extrabold font-mono;
+    color: var(--primary-base);
+  }
 }
 
 .dialog-footer {
   @apply flex items-center justify-end gap-3 w-full;
 }
-
-.client-summary-card {
-  padding: 0.875rem 1rem;
-  background-color: var(--primary-light);
-  border: 1px solid var(--border-neutral);
-  border-radius: var(--radius-card);
-}
-
-.items-summary-container {
-  display: flex;
-  flex-direction: column;
-  margin-top: 1.25rem;
-
-  .table-container {
-    max-height: 240px;
-    overflow-y: auto;
-    border: 1px solid var(--border-neutral);
-    border-radius: var(--radius-card);
-  }
-
-  .items-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.8125rem;
-
-    thead {
-      background-color: var(--primary-light);
-      position: sticky;
-      top: 0;
-      z-index: 1;
-
-      th {
-        padding: 0.5rem 0.75rem;
-        font-size: 0.6875rem;
-        text-transform: uppercase;
-        color: var(--text-aux);
-        font-weight: 600;
-        letter-spacing: 0.05em;
-        border-bottom: 1px solid var(--border-neutral);
-      }
-    }
-
-    tbody {
-      td {
-        padding: 0.625rem 0.75rem;
-        border-bottom: 1px solid var(--border-neutral);
-        vertical-align: middle;
-      }
-
-      tr:last-child td {
-        border-bottom: none;
-      }
-    }
-  }
-}
-
-.total-summary-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 1.25rem;
-  background-color: var(--primary-light);
-  border: 1px solid var(--primary-base);
-  border-radius: var(--radius-card);
-  margin-top: 1.25rem;
-}
-

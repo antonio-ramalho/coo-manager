@@ -1,16 +1,16 @@
 @if (!isDesktop()) {
-<app-desktop-only-notice featureName="Equipe e Permissões"></app-desktop-only-notice>
+<app-desktop-only-notice [featureName]="'employees.title' | transloco"></app-desktop-only-notice>
 } @else {
 <div class="content-interface employees-container">
   <header class="header-container">
-    <h1 class="txt-h1">Equipe</h1>
+    <h1 class="txt-h1">{{ 'employees.title' | transloco }}</h1>
     <div class="header-actions">
       @if (canManageUsers()) {
       <button type="button" appButton variant="outline" (click)="openRolesModal()">
-        <span>Cargos & Permissões</span>
+        <span>{{ 'employees.rolesAndPermissions' | transloco }}</span>
       </button>
       <button type="button" appButton variant="primary" (click)="openNewEmployeeModal()">
-        <span>Novo funcionário</span>
+        <span>{{ 'employees.newEmployee' | transloco }}</span>
       </button>
       }
     </div>
@@ -18,13 +18,13 @@
 
   <div class="card table-wrapper">
     <div class="table-actions-header">
-      <app-search-bar-component class="search-bar-container" placeholder="Buscar funcionário por nome ou e-mail..."
+      <app-search-bar-component class="search-bar-container" [placeholder]="'employees.searchPlaceholder' | transloco"
         (modifiedSearch)="onSearch($event)"></app-search-bar-component>
     </div>
 
     <div class="table-body-container custom-scrollbar">
       <app-generic-table [columns]="columns" [data]="employees()" [loading]="isLoading()"
-        emptyMessage="Nenhum funcionário cadastrado ou localizado."></app-generic-table>
+        [emptyMessage]="'employees.emptyMessage' | transloco"></app-generic-table>
     </div>
 
     <app-pagination-component class="pagination-container" [currentPage]="currentPage()" [totalItens]="totalItems()"

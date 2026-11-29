@@ -1,0 +1,35 @@
+<div class="filter-controls" role="group" [attr.aria-label]="'common.period.filterLabel' | transloco">
+  <div class="filter-icon-box" aria-hidden="true">
+    <svg lucideCalendar class="filter-icon"></svg>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label" for="periodMonthSelect">{{ 'common.period.monthLabel' | transloco }}</label>
+    <select
+      id="periodMonthSelect"
+      class="filter-select"
+      [ngModel]="selectedMonth"
+      (ngModelChange)="onMonthChange($event)"
+      [disabled]="disabled"
+    >
+      @for (m of months; track m.value) {
+        <option [value]="m.value">{{ m.labelKey | transloco }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label" for="periodYearSelect">{{ 'common.period.yearLabel' | transloco }}</label>
+    <select
+      id="periodYearSelect"
+      class="filter-select"
+      [ngModel]="selectedYear"
+      (ngModelChange)="onYearChange($event)"
+      [disabled]="disabled"
+    >
+      @for (y of years; track y) {
+        <option [value]="y">{{ y }}</option>
+      }
+    </select>
+  </div>
+</div>

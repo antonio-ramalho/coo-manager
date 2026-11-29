@@ -1,8 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { BehaviorSubject, catchError, combineLatest, filter, map, Observable, of, switchMap, tap } from 'rxjs';
 
 import { ButtonComponent } from '../../../../shared/components/ui/button/button-component';
@@ -10,6 +11,7 @@ import { GenericListComponent } from '../../../../shared/components/lists/generi
 import { DesktopOnlyNoticeComponent } from '../../../../shared/components/feedback/desktop-only-notice/desktop-only-notice.component';
 import { ClientDetailsPanelComponent } from '../../components/client-details-panel/client-details-panel.component';
 import { LoadingSpinnerComponent } from '../../../../shared/components/ui/loading-spinner/loading-spinner.component';
+import { ConfirmationDialogComponent } from '../../../../shared/components/feedback/confirmation-dialog/confirmation-dialog.component';
 
 import { ListCardItem } from '../../../../shared/models/list-card-item.model';
 import { ClientApiService } from '../../data/client-api.service';
@@ -29,9 +31,11 @@ import { toClientDetails, toListCardItem } from '../../mappers/client.mapper';
     ButtonComponent,
     AsyncPipe,
     RouterLink,
+    TranslocoPipe,
     DesktopOnlyNoticeComponent,
     ClientDetailsPanelComponent,
     LoadingSpinnerComponent,
+    ConfirmationDialogComponent,
   ],
   templateUrl: './clients-management.component.html',
   styleUrls: ['./clients-management.component.scss'],
@@ -55,6 +59,10 @@ export class ClientsManagementComponent {
   currentPage = 1;
   loadingList = true;
   loadingDetails = false;
+
+  readonly isDeactivateConfirmOpen = signal(false);
+  readonly deactivatingClientId = signal<number | null>(null);
+  readonly isDeactivating = signal(false);
 
   readonly page$: Observable<{ content: ListCardItem[]; totalElements: number }> = combineLatest([
     this.currentPageSubject,
@@ -108,16 +116,32 @@ export class ClientsManagementComponent {
   }
 
   editClient(id: number): void {
-    void this.router.navigate(['/home/clientes/editar', id]);
+    void this.router.navigate(['/clientes/editar', id]);
   }
 
   deactivateClient(id: number): void {
+    this.deactivatingClientId.set(id);
+    this.isDeactivateConfirmOpen.set(true);
+  }
+
+  closeDeactivateConfirm(): void {
+    this.isDeactivateConfirmOpen.set(false);
+    this.deactivatingClientId.set(null);
+  }
+
+  onConfirmDeactivateClient(): void {
+    const id = this.deactivatingClientId();
+    if (!id) return;
+    this.isDeactivating.set(true);
     this.clientService.delete(id).subscribe({
       next: () => {
+        this.isDeactivating.set(false);
         this.toastService.showSuccess('Cliente desativado com sucesso.');
+        this.closeDeactivateConfirm();
         this.currentPageSubject.next(this.currentPage);
       },
       error: (error: unknown) => {
+        this.isDeactivating.set(false);
         this.toastService.showError('Erro ao desativar o cliente.');
         console.error(error);
       },

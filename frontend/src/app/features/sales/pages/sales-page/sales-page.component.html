@@ -1,12 +1,11 @@
-<!-- Bloqueio no mobile via diretiva @if: não executa subscrições pesadas em telas menores -->
 @if (!isDesktop()) {
-<app-desktop-only-notice featureName="Vendas"></app-desktop-only-notice>
+<app-desktop-only-notice [featureName]="'sales.title' | transloco"></app-desktop-only-notice>
 } @else {
 <div class="content-interface sales-container">
   <header class="header-container">
-    <h1 class="txt-h1">Vendas</h1>
-    <button type="button" appButton variant="primary" routerLink="/home/vendas/cadastro">
-      Nova venda
+    <h1 class="txt-h1">{{ 'sales.title' | transloco }}</h1>
+    <button type="button" appButton variant="primary" routerLink="/vendas/nova">
+      {{ 'sales.newSale' | transloco }}
     </button>
   </header>
 
@@ -16,18 +15,37 @@
       <app-sales-table class="sales-table" [sales]="salesPage.content" [loading]="loadingSales"
         [currentPage]="salesPage.pageable.pageNumber + 1" [totalElements]="salesPage.totalElements"
         (searchChange)="onSearchChange($event)" (pageChange)="onPageChange($event)"
-        (viewDetails)="onViewDetails($event)" (registerPayment)="onRegisterPayment($event)"
-        (cancelSale)="onCancelSale($event)"></app-sales-table>
+        (viewDetails)="onViewDetails($event)" (manageInstallments)="onOpenInstallments($event)"
+        (registerPayment)="onRegisterPayment($event)" (cancelSale)="onCancelSale($event)"
+        (printReceipt)="onPrintReceipt($event)" (refundSale)="onRefundSale($event)"></app-sales-table>
       }
     </section>
 
     <aside class="sidebar-column custom-scrollbar">
-      <app-sales-sidebar-widgets [recentSales]="(recentSales$ | async) ?? []"
-        [loadingRecent]="loadingRecent"></app-sales-sidebar-widgets>
+      <app-sales-alerts-widget [alerts]="installmentAlerts$ | async" [loading]="loadingAlerts"
+        (viewSale)="onViewDetails($event)" (openInstallments)="onOpenInstallments($event)"></app-sales-alerts-widget>
     </aside>
   </div>
 </div>
 
 <app-sale-details-dialog [isOpen]="isDetailsOpen()" [loading]="loadingDetails()" [sale]="selectedSaleDetails()"
-  (close)="closeDetailsDialog()"></app-sale-details-dialog>
+  (close)="closeDetailsDialog()" (printReceipt)="onPrintReceipt($event)"
+  (refundSale)="onRefundSale($event)"></app-sale-details-dialog>
+
+<app-sale-installments-dialog [isOpen]="isInstallmentsOpen()" [loading]="loadingInstallments()"
+  [sale]="selectedInstallmentsSale()" [payingInstallmentId]="payingInstallmentId()"
+  (close)="closeInstallmentsDialog()" (payInstallment)="onPayInstallment($event)"></app-sale-installments-dialog>
+
+<app-sale-refund-dialog [isOpen]="isRefundOpen()" [saleId]="refundingSaleId()" [loading]="loadingRefund()"
+  (close)="closeRefundDialog()" (confirm)="onConfirmRefund($event)"></app-sale-refund-dialog>
+
+<app-confirmation-dialog
+  [isOpen]="isCancelConfirmOpen()"
+  variant="danger"
+  [title]="'common.dialogs.cancelSaleTitle' | transloco"
+  [message]="'common.dialogs.cancelSaleMessage' | transloco"
+  [isSubmitting]="isCanceling()"
+  (confirm)="onConfirmCancelSale()"
+  (cancel)="closeCancelConfirmDialog()">
+</app-confirmation-dialog>
 }

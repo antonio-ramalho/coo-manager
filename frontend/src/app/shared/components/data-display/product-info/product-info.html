@@ -1,10 +1,10 @@
 <div class="product-info-container">
-  <h3 class="h3">Informações do produto</h3>
+  <h3 class="h3">{{ 'common.product.infoTitle' | transloco }}</h3>
 
   <div class="data-container">
     <svg lucideCircleDollarSign class="icon-container"></svg>
     <div class="spans-container">
-      <span class="title-data">Preço unitário base</span>
+      <span class="title-data">{{ 'common.product.baseUnitPrice' | transloco }}</span>
       <span class="span-data">{{ price | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
     </div>
   </div>
@@ -12,7 +12,7 @@
   <div class="data-container">
     <svg lucideScale class="icon-container"></svg>
     <div class="spans-container">
-      <span class="title-data">Unidade de medida</span>
+      <span class="title-data">{{ 'common.product.measureUnit' | transloco }}</span>
       <span class="span-data">{{ measureUnit | measureUnitLabel }}</span>
     </div>
   </div>
@@ -20,8 +20,8 @@
   <div class="data-container">
     <svg lucideBarcode class="icon-container"></svg>
     <div class="spans-container">
-      <span class="title-data">Classificação Fiscal (NCM)</span>
-      <span class="span-data">{{ ncm | ncm }}</span>
+      <span class="title-data">{{ 'common.product.ncm' | transloco }}</span>
+      <span class="span-data truncate" [title]="ncm ? (ncm | ncm) : ''">{{ ncm | ncm }}</span>
     </div>
   </div>
 
@@ -29,8 +29,8 @@
   <div class="data-container">
     <svg lucideTag class="icon-container"></svg>
     <div class="spans-container">
-      <span class="title-data">Código interno</span>
-      <span class="span-data">{{ productCode }}</span>
+      <span class="title-data">{{ 'common.product.internalCode' | transloco }}</span>
+      <span class="span-data truncate" [title]="productCode">{{ productCode }}</span>
     </div>
   </div>
   }

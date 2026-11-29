@@ -1,0 +1,31 @@
+<div class="widgets-container">
+  <!-- WIDGET 1: PARCELAS A VENCER -->
+  <app-alert-card
+    [title]="'sales.alerts.upcomingTitle' | transloco"
+    variant="upcoming"
+    [count]="alerts?.upcomingCount ?? 0"
+    [items]="upcomingItems"
+    [loading]="loading"
+    [loadingText]="'sales.alerts.checkingUpcoming' | transloco"
+    [emptyTitle]="'sales.alerts.upToDateTitle' | transloco"
+    [emptySubtitle]="'sales.alerts.upToDateSubtitle' | transloco"
+    [footerLabel]="'sales.alerts.totalUpcoming' | transloco"
+    [footerTotalText]="upcomingTotalFormatted"
+    (itemClick)="openInstallments.emit($event.id)"
+  ></app-alert-card>
+
+  <!-- WIDGET 2: PARCELAS VENCIDAS -->
+  <app-alert-card
+    [title]="'sales.alerts.overdueTitle' | transloco"
+    variant="overdue"
+    [count]="alerts?.overdueCount ?? 0"
+    [items]="overdueItems"
+    [loading]="loading"
+    [loadingText]="'sales.alerts.checkingOverdue' | transloco"
+    [emptyTitle]="'sales.alerts.noOverdueTitle' | transloco"
+    [emptySubtitle]="'sales.alerts.noOverdueSubtitle' | transloco"
+    [footerLabel]="'sales.alerts.totalOverdue' | transloco"
+    [footerTotalText]="overdueTotalFormatted"
+    (itemClick)="openInstallments.emit($event.id)"
+  ></app-alert-card>
+</div>

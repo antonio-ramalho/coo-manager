@@ -44,6 +44,9 @@ class InventoryDashboardServiceTest {
     @Mock
     private InputPurchaseRepository purchaseRepository;
 
+    @Mock
+    private com.manager.coomanager.purchaseModule.repositories.PurchaseInstallmentRepository installmentRepository;
+
     @InjectMocks
     private InventoryDashboardServiceImpl dashboardService;
 
@@ -68,11 +71,9 @@ class InventoryDashboardServiceTest {
     @Test
     @DisplayName("Deve consolidar métricas de BI e status de ocupação no getDashboardSummary")
     void shouldConsolidateDashboardSummaryCorrectly() {
-        when(batchRepository.calculateTotalStockValue()).thenReturn(new BigDecimal("10000.00"));
-        when(batchRepository.countByProductStatus(ProductInventoryStatus.IN_STOCK)).thenReturn(10L);
-        when(batchRepository.countByProductStatus(ProductInventoryStatus.LOW_STOCK)).thenReturn(6L);
-        when(batchRepository.countByProductStatus(ProductInventoryStatus.OUT_OF_STOCK)).thenReturn(4L);
-        when(batchRepository.findExpiringBatches(any(), any())).thenReturn(List.of(expiringBatch));
+        when(batchRepository.calculateTotalStockValue(any())).thenReturn(new BigDecimal("10000.00"));
+        when(batchRepository.countByProductStatus(any(), any())).thenReturn(10L, 6L, 4L);
+        when(batchRepository.findExpiringBatches(any(), any(), any())).thenReturn(List.of(expiringBatch));
 
         InventoryDashboardDto summary = dashboardService.getDashboardSummary();
 
@@ -90,7 +91,7 @@ class InventoryDashboardServiceTest {
     @Test
     @DisplayName("Deve retornar lotes próximos do vencimento com dias restantes calculados")
     void shouldReturnExpiringBatchesWithCalculatedRemainingDays() {
-        when(batchRepository.findExpiringBatches(any(), any())).thenReturn(List.of(expiringBatch));
+        when(batchRepository.findExpiringBatches(any(), any(), any())).thenReturn(List.of(expiringBatch));
 
         List<ExpiringBatchDto> result = dashboardService.getExpiringBatches(3);
 
@@ -111,7 +112,7 @@ class InventoryDashboardServiceTest {
         ReflectionTestUtils.setField(expiredBatch, "id", 200L);
         ReflectionTestUtils.setField(expiredBatch.getExpirationDate(), "value", LocalDate.now().minusDays(4));
 
-        when(batchRepository.findExpiredBatches(any(), any())).thenReturn(List.of(expiredBatch));
+        when(batchRepository.findExpiredBatches(any(), any(), any())).thenReturn(List.of(expiredBatch));
 
         List<ExpiredBatchDto> result = dashboardService.getExpiredBatches(7);
 
@@ -127,7 +128,7 @@ class InventoryDashboardServiceTest {
 
     @DisplayName("Deve retornar lista vazia quando não houver lotes vencidos no período")
     void shouldReturnEmptyListWhenNoExpiredBatches() {
-        when(batchRepository.findExpiredBatches(any(), any())).thenReturn(Collections.emptyList());
+        when(batchRepository.findExpiredBatches(any(), any(), any())).thenReturn(Collections.emptyList());
 
         List<ExpiredBatchDto> result = dashboardService.getExpiredBatches(30);
 
@@ -137,24 +138,58 @@ class InventoryDashboardServiceTest {
     @Test
     @DisplayName("Deve calcular métricas gerenciais do painel de vendas corretamente")
     void shouldCalculateSalesDashboardMetricsCorrectly() {
-        when(purchaseRepository.calculateAverageTicket()).thenReturn(350.50);
-        when(batchRepository.calculateTotalStockValue()).thenReturn(new BigDecimal("10000.00"));
-        when(batchRepository.calculateExpiringStockValue(any())).thenReturn(new BigDecimal("1500.00"));
-        when(purchaseRepository.findTopSellingProducts(any(), any())).thenReturn(Collections.emptyList());
+        when(purchaseRepository.sumInCashPaidRevenueBetween(any(), any(), any())).thenReturn(1000.0);
+        when(installmentRepository.sumPaidInstallmentsBetween(any(), any(), any())).thenReturn(500.0);
+        when(purchaseRepository.countOrdersBetween(any(), any(), any())).thenReturn(5L);
+        when(purchaseRepository.sumItemsQuantityBetween(any(), any(), any())).thenReturn(20.0);
+        when(purchaseRepository.findTopSellingProductsBetween(any(), any(), any(), any()))
+                .thenReturn(Collections.emptyList());
+        when(purchaseRepository.findTopClientsBetween(any(), any(), any(), any())).thenReturn(Collections.emptyList());
 
         Person client = mock(Person.class);
         InputPurchase purchase = new InputPurchase(client);
         ReflectionTestUtils.setField(purchase, "totalValue", new Price(new BigDecimal("200.00")));
         ReflectionTestUtils.setField(purchase, "emissionDate", LocalDateTime.now());
 
-        when(purchaseRepository.findPaidPurchasesSince(any())).thenReturn(List.of(purchase));
+        when(purchaseRepository.findPaidPurchasesBetween(any(), any(), any())).thenReturn(List.of(purchase));
 
-        SalesDashboardDto salesDashboard = dashboardService.getSalesDashboard();
+        when(installmentRepository.sumOverdueInstallments(any(), any())).thenReturn(50.0);
+        when(installmentRepository.sumTotalInstallmentsReceivable(any())).thenReturn(1000.0);
+
+        SalesDashboardDto salesDashboard = dashboardService.getSalesDashboard(null, null);
 
         assertThat(salesDashboard).isNotNull();
-        assertThat(salesDashboard.averageTicket()).isEqualTo(350.50);
-        assertThat(salesDashboard.expirationRiskRate()).isEqualTo(15.0);
-        assertThat(salesDashboard.monthlySales()).hasSize(6);
+        assertThat(salesDashboard.totalRevenue()).isEqualTo(1500.0);
+        assertThat(salesDashboard.averageTicket()).isEqualTo(300.0);
+        assertThat(salesDashboard.itemsPerOrder()).isEqualTo(4.0);
+        assertThat(salesDashboard.defaultRate()).isEqualTo(5.0);
+        assertThat(salesDashboard.monthlySales()).hasSize(12);
         assertThat(salesDashboard.topSellingProducts()).isEmpty();
+        assertThat(salesDashboard.topClients()).isEmpty();
+
+        SalesDashboardDto monthlyDashboard = dashboardService.getSalesDashboard(11, 2026);
+        assertThat(monthlyDashboard.monthlySales()).hasSize(6);
+    }
+
+    @Test
+    @DisplayName("Deve calcular métricas de BI de estoque (Giro, Cobertura, Margem, GMROI)")
+    void shouldCalculateStockBiDashboardCorrectly() {
+        when(batchRepository.calculateCostOfGoodsSoldBetween(any(), any(), any())).thenReturn(800.0);
+        when(batchRepository.calculateTotalCostStockValue(any())).thenReturn(new BigDecimal("2000.00"));
+        when(batchRepository.calculateAverageDailySalesQuantity(any(), any(), any())).thenReturn(10.0);
+        when(batchRepository.calculateTotalPhysicalStockQuantity(any())).thenReturn(new BigDecimal("300.00"));
+        when(purchaseRepository.sumInCashPaidRevenueBetween(any(), any(), any())).thenReturn(1000.0);
+        when(installmentRepository.sumPaidInstallmentsBetween(any(), any(), any())).thenReturn(200.0);
+        when(batchRepository.calculateTotalStockValue(any())).thenReturn(new BigDecimal("3000.00"));
+        when(batchRepository.calculateTotalLossValue(any(), any(), any())).thenReturn(new BigDecimal("150.00"));
+        when(batchRepository.findExpiredBatches(any(), any(), any())).thenReturn(Collections.emptyList());
+
+        var bi = dashboardService.getStockBiDashboard(null, null);
+
+        assertThat(bi).isNotNull();
+        assertThat(bi.turnoverRate()).isEqualTo(0.4);
+        assertThat(bi.coverageDays()).isEqualTo(30L);
+        assertThat(bi.grossMargin()).isGreaterThan(0.0);
+        assertThat(bi.totalStockValue()).isEqualTo(3000.0);
     }
 }

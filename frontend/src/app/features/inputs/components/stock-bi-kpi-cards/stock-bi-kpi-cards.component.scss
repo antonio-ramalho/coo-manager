@@ -1,0 +1,14 @@
+@use "tailwind-ref" as *;
+
+:host {
+  @apply block shrink-0;
+}
+
+.kpi-grid {
+  @apply grid gap-4 w-full items-stretch;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+  @media (min-width: 1200px) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

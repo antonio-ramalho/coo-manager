@@ -1,5 +1,7 @@
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MeasureUnit } from '../../../shared/enums/measure-unit';
+import { PaymentCondition } from '../../../shared/enums/payment-condition.enum';
+import { PaymentMethod } from '../../../shared/enums/payment-method.enum';
 import { SaleCartItem } from '../models/sales-transaction.model';
 
 export interface SalesItemForm {
@@ -16,6 +18,12 @@ export interface SalesItemForm {
 export interface SalesForm {
   personId: FormControl<number | null>;
   items: FormArray<FormGroup<SalesItemForm>>;
+  paymentCondition: FormControl<PaymentCondition>;
+  paymentMethod: FormControl<PaymentMethod>;
+  installmentCount: FormControl<number>;
+  firstDueDate: FormControl<string | null>;
+  intervalDays: FormControl<number>;
+  immediatePayment: FormControl<boolean>;
 }
 
 /**
@@ -49,8 +57,18 @@ export function buildSalesItemForm(
  * Factory function isolada para a construção do formulário principal de Venda/Saída.
  */
 export function buildSalesForm(fb: FormBuilder): FormGroup<SalesForm> {
+  const defaultDueDate = new Date();
+  defaultDueDate.setDate(defaultDueDate.getDate() + 30);
+  const formattedDueDate = defaultDueDate.toISOString().split('T')[0];
+
   return fb.group<SalesForm>({
     personId: fb.control<number | null>(null, [Validators.required]),
     items: fb.array<FormGroup<SalesItemForm>>([], [Validators.required, Validators.minLength(1)]),
+    paymentCondition: fb.control<PaymentCondition>(PaymentCondition.IN_CASH, { nonNullable: true }),
+    paymentMethod: fb.control<PaymentMethod>(PaymentMethod.CASH, { nonNullable: true }),
+    installmentCount: fb.control<number>(1, { nonNullable: true, validators: [Validators.required, Validators.min(1), Validators.max(12)] }),
+    firstDueDate: fb.control<string | null>(formattedDueDate),
+    intervalDays: fb.control<number>(30, { nonNullable: true, validators: [Validators.required, Validators.min(1)] }),
+    immediatePayment: fb.control<boolean>(false, { nonNullable: true }),
   });
 }

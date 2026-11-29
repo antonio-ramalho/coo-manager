@@ -1,0 +1,58 @@
+<div class="kpi-grid">
+  <!-- Card 1: Giro de Estoque -->
+  <app-kpi-card [title]="'inputs.bi.kpi.turnoverTitle' | transloco" [loading]="loading"
+    [loadingText]="'sales.bi.kpi.calculating' | transloco" iconVariant="turnover" [tooltip]="{
+      title: 'inputs.bi.kpi.turnoverTooltipTitle' | transloco,
+      description: 'inputs.bi.kpi.turnoverTooltipDesc' | transloco,
+      recommendation: 'inputs.bi.kpi.turnoverTooltipRecommendation' | transloco
+    }">
+    <svg kpi-icon lucideRefreshCw></svg>
+    <span kpi-value>{{ turnoverRate | number:'1.2-2':'pt-BR' }}x</span>
+  </app-kpi-card>
+
+  <!-- Card 2: Cobertura de Estoque -->
+  <app-kpi-card [title]="'inputs.bi.kpi.coverageTitle' | transloco" [loading]="loading"
+    [loadingText]="'sales.bi.kpi.calculating' | transloco" iconVariant="coverage" [tooltip]="{
+      title: 'inputs.bi.kpi.coverageTooltipTitle' | transloco,
+      description: 'inputs.bi.kpi.coverageTooltipDesc' | transloco,
+      recommendation: 'inputs.bi.kpi.coverageTooltipRecommendation' | transloco
+    }">
+    <svg kpi-icon lucideCalendar></svg>
+    <span kpi-value>{{ coverageDays | number:'1.0-0':'pt-BR' }} dias</span>
+  </app-kpi-card>
+
+  <!-- Card 3: Margem Bruta -->
+  <app-kpi-card [title]="'inputs.bi.kpi.grossMarginTitle' | transloco" [loading]="loading"
+    [loadingText]="'sales.bi.kpi.calculating' | transloco" iconVariant="margin" [tooltip]="{
+      title: 'inputs.bi.kpi.grossMarginTooltipTitle' | transloco,
+      description: 'inputs.bi.kpi.grossMarginTooltipDesc' | transloco,
+      recommendation: 'inputs.bi.kpi.grossMarginTooltipRecommendation' | transloco
+    }">
+    <svg kpi-icon lucideTrendingUp></svg>
+    <span kpi-value>{{ grossMargin | number:'1.1-1':'pt-BR' }}%</span>
+  </app-kpi-card>
+
+  <!-- Card 4: GMROI -->
+  <app-kpi-card [title]="'inputs.bi.kpi.gmroiTitle' | transloco" [loading]="loading"
+    [loadingText]="'sales.bi.kpi.calculating' | transloco" iconVariant="gmroi" [tooltip]="{
+      title: 'inputs.bi.kpi.gmroiTooltipTitle' | transloco,
+      description: 'inputs.bi.kpi.gmroiTooltipDesc' | transloco,
+      recommendation: 'inputs.bi.kpi.gmroiTooltipRecommendation' | transloco
+    }">
+    <svg kpi-icon lucideCoins></svg>
+    <span kpi-value>{{ gmroi | number:'1.2-2':'pt-BR' }}x</span>
+  </app-kpi-card>
+
+  <!-- Card 5: Taxa de Perdas e Avarias -->
+  <app-kpi-card [title]="'inputs.bi.kpi.lossRateTitle' | transloco" [loading]="loading"
+    [loadingText]="'sales.bi.kpi.calculating' | transloco" iconVariant="loss" [tooltip]="{
+      title: 'inputs.bi.kpi.lossRateTooltipTitle' | transloco,
+      description: 'inputs.bi.kpi.lossRateTooltipDesc' | transloco,
+      recommendation: 'inputs.bi.kpi.lossRateTooltipRecommendation' | transloco
+    }">
+    <svg kpi-icon lucideAlertOctagon></svg>
+    <span kpi-value [class.text-amber-600]="lossRate > 2" [class.text-red-600]="lossRate > 5">
+      {{ lossRate | number:'1.1-1':'pt-BR' }}%
+    </span>
+  </app-kpi-card>
+</div>

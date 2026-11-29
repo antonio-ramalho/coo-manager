@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { LucideMonitor } from '@lucide/angular';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { APP_CONFIG } from '../../../../core/constants/app.constants';
 
 /**
@@ -8,7 +9,7 @@ import { APP_CONFIG } from '../../../../core/constants/app.constants';
  */
 @Component({
   selector: 'app-desktop-only-notice',
-  imports: [LucideMonitor],
+  imports: [LucideMonitor, TranslocoPipe],
   templateUrl: './desktop-only-notice.component.html',
 })
 export class DesktopOnlyNoticeComponent {

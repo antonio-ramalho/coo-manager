@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { StatusPipe } from '../../../pipes/status-pipe';
-import { CpfCnpjPipe } from '../../../pipes/cpf-cnpj-pipe';
+import { StatusPipe } from '../../../pipes/status/status.pipe';
+import { CpfCnpjPipe } from '../../../pipes/documents/cpf-cnpj.pipe';
 import { ButtonComponent } from '../../ui/button/button-component';
 import { LucideMessageCircle, LucideSquarePen } from '@lucide/angular';
 

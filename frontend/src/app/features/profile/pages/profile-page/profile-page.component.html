@@ -3,9 +3,9 @@
   <header class="profile-topbar">
     <div class="topbar-inner">
       <div class="topbar-brand">
-        <button type="button" (click)="goBack()" class="btn-back" aria-label="Voltar para a área principal do sistema">
+        <button type="button" (click)="goBack()" class="btn-back" [attr.aria-label]="'common.actions.back' | transloco">
           <svg lucideArrowLeft class="back-icon"></svg>
-          <span>Voltar</span>
+          <span>{{ 'common.actions.back' | transloco }}</span>
         </button>
         <div class="brand-divider"></div>
         <div class="brand-info">

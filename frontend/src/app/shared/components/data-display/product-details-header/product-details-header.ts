@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ButtonComponent } from '../../ui/button/button-component';
 import { LucidePackage, LucideSquarePen } from '@lucide/angular';
 import { ProductCatalogStatus } from '../../../enums/product-catalog-status';
@@ -6,7 +7,7 @@ import { ProductCatalogStatus } from '../../../enums/product-catalog-status';
 @Component({
   selector: 'app-product-details-header',
   standalone: true,
-  imports: [ButtonComponent, LucidePackage, LucideSquarePen],
+  imports: [TranslocoPipe, ButtonComponent, LucidePackage, LucideSquarePen],
   templateUrl: './product-details-header.html',
   styleUrls: ['./product-details-header.scss'],
 })

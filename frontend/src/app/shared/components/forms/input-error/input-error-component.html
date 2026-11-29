@@ -2,40 +2,40 @@
   @if (control && control.invalid && control.touched) {
 
   @if (control.hasError('invalidDate')) {
-  <span>Data inválida. Use o formato DD/MM/AAAA.</span>
+  <span>{{ 'common.validations.invalidDate' | transloco }}</span>
   }
   @else if (control.hasError('required')) {
-  <span>Campo obrigatório.</span>
+  <span>{{ 'common.validations.required' | transloco }}</span>
   }
   @else if (control.hasError('mask')) {
-  <span>Formato incompleto ou inválido.</span>
+  <span>{{ 'common.validations.mask' | transloco }}</span>
   }
   @else if (control.hasError('minlength')) {
-  <span>Mínimo de {{ control.getError('minlength').requiredLength }} caracteres.</span>
+  <span>{{ 'common.validations.minChars' | transloco: { min: control.getError('minlength').requiredLength } }}</span>
   }
   @else if (control.hasError('maxlength')) {
-  <span>Máximo de {{ control.getError('maxlength').requiredLength }} caracteres.</span>
+  <span>{{ 'common.validations.maxChars' | transloco: { max: control.getError('maxlength').requiredLength } }}</span>
   }
   @else if (control.hasError('email')) {
-  <span>Formato de e-mail inválido.</span>
+  <span>{{ 'common.validations.invalidEmail' | transloco }}</span>
   }
   @else if (control.hasError('invalidCpf')) {
-  <span>O CPF digitado não é válido.</span>
+  <span>{{ 'common.validations.invalidCpf' | transloco }}</span>
   }
   @else if (control.hasError('invalidCnpj')) {
-  <span>O CNPJ digitado não é válido.</span>
+  <span>{{ 'common.validations.invalidCnpj' | transloco }}</span>
   }
   @else if (control.hasError('minor')) {
-  <span>É necessário ter pelo menos 18 anos.</span>
+  <span>{{ 'common.validations.minor' | transloco }}</span>
   }
   @else if (control.hasError('invalidNcm')) {
-  <span>NCM inválido. Deve conter 8 dígitos.</span>
+  <span>{{ 'common.validations.invalidNcm' | transloco }}</span>
   }
   @else if (control.hasError('pastDate')) {
-  <span>A data de validade deve ser posterior à data atual.</span>
+  <span>{{ 'common.validations.futureDate' | transloco }}</span>
   }
   @else if (control.hasError('notPositive') || control.hasError('min')) {
-  <span>O valor deve ser superior a zero.</span>
+  <span>{{ 'common.validations.positiveNumber' | transloco }}</span>
   }
 
   }

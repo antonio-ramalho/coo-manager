@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Observable } from 'rxjs';
 import { DateInputComponent } from '../date-input/date-input.component';
 import { InputErrorComponent } from '../input-error/input-error-component';
@@ -17,6 +18,7 @@ import { InputProductSummary } from '../../../../features/inputs/models/input-pr
   imports: [
     FormsModule,
     ReactiveFormsModule,
+    TranslocoPipe,
     DateInputComponent,
     InputErrorComponent,
     SearchableSelectComponent,

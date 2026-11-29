@@ -1,5 +1,8 @@
 import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
+import { filter, map } from 'rxjs';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import {
   LucideBell,
   LucideChevronDown,
@@ -27,6 +30,7 @@ export interface CurrentUser {
   selector: 'app-topbar',
   standalone: true,
   imports: [
+    TranslocoPipe,
     LucideMenu,
     LucideSearch,
     LucideBell,
@@ -42,6 +46,7 @@ export class TopbarComponent {
   private readonly subNavService = inject(SubNavService);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly transloco = inject(TranslocoService);
 
   readonly subNavTabs = this.subNavService.tabs;
   readonly currentUser = this.authService.currentUser;
@@ -55,23 +60,33 @@ export class TopbarComponent {
 
   @Output() menuClick = new EventEmitter<void>();
 
+  readonly userMenuItems = toSignal(
+    this.transloco.selectTranslation().pipe(
+      filter((translations) => !!translations && Object.keys(translations).length > 0),
+      map(() => [
+        {
+          label: this.transloco.translate('nav.profile'),
+          action: () => this.navigateTo('/perfil'),
+        },
+        {
+          label: this.transloco.translate('nav.settings'),
+          action: () => this.navigateTo('/home/cooperativa'),
+        },
+        {
+          label: this.transloco.translate('nav.logout'),
+          danger: true,
+          dividerAbove: true,
+          action: () => this.logout(),
+        },
+      ])
+    ),
+    {
+      initialValue: [],
+    }
+  );
+
   getUserMenuItems(): ActionMenuItem[] {
-    return [
-      {
-        label: 'Meu Perfil',
-        action: () => this.navigateTo('/perfil'),
-      },
-      {
-        label: 'Configurações',
-        action: () => this.navigateTo('/home/cooperativa'),
-      },
-      {
-        label: 'Sair da Conta',
-        danger: true,
-        dividerAbove: true,
-        action: () => this.logout(),
-      },
-    ];
+    return this.userMenuItems();
   }
 
   navigateTo(route: string): void {

@@ -21,8 +21,9 @@ export class InputsShellComponent {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly tabs: SubNavTab[] = [
-    { label: 'Estoque', route: '/home/insumos/estoque' },
-    { label: 'Catálogo', route: '/home/insumos/catalogo' },
+    { label: 'Estoque', labelKey: 'inputs.inventoryTitle', route: '/home/insumos/estoque' },
+    { label: 'Catálogo', labelKey: 'inputs.catalogTitle', route: '/home/insumos/catalogo' },
+    { label: 'Estatísticas', labelKey: 'sales.statisticsTab', route: '/home/insumos/estatisticas' },
   ];
 
   constructor() {

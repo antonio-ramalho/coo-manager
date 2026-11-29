@@ -1,0 +1,89 @@
+@use "tailwind-ref" as *;
+
+:host {
+  @apply flex flex-col h-full min-w-0;
+}
+
+.kpi-card {
+  @apply flex items-center gap-4 p-5 transition-shadow duration-150 min-w-0 w-full h-full;
+  min-height: 5.75rem;
+  background-color: var(--bg-surface);
+  border: var(--border-width) solid var(--border-neutral);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+
+  &:hover {
+    box-shadow: 0 6px 14px -2px rgba(0, 0, 0, 0.08);
+  }
+
+  .icon-wrapper {
+    @apply flex items-center justify-center rounded-full shrink-0;
+    width: 3.25rem;
+    height: 3.25rem;
+
+    ::ng-deep svg {
+      @apply w-6 h-6;
+    }
+
+    &.icon-revenue,
+    &.icon-margin,
+    &.icon-active {
+      background-color: var(--primary-light);
+      color: var(--primary-base);
+    }
+
+    &.icon-ticket,
+    &.icon-turnover,
+    &.icon-retention {
+      background-color: #e0f2fe;
+      color: #0284c7;
+    }
+
+    &.icon-basket,
+    &.icon-coverage,
+    &.icon-repurchase {
+      background-color: #fef3c7;
+      color: #d97706;
+    }
+
+    &.icon-gmroi {
+      background-color: #f3e8ff;
+      color: #7e22ce;
+    }
+
+    &.icon-loss,
+    &.icon-default,
+    &.icon-churn {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+
+    &.icon-neutral {
+      background-color: var(--bg-app);
+      color: var(--text-aux);
+    }
+  }
+
+  .kpi-content {
+    @apply flex flex-col justify-center gap-1 min-w-0 flex-1 h-full;
+
+    .kpi-title-row {
+      @apply flex items-center justify-between gap-2 min-w-0;
+    }
+
+    .kpi-title {
+      @apply text-xs font-semibold leading-tight truncate;
+      color: var(--text-aux);
+    }
+
+    .kpi-main-value {
+      @apply text-2xl font-bold leading-tight truncate;
+      color: var(--text-main);
+
+      .loading-placeholder {
+        @apply text-sm font-normal italic;
+        color: var(--text-aux);
+      }
+    }
+  }
+}

@@ -37,6 +37,7 @@ public abstract class BaseReceipt<T extends BaseReceiptItem<?>> extends TenantEn
     protected Price totalValue;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "status", length = 30)
     protected PaymentStatus status;
 
     public BaseReceipt() {

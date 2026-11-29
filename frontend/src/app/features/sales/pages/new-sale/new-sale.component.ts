@@ -1,9 +1,10 @@
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, CurrencyPipe } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { BreakpointObserver } from '@angular/cdk/layout';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { map, Observable } from 'rxjs';
 import { ClientApiService } from '../../../clients/data/client-api.service';
 import { InputBatchApiService } from '../../../inputs/data/input-batch-api.service';
@@ -11,15 +12,18 @@ import { ClientSummary } from '../../../clients/models/client.model';
 import { InputBatchTableItem } from '../../../inputs/models/input-batch.model';
 import { Status } from '../../../../shared/enums/status';
 import { MeasureUnit } from '../../../../shared/enums/measure-unit';
+import { PaymentCondition, PAYMENT_CONDITION_LABELS } from '../../../../shared/enums/payment-condition.enum';
+import { PaymentMethod, PAYMENT_METHOD_LABELS } from '../../../../shared/enums/payment-method.enum';
 import { ToastService } from '../../../../core/services/toast.service';
-import { TransactionalFormLayoutComponent } from '../../../../shared/components/layout/form-layouts/transactional-form-layout/transactional-form-layout.component';
-import { StepperComponent } from '../../../../shared/components/layout/stepper/stepper.component';
+import { ImmersiveFormLayoutComponent } from '../../../../shared/components/layout/form-layouts/immersive-form-layout/immersive-form-layout.component';
+import { ConfirmationDialogComponent } from '../../../../shared/components/feedback/confirmation-dialog/confirmation-dialog.component';
 import { SearchableSelectComponent } from '../../../../shared/components/forms/searchable-select/searchable-select.component';
 import { InputErrorComponent } from '../../../../shared/components/forms/input-error/input-error-component';
 import { formatDocument } from '../../../../shared/utils/document-format';
 import { buildSalesForm, buildSalesItemForm, SalesForm } from '../../forms/sales-form.builder';
 import { SaleClientStepComponent } from '../../components/sale-client-step/sale-client-step.component';
 import { SaleCartStepComponent } from '../../components/sale-cart-step/sale-cart-step.component';
+import { SalePaymentStepComponent } from '../../components/sale-payment-step/sale-payment-step.component';
 import {
   SaleConfirmationDialogComponent,
   SaleConfirmationItem,
@@ -27,23 +31,21 @@ import {
 import { SalesApiService } from '../../data/sales-api.service';
 import { SaleClientPreview, SalesInsertDto } from '../../models/sales-transaction.model';
 
-/**
- * Smart Component para o fluxo transacional de Nova Venda.
- * Segue o padrão de formulários do sistema com TransactionalFormLayoutComponent
- * e Dialog de confirmação antes de persistir no backend.
- */
 @Component({
   selector: 'app-new-sale',
   standalone: true,
   imports: [
     CommonModule,
+    CurrencyPipe,
     ReactiveFormsModule,
-    TransactionalFormLayoutComponent,
-    StepperComponent,
+    TranslocoPipe,
+    ImmersiveFormLayoutComponent,
+    ConfirmationDialogComponent,
     SearchableSelectComponent,
     InputErrorComponent,
     SaleClientStepComponent,
     SaleCartStepComponent,
+    SalePaymentStepComponent,
     SaleConfirmationDialogComponent,
   ],
   templateUrl: './new-sale.component.html',
@@ -65,26 +67,36 @@ export class NewSaleComponent implements OnInit {
   );
 
   readonly salesForm: FormGroup<SalesForm> = buildSalesForm(this.fb);
-  readonly currentStep = signal<'client' | 'cart'>('client');
+  readonly currentStep = signal<'client' | 'cart' | 'payment'>('client');
   readonly selectedClientPreview = signal<SaleClientPreview | null>(null);
   readonly isLoadingClientDetails = signal<boolean>(false);
   readonly totalSaleValue = signal<number>(0);
 
-  readonly stepLabels: string[] = ['Identificação do Cliente', 'Carrinho de Insumos'];
+  readonly stepLabels: string[] = [
+    'sales.wizard.stepClient',
+    'sales.wizard.stepCart',
+    'sales.wizard.stepPayment',
+  ];
   currentPage = 1;
 
   readonly isSubmitting = signal<boolean>(false);
   readonly isDialogOpen = signal<boolean>(false);
+  readonly isExitConfirmOpen = signal<boolean>(false);
 
   confirmationClientName = '';
   confirmationClientDoc = '';
+  confirmationPaymentCondition = '';
+  confirmationPaymentMethod = '';
   confirmationItems: SaleConfirmationItem[] = [];
 
   get isCurrentStepInvalid(): boolean {
     if (this.currentPage === 1) {
       return !this.salesForm.controls.personId.valid;
     }
-    return this.salesForm.invalid || this.salesForm.controls.items.length === 0;
+    if (this.currentPage === 2) {
+      return this.salesForm.controls.items.length === 0 || this.salesForm.controls.items.invalid;
+    }
+    return this.salesForm.invalid;
   }
 
   get isSubmitDisabled(): boolean {
@@ -213,26 +225,46 @@ export class NewSaleComponent implements OnInit {
       }
       this.currentPage = 2;
       this.currentStep.set('cart');
+      return;
+    }
+
+    if (this.currentPage === 2) {
+      if (this.salesForm.controls.items.length === 0 || this.salesForm.controls.items.invalid) {
+        this.salesForm.controls.items.markAllAsTouched();
+        return;
+      }
+      this.currentPage = 3;
+      this.currentStep.set('payment');
+      return;
+    }
+
+    if (this.currentPage === 3) {
+      this.openConfirmationDialog();
     }
   }
 
   backPage(): void {
-    if (this.currentPage > 1) {
+    if (this.currentPage === 3) {
+      this.currentPage = 2;
+      this.currentStep.set('cart');
+      return;
+    }
+    if (this.currentPage === 2) {
       this.currentPage = 1;
       this.currentStep.set('client');
     }
   }
 
-  goToStep(step: 'client' | 'cart'): void {
-    if (step === 'cart' && !this.salesForm.controls.personId.valid) {
-      this.salesForm.controls.personId.markAsTouched();
-      return;
+  cancel(): void {
+    if (this.salesForm.dirty || this.salesForm.controls.items.length > 0) {
+      this.isExitConfirmOpen.set(true);
+    } else {
+      void this.router.navigate(['/home/vendas']);
     }
-    this.currentStep.set(step);
-    this.currentPage = step === 'client' ? 1 : 2;
   }
 
-  cancel(): void {
+  confirmExit(): void {
+    this.isExitConfirmOpen.set(false);
     void this.router.navigate(['/home/vendas']);
   }
 
@@ -245,6 +277,13 @@ export class NewSaleComponent implements OnInit {
     const raw = this.salesForm.getRawValue();
     this.confirmationClientName = this.selectedClientPreview()?.legalName ?? 'Cliente selecionado';
     this.confirmationClientDoc = this.selectedClientPreview()?.documentNumber ?? '';
+
+    const isInst = raw.paymentCondition === PaymentCondition.INSTALLMENT;
+    this.confirmationPaymentCondition = isInst
+      ? `Parcelado (${raw.installmentCount || 1}x)`
+      : PAYMENT_CONDITION_LABELS[raw.paymentCondition];
+    this.confirmationPaymentMethod = PAYMENT_METHOD_LABELS[raw.paymentMethod];
+
     this.confirmationItems = raw.items.map((item) => ({
       productName: item.productName ?? '',
       batchCode: item.batchCode ?? '',
@@ -273,6 +312,12 @@ export class NewSaleComponent implements OnInit {
         batchId: it.batchId!,
         quantity: it.quantity!,
       })),
+      paymentCondition: rawValue.paymentCondition,
+      paymentMethod: rawValue.paymentMethod,
+      installmentCount: rawValue.installmentCount,
+      firstDueDate: rawValue.firstDueDate || undefined,
+      intervalDays: rawValue.intervalDays,
+      immediatePayment: rawValue.immediatePayment,
     };
 
     this.salesApiService
@@ -293,7 +338,7 @@ export class NewSaleComponent implements OnInit {
             const errorMsg =
               (err as { error?: { message?: string; error?: string } })?.error?.message ||
               (err as { error?: { message?: string; error?: string } })?.error?.error ||
-              'Erro inesperado ao finalizar venda.';
+              'Não foi possível concluir a venda. Verifique os dados informados.';
             this.toastService.showError(errorMsg);
           }
           console.error('Erro na submissão da venda:', err);

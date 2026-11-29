@@ -21,8 +21,8 @@ export class SalesShellComponent {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly tabs: SubNavTab[] = [
-    { label: 'Vendas', route: '/home/vendas', exact: true },
-    { label: 'Estatísticas', route: '/home/vendas/estatisticas', exact: true },
+    { label: 'Vendas', labelKey: 'sales.title', route: '/home/vendas', exact: true },
+    { label: 'Estatísticas', labelKey: 'sales.statisticsTab', route: '/home/vendas/estatisticas', exact: true },
   ];
 
   constructor() {

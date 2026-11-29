@@ -1,4 +1,7 @@
 import { PaymentStatus } from '../../../shared/enums/payment-status.enum';
+import { PaymentMethod } from '../../../shared/enums/payment-method.enum';
+import { PaymentCondition } from '../../../shared/enums/payment-condition.enum';
+import { InstallmentStatus } from '../../../shared/enums/installment-status.enum';
 import { Status } from '../../../shared/enums/status';
 
 export interface SalesItemInsertDto {
@@ -9,6 +12,12 @@ export interface SalesItemInsertDto {
 export interface SalesInsertDto {
   farmerId: number;
   items: SalesItemInsertDto[];
+  paymentMethod?: PaymentMethod | string;
+  paymentCondition?: PaymentCondition | string;
+  installmentCount?: number;
+  firstDueDate?: string;
+  intervalDays?: number;
+  immediatePayment?: boolean;
 }
 
 export interface SalesItemDto {
@@ -18,6 +27,16 @@ export interface SalesItemDto {
   quantity: number;
   unitPrice: number;
   itemTotalValue: number;
+}
+
+export interface PurchaseInstallmentItem {
+  id: number;
+  installmentNumber: number;
+  dueDate: string;
+  paymentDate?: string | null;
+  value: number;
+  status: InstallmentStatus | string;
+  statusDescription: string;
 }
 
 export interface SalesDto {
@@ -31,7 +50,12 @@ export interface SalesDto {
   purchaseDate: string;
   paymentStatus: PaymentStatus | string;
   paymentStatusDescription: string;
+  paymentMethod?: PaymentMethod | string;
+  paymentMethodDescription?: string;
+  paymentCondition?: PaymentCondition | string;
+  paymentConditionDescription?: string;
   items: SalesItemDto[];
+  installments?: PurchaseInstallmentItem[];
 }
 
 export interface SalesTableItem {
@@ -42,6 +66,11 @@ export interface SalesTableItem {
   totalValue: number;
   paymentStatus: PaymentStatus | string;
   paymentStatusDescription: string;
+  paymentMethod?: PaymentMethod | string;
+  paymentMethodDescription?: string;
+  paymentCondition?: PaymentCondition | string;
+  paymentConditionDescription?: string;
+  installmentCount?: number;
 }
 
 export interface RecentSaleItem {
@@ -69,4 +98,30 @@ export interface SaleCartItem {
   quantity: number;
   measureUnit: string;
   totalPrice: number;
+}
+
+export interface PurchaseInstallmentAlertItem {
+  installmentId: number;
+  purchaseId: number;
+  receiptCode: string;
+  clientName: string;
+  installmentNumber: number;
+  dueDate: string;
+  value: number;
+  status: string;
+  statusDescription: string;
+  daysDifference: number;
+}
+
+export interface InstallmentAlertsDto {
+  upcomingInstallments: PurchaseInstallmentAlertItem[];
+  overdueInstallments: PurchaseInstallmentAlertItem[];
+  upcomingTotalValue: number;
+  overdueTotalValue: number;
+  upcomingCount: number;
+  overdueCount: number;
+}
+
+export interface RefundSaleDto {
+  reason: string;
 }

@@ -26,7 +26,8 @@ function notify(error: HttpErrorResponse, toastService: ToastService): void {
   }
 
   if (BUSINESS_WARNING_STATUSES.has(error.status)) {
-    toastService.showWarning(error.error?.message);
+    const msg = error.error?.message || error.error?.error || 'Ação não permitida.';
+    toastService.showWarning(msg);
     return;
   }
 

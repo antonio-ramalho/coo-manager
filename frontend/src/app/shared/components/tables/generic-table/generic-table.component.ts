@@ -7,6 +7,7 @@ import {
   AfterContentInit,
 } from '@angular/core';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { TableColumn } from './table-column.model';
 
 /**
@@ -17,7 +18,7 @@ import { TableColumn } from './table-column.model';
 @Component({
   selector: 'app-generic-table',
   standalone: true,
-  imports: [CommonModule, DatePipe, CurrencyPipe],
+  imports: [CommonModule, DatePipe, CurrencyPipe, TranslocoPipe],
   templateUrl: './generic-table.component.html',
   styleUrls: ['./generic-table.component.scss'],
 })

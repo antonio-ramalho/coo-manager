@@ -8,7 +8,6 @@ public record StockBiDashboardDto(
         Double lossRate,
         Double grossMargin,
         Double gmroi,
-        Double defaultRate,
         Double totalStockValue,
         Double totalLossValue,
         List<StockLossDetailDto> topLossBatches

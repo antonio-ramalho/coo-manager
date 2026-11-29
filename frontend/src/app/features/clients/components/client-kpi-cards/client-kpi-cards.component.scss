@@ -1,6 +1,6 @@
 @use "tailwind-ref" as *;
 
 .kpi-grid {
-  @apply grid gap-4 w-full;
+  @apply grid gap-4 w-full items-stretch;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }

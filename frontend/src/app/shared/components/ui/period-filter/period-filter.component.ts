@@ -22,7 +22,7 @@ export interface MonthOption {
   styleUrls: ['./period-filter.component.scss'],
 })
 export class PeriodFilterComponent {
-  @Input() selectedMonth: number = 0;
+  @Input() selectedMonth: number = new Date().getMonth() + 1;
   @Input() selectedYear: number = new Date().getFullYear();
   @Input() disabled: boolean = false;
   @Input() years: number[] = [

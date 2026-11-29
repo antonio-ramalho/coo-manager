@@ -15,9 +15,9 @@
 
   @if (dashboard$ | async; as data) {
   <section class="dashboard-content">
-    <!-- 6 KPIs de Estoque -->
+    <!-- 5 KPIs de Estoque -->
     <app-stock-bi-kpi-cards [turnoverRate]="data.turnoverRate" [coverageDays]="data.coverageDays"
-      [grossMargin]="data.grossMargin" [gmroi]="data.gmroi" [lossRate]="data.lossRate" [defaultRate]="data.defaultRate"
+      [grossMargin]="data.grossMargin" [gmroi]="data.gmroi" [lossRate]="data.lossRate"
       [loading]="loading"></app-stock-bi-kpi-cards>
 
     <!-- Seção de Perdas e Lotes Vencidos / Descartados no Período -->
@@ -30,7 +30,7 @@
           </div>
 
           <div class="losses-summary-badge">
-            <span class="badge-label">Perda Total no Período:</span>
+            <span class="badge-label">{{ 'inputs.bi.lossesCard.periodTotalLabel' | transloco }}</span>
             <span class="badge-val">{{ data.totalLossValue | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
           </div>
         </div>
@@ -48,13 +48,13 @@
                   <th>{{ 'inputs.table.code' | transloco }}</th>
                   <th>{{ 'inputs.table.name' | transloco }}</th>
                   <th>{{ 'inputs.table.quantity' | transloco }}</th>
-                  <th>Preço Custo</th>
-                  <th>Total Perdido</th>
+                  <th>{{ 'inputs.bi.lossesCard.costPrice' | transloco }}</th>
+                  <th>{{ 'inputs.bi.lossesCard.totalLost' | transloco }}</th>
                   <th>{{ 'inputs.table.expiration' | transloco }}</th>
                 </tr>
               </thead>
               <tbody>
-                @for (item of data.topLossBatches; track item.batchId) {
+                @for (item of getPaginatedLossBatches(data.topLossBatches); track item.batchId) {
                 <tr>
                   <td class="font-mono text-xs font-semibold">{{ item.batchCode }}</td>
                   <td class="font-medium text-sm truncate max-w-[200px]" [title]="item.productName">
@@ -71,6 +71,17 @@
               </tbody>
             </table>
           </div>
+
+          @if (data.topLossBatches && data.topLossBatches.length > itemsPerPage) {
+          <div class="table-pagination-footer">
+            <app-pagination-component
+              [currentPage]="currentPage"
+              [totalItens]="data.topLossBatches.length"
+              [itensPerPage]="itemsPerPage"
+              (swappedPage)="onPageChange($event)"
+            />
+          </div>
+          }
           }
         </div>
       </div>
@@ -78,11 +89,11 @@
   </section>
   } @else if (loading) {
   <div class="card dashboard-feedback-card">
-    <app-loading-spinner size="lg" message="Carregando indicadores de estoque e armazém..."></app-loading-spinner>
+    <app-loading-spinner size="lg" [message]="'inputs.bi.kpi.turnoverTooltipTitle' | transloco"></app-loading-spinner>
   </div>
   } @else {
   <div class="card dashboard-feedback-card">
-    <span class="error-msg">Não foi possível carregar as métricas de estoque no momento.</span>
+    <span class="error-msg">{{ 'inputs.bi.loadError' | transloco }}</span>
   </div>
   }
 </div>

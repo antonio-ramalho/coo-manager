@@ -4,7 +4,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { map, Observable } from 'rxjs';
 import { ClientApiService } from '../../../clients/data/client-api.service';
 import { InputBatchApiService } from '../../../inputs/data/input-batch-api.service';
@@ -52,7 +52,6 @@ import { SaleClientPreview, SalesInsertDto } from '../../models/sales-transactio
   styleUrl: './new-sale.component.scss',
 })
 export class NewSaleComponent implements OnInit {
-  private readonly transloco = inject(TranslocoService);
   private readonly fb = inject(FormBuilder);
   private readonly clientApiService = inject(ClientApiService);
   private readonly batchApiService = inject(InputBatchApiService);
@@ -73,7 +72,11 @@ export class NewSaleComponent implements OnInit {
   readonly isLoadingClientDetails = signal<boolean>(false);
   readonly totalSaleValue = signal<number>(0);
 
-  stepLabels: string[] = [];
+  readonly stepLabels: string[] = [
+    'sales.wizard.stepClient',
+    'sales.wizard.stepCart',
+    'sales.wizard.stepPayment',
+  ];
   currentPage = 1;
 
   readonly isSubmitting = signal<boolean>(false);
@@ -101,11 +104,6 @@ export class NewSaleComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.stepLabels = [
-      this.transloco.translate('sales.wizard.stepClient'),
-      this.transloco.translate('sales.wizard.stepCart'),
-      this.transloco.translate('sales.wizard.stepPayment'),
-    ];
     this.setupRealTimeCalculations();
   }
 

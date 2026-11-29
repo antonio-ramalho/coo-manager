@@ -39,16 +39,26 @@ class CustomerDashboardServiceTest {
         when(personRepository.countByCooperativeId(any())).thenReturn(10L);
         when(personRepository.countByCooperativeIdAndStatus(any(), any())).thenReturn(8L);
 
+        com.manager.coomanager.shared.domain.person.Person p1 = mock(com.manager.coomanager.shared.domain.person.Person.class);
+        when(p1.getId()).thenReturn(1L);
+        when(p1.getLegalName()).thenReturn("Produtor João");
+        when(p1.getStatus()).thenReturn(Status.ACTIVE);
+
+        com.manager.coomanager.shared.domain.person.Person p2 = mock(com.manager.coomanager.shared.domain.person.Person.class);
+        when(p2.getId()).thenReturn(2L);
+        when(p2.getLegalName()).thenReturn("Produtor Maria");
+        when(p2.getStatus()).thenReturn(Status.ACTIVE);
+
+        when(personRepository.findAllByCooperativeId(any())).thenReturn(List.of(p1, p2));
+
         ClientPurchaseSummaryProjection s1 = mock(ClientPurchaseSummaryProjection.class);
         when(s1.getClientId()).thenReturn(1L);
-        when(s1.getClientName()).thenReturn("Produtor João");
         when(s1.getLastPurchaseDate()).thenReturn(LocalDateTime.now().minusDays(10));
         when(s1.getPurchaseCount()).thenReturn(6L);
         when(s1.getTotalSpent()).thenReturn(5000.0);
 
         ClientPurchaseSummaryProjection s2 = mock(ClientPurchaseSummaryProjection.class);
         when(s2.getClientId()).thenReturn(2L);
-        when(s2.getClientName()).thenReturn("Produtor Maria");
         when(s2.getLastPurchaseDate()).thenReturn(LocalDateTime.now().minusDays(120));
         when(s2.getPurchaseCount()).thenReturn(2L);
         when(s2.getTotalSpent()).thenReturn(1500.0);

@@ -15,7 +15,6 @@ export interface StockBiDashboardDto {
   lossRate: number;
   grossMargin: number;
   gmroi: number;
-  defaultRate: number;
   totalStockValue: number;
   totalLossValue: number;
   topLossBatches: StockLossDetailDto[];

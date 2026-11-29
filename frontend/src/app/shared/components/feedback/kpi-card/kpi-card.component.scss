@@ -1,7 +1,11 @@
 @use "tailwind-ref" as *;
 
+:host {
+  @apply flex flex-col h-full min-w-0;
+}
+
 .kpi-card {
-  @apply flex items-center gap-4 p-5 transition-shadow duration-150 min-w-0 w-full;
+  @apply flex items-center gap-4 p-5 transition-shadow duration-150 min-w-0 w-full h-full;
   min-height: 5.75rem;
   background-color: var(--bg-surface);
   border: var(--border-width) solid var(--border-neutral);
@@ -61,7 +65,7 @@
   }
 
   .kpi-content {
-    @apply flex flex-col justify-center gap-1 min-w-0 flex-1;
+    @apply flex flex-col justify-center gap-1 min-w-0 flex-1 h-full;
 
     .kpi-title-row {
       @apply flex items-center justify-between gap-2 min-w-0;

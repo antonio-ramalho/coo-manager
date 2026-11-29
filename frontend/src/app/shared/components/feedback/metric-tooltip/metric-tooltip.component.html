@@ -7,19 +7,23 @@
 
   <ng-template cdkConnectedOverlay [cdkConnectedOverlayOrigin]="trigger" [cdkConnectedOverlayOpen]="isVisible()"
     (overlayOutsideClick)="hide()" [cdkConnectedOverlayPositions]="overlayPositions">
-    <div class="popover-card" role="tooltip" (mouseenter)="show()" (mouseleave)="hide()">
+    <div class="popover-card" [ngClass]="customWidth" role="tooltip" (mouseenter)="show()" (mouseleave)="hide()">
       <div class="popover-header">
         <svg lucideInfo class="popover-header-icon"></svg>
         <span class="popover-title truncate" [title]="title">{{ title }}</span>
       </div>
 
-      <p class="popover-desc">{{ description }}</p>
+      @if (description) {
+        <p class="popover-desc">{{ description }}</p>
+      }
 
       @if (tipOrRecommendation) {
-      <div class="popover-tip-box">
-        <span class="tip-text">{{ tipOrRecommendation }}</span>
-      </div>
+        <div class="popover-tip-box">
+          <span class="tip-text">{{ tipOrRecommendation }}</span>
+        </div>
       }
+
+      <ng-content></ng-content>
     </div>
   </ng-template>
 </div>

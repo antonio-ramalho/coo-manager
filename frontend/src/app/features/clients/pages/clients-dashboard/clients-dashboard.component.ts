@@ -14,6 +14,9 @@ import { LoadingSpinnerComponent } from '../../../../shared/components/ui/loadin
 import { PeriodFilterComponent } from '../../../../shared/components/ui/period-filter/period-filter.component';
 import { PeriodFilterValue } from '../../../../shared/components/ui/period-filter/period-filter.model';
 import { ToastService } from '../../../../core/services/toast.service';
+import { MetricTooltipComponent } from '../../../../shared/components/feedback/metric-tooltip/metric-tooltip.component';
+import { PaginationComponent } from '../../../../shared/components/lists/generic-pagination/pagination-component';
+import { ClientRfvDto } from '../../models/customer-dashboard.model';
 
 /**
  * Smart Component para o painel de BI de Clientes, Relacionamento (CRM) e Matriz RFV.
@@ -34,6 +37,8 @@ import { ToastService } from '../../../../core/services/toast.service';
     ClientKpiCardsComponent,
     LoadingSpinnerComponent,
     PeriodFilterComponent,
+    MetricTooltipComponent,
+    PaginationComponent,
   ],
   templateUrl: './clients-dashboard.component.html',
   styleUrl: './clients-dashboard.component.scss',
@@ -51,14 +56,18 @@ export class ClientsDashboardComponent {
 
   loading = true;
 
+  currentPage = 1;
+  readonly itemsPerPage = 8;
+
+  currentMonth = new Date().getMonth() + 1;
   currentYear = new Date().getFullYear();
   readonly years: number[] = [this.currentYear, this.currentYear - 1, this.currentYear - 2];
 
-  selectedMonth$ = new BehaviorSubject<number>(0);
-  selectedYear$ = new BehaviorSubject<number>(this.currentYear);
-
-  selectedMonth = 0;
+  selectedMonth = this.currentMonth;
   selectedYear = this.currentYear;
+
+  selectedMonth$ = new BehaviorSubject<number>(this.currentMonth);
+  selectedYear$ = new BehaviorSubject<number>(this.currentYear);
 
   readonly dashboard$: Observable<CustomerDashboardDto | null> = combineLatest([
     this.selectedMonth$,
@@ -80,10 +89,21 @@ export class ClientsDashboardComponent {
   );
 
   onPeriodChange(filter: PeriodFilterValue): void {
+    this.currentPage = 1;
     this.selectedMonth = filter.month;
     this.selectedYear = filter.year;
     this.selectedMonth$.next(filter.month);
     this.selectedYear$.next(filter.year);
+  }
+
+  getPaginatedClients(clients: ClientRfvDto[]): ClientRfvDto[] {
+    if (!clients || clients.length === 0) return [];
+    const start = (this.currentPage - 1) * this.itemsPerPage;
+    return clients.slice(start, start + this.itemsPerPage);
+  }
+
+  onPageChange(page: number): void {
+    this.currentPage = page;
   }
 
   getClusterBadgeClass(clusterName: string): string {

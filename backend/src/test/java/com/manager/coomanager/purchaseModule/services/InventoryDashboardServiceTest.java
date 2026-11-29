@@ -153,12 +153,16 @@ class InventoryDashboardServiceTest {
 
         when(purchaseRepository.findPaidPurchasesBetween(any(), any(), any())).thenReturn(List.of(purchase));
 
+        when(installmentRepository.sumOverdueInstallments(any(), any())).thenReturn(50.0);
+        when(installmentRepository.sumTotalInstallmentsReceivable(any())).thenReturn(1000.0);
+
         SalesDashboardDto salesDashboard = dashboardService.getSalesDashboard(null, null);
 
         assertThat(salesDashboard).isNotNull();
         assertThat(salesDashboard.totalRevenue()).isEqualTo(1500.0);
         assertThat(salesDashboard.averageTicket()).isEqualTo(300.0);
         assertThat(salesDashboard.itemsPerOrder()).isEqualTo(4.0);
+        assertThat(salesDashboard.defaultRate()).isEqualTo(5.0);
         assertThat(salesDashboard.monthlySales()).hasSize(12);
         assertThat(salesDashboard.topSellingProducts()).isEmpty();
         assertThat(salesDashboard.topClients()).isEmpty();
@@ -176,8 +180,6 @@ class InventoryDashboardServiceTest {
         when(batchRepository.calculateTotalPhysicalStockQuantity(any())).thenReturn(new BigDecimal("300.00"));
         when(purchaseRepository.sumInCashPaidRevenueBetween(any(), any(), any())).thenReturn(1000.0);
         when(installmentRepository.sumPaidInstallmentsBetween(any(), any(), any())).thenReturn(200.0);
-        when(installmentRepository.sumOverdueInstallments(any(), any())).thenReturn(100.0);
-        when(installmentRepository.sumTotalInstallmentsReceivable(any())).thenReturn(1000.0);
         when(batchRepository.calculateTotalStockValue(any())).thenReturn(new BigDecimal("3000.00"));
         when(batchRepository.calculateTotalLossValue(any(), any(), any())).thenReturn(new BigDecimal("150.00"));
         when(batchRepository.findExpiredBatches(any(), any(), any())).thenReturn(Collections.emptyList());
@@ -188,7 +190,6 @@ class InventoryDashboardServiceTest {
         assertThat(bi.turnoverRate()).isEqualTo(0.4);
         assertThat(bi.coverageDays()).isEqualTo(30L);
         assertThat(bi.grossMargin()).isGreaterThan(0.0);
-        assertThat(bi.defaultRate()).isEqualTo(10.0);
         assertThat(bi.totalStockValue()).isEqualTo(3000.0);
     }
 }

@@ -52,7 +52,7 @@
             <div class="step-text-group">
               <span class="step-index">{{ 'common.stepper.stepOf' | transloco: { current: i + 1, total: steps.length }
                 }}</span>
-              <span class="step-label" [title]="step">{{ step }}</span>
+              <span class="step-label" [title]="step | transloco">{{ step | transloco }}</span>
             </div>
 
             @if (i < steps.length - 1) { <div class="step-connector" [class.connector-active]="currentStep > (i + 1)">

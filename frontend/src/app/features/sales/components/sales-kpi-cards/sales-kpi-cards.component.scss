@@ -1,8 +1,16 @@
 @use "tailwind-ref" as *;
 
+:host {
+  @apply block shrink-0;
+}
+
 .kpi-grid {
-  @apply grid gap-4 w-full;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  @apply grid gap-4 w-full items-stretch;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .kpi-growth-row {

@@ -10,7 +10,11 @@ public record SalesDashboardDto(
         Double growthMoM,
         Double growthYoY,
         Double averageTicket,
+        Double ticketMoM,
         Double itemsPerOrder,
+        Double itemsPerOrderMoM,
+        Double defaultRate,
+        Double defaultRateMoM,
         List<MonthlySalesDto> monthlySales,
         List<TopSellingProductDto> topSellingProducts,
         List<TopClientDto> topClients

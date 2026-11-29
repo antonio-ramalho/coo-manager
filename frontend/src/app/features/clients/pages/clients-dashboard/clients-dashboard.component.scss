@@ -28,6 +28,10 @@
 
 .clusters-header {
   @apply flex items-center justify-between mb-4 shrink-0;
+
+  .title-with-tooltip {
+    @apply flex items-center gap-2;
+  }
 }
 
 .clusters-title {
@@ -103,6 +107,7 @@
 
 .table-card {
   @apply flex flex-col p-5;
+  min-height: 22rem;
   background-color: var(--bg-surface);
   border: var(--border-width) solid var(--border-neutral);
   border-radius: var(--radius-card);
@@ -124,16 +129,17 @@
 }
 
 .table-card-body {
-  @apply w-full;
+  @apply w-full flex-1 flex flex-col;
 
   .table-empty-msg {
-    @apply flex items-center justify-center py-8 text-sm;
+    @apply flex-1 flex items-center justify-center py-12 text-sm;
     color: var(--text-aux);
   }
 }
 
 .table-wrapper {
-  @apply w-full overflow-x-auto;
+  @apply w-full flex-1 overflow-x-auto;
+  min-height: 14rem;
 }
 
 .rfv-table {
@@ -172,6 +178,10 @@
     &.badge-risk { background-color: #ffedd5; color: #c2410c; }
     &.badge-inactive { background-color: #f3f4f6; color: #4b5563; }
   }
+}
+
+.table-pagination-footer {
+  @apply pt-3 border-t border-[var(--border-neutral)] flex justify-end mt-2;
 }
 
 .dashboard-feedback-card {

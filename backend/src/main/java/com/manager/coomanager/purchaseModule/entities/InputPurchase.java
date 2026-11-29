@@ -86,15 +86,14 @@ public class InputPurchase extends BaseReceipt<InputPurchaseItem> {
         int stepDays = intervalDays > 0 ? intervalDays : 30;
 
         if (this.paymentCondition == PaymentCondition.IN_CASH) {
-            InstallmentStatus initStatus = immediatePayment ? InstallmentStatus.PAID : InstallmentStatus.PENDING;
             PurchaseInstallment single = new PurchaseInstallment(
                     this,
                     1,
                     firstDueDate != null ? firstDueDate : LocalDate.now(),
                     new Price(total),
-                    initStatus
+                    InstallmentStatus.PENDING
             );
-            if (initStatus == InstallmentStatus.PAID) {
+            if (immediatePayment) {
                 single.markAsPaid(LocalDate.now());
                 this.status = PaymentStatus.PAID;
             }

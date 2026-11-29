@@ -55,17 +55,4 @@
       {{ lossRate | number:'1.1-1':'pt-BR' }}%
     </span>
   </app-kpi-card>
-
-  <!-- Card 6: Índice de Inadimplência -->
-  <app-kpi-card [title]="'inputs.bi.kpi.defaultRateTitle' | transloco" [loading]="loading"
-    [loadingText]="'sales.bi.kpi.calculating' | transloco" iconVariant="default" [tooltip]="{
-      title: 'inputs.bi.kpi.defaultRateTooltipTitle' | transloco,
-      description: 'inputs.bi.kpi.defaultRateTooltipDesc' | transloco,
-      recommendation: 'inputs.bi.kpi.defaultRateTooltipRecommendation' | transloco
-    }">
-    <svg kpi-icon lucideAlertCircle></svg>
-    <span kpi-value [class.text-amber-600]="defaultRate > 5" [class.text-red-600]="defaultRate > 10">
-      {{ defaultRate | number:'1.1-1':'pt-BR' }}%
-    </span>
-  </app-kpi-card>
 </div>

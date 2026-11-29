@@ -14,6 +14,8 @@ import { LoadingSpinnerComponent } from '../../../../shared/components/ui/loadin
 import { PeriodFilterComponent } from '../../../../shared/components/ui/period-filter/period-filter.component';
 import { PeriodFilterValue } from '../../../../shared/components/ui/period-filter/period-filter.model';
 import { ToastService } from '../../../../core/services/toast.service';
+import { PaginationComponent } from '../../../../shared/components/lists/generic-pagination/pagination-component';
+import { StockLossDetailDto } from '../../models/stock-bi-dashboard.model';
 
 /**
  * Smart Component para o painel de BI de Estoque, Armazém e Risco Financeiro.
@@ -34,6 +36,7 @@ import { ToastService } from '../../../../core/services/toast.service';
     StockBiKpiCardsComponent,
     LoadingSpinnerComponent,
     PeriodFilterComponent,
+    PaginationComponent,
   ],
   templateUrl: './stock-bi-dashboard.component.html',
   styleUrl: './stock-bi-dashboard.component.scss',
@@ -51,14 +54,18 @@ export class StockBiDashboardComponent {
 
   loading = true;
 
+  currentPage = 1;
+  readonly itemsPerPage = 5;
+
+  currentMonth = new Date().getMonth() + 1;
   currentYear = new Date().getFullYear();
   readonly years: number[] = [this.currentYear, this.currentYear - 1, this.currentYear - 2];
 
-  selectedMonth$ = new BehaviorSubject<number>(0);
-  selectedYear$ = new BehaviorSubject<number>(this.currentYear);
-
-  selectedMonth = 0;
+  selectedMonth = this.currentMonth;
   selectedYear = this.currentYear;
+
+  selectedMonth$ = new BehaviorSubject<number>(this.currentMonth);
+  selectedYear$ = new BehaviorSubject<number>(this.currentYear);
 
   readonly dashboard$: Observable<StockBiDashboardDto | null> = combineLatest([
     this.selectedMonth$,
@@ -80,9 +87,20 @@ export class StockBiDashboardComponent {
   );
 
   onPeriodChange(filter: PeriodFilterValue): void {
+    this.currentPage = 1;
     this.selectedMonth = filter.month;
     this.selectedYear = filter.year;
     this.selectedMonth$.next(filter.month);
     this.selectedYear$.next(filter.year);
+  }
+
+  getPaginatedLossBatches(batches: StockLossDetailDto[]): StockLossDetailDto[] {
+    if (!batches || batches.length === 0) return [];
+    const start = (this.currentPage - 1) * this.itemsPerPage;
+    return batches.slice(start, start + this.itemsPerPage);
+  }
+
+  onPageChange(page: number): void {
+    this.currentPage = page;
   }
 }

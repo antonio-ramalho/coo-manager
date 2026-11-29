@@ -24,7 +24,36 @@
     <div class="card clusters-card">
       <div class="clusters-header">
         <div>
-          <h3 class="clusters-title">{{ 'clients.bi.clusters.title' | transloco }}</h3>
+          <div class="title-with-tooltip">
+            <h3 class="clusters-title">{{ 'clients.bi.clusters.title' | transloco }}</h3>
+            <app-metric-tooltip
+              [title]="'clients.bi.rfvTooltip.title' | transloco"
+              [description]="'clients.bi.rfvTooltip.desc' | transloco"
+              customWidth="w-80 md:w-96">
+              <div class="rfv-criteria-list">
+                <div class="criteria-row">
+                  <span class="criteria-badge badge-champions">{{ 'clients.bi.rfvTooltip.championsTitle' | transloco }}</span>
+                  <span class="criteria-desc">{{ 'clients.bi.rfvTooltip.championsDesc' | transloco }}</span>
+                </div>
+                <div class="criteria-row">
+                  <span class="criteria-badge badge-loyal">{{ 'clients.bi.rfvTooltip.loyalTitle' | transloco }}</span>
+                  <span class="criteria-desc">{{ 'clients.bi.rfvTooltip.loyalDesc' | transloco }}</span>
+                </div>
+                <div class="criteria-row">
+                  <span class="criteria-badge badge-potential">{{ 'clients.bi.rfvTooltip.potentialTitle' | transloco }}</span>
+                  <span class="criteria-desc">{{ 'clients.bi.rfvTooltip.potentialDesc' | transloco }}</span>
+                </div>
+                <div class="criteria-row">
+                  <span class="criteria-badge badge-risk">{{ 'clients.bi.rfvTooltip.riskTitle' | transloco }}</span>
+                  <span class="criteria-desc">{{ 'clients.bi.rfvTooltip.riskDesc' | transloco }}</span>
+                </div>
+                <div class="criteria-row">
+                  <span class="criteria-badge badge-inactive">{{ 'clients.bi.rfvTooltip.inactiveTitle' | transloco }}</span>
+                  <span class="criteria-desc">{{ 'clients.bi.rfvTooltip.inactiveDesc' | transloco }}</span>
+                </div>
+              </div>
+            </app-metric-tooltip>
+          </div>
           <p class="clusters-subtitle">{{ 'clients.bi.clusters.subtitle' | transloco }}</p>
         </div>
       </div>
@@ -71,7 +100,7 @@
               </tr>
             </thead>
             <tbody>
-              @for (item of data.clients; track item.clientId) {
+              @for (item of getPaginatedClients(data.clients); track item.clientId) {
               <tr>
                 <td class="col-client font-semibold text-sm truncate max-w-[200px]" [title]="item.clientName">
                   {{ item.clientName }}
@@ -80,7 +109,7 @@
                   @if (item.recencyDays >= 0) {
                   {{ 'clients.bi.table.recencyDays' | transloco:{ days: item.recencyDays } }}
                   } @else {
-                  -
+                  <span class="text-neutral-400 italic">{{ 'clients.bi.table.neverPurchased' | transloco }}</span>
                   }
                 </td>
                 <td class="col-freq text-xs font-semibold">{{ item.frequency }}</td>
@@ -97,17 +126,28 @@
             </tbody>
           </table>
         </div>
+
+        @if (data.clients && data.clients.length > itemsPerPage) {
+        <div class="table-pagination-footer">
+          <app-pagination-component
+            [currentPage]="currentPage"
+            [totalItens]="data.clients.length"
+            [itensPerPage]="itemsPerPage"
+            (swappedPage)="onPageChange($event)"
+          />
+        </div>
+        }
         }
       </div>
     </div>
   </section>
   } @else if (loading) {
   <div class="card dashboard-feedback-card">
-    <app-loading-spinner size="lg" message="Carregando métricas de relacionamento e CRM..."></app-loading-spinner>
+    <app-loading-spinner size="lg" [message]="'clients.bi.kpi.activeClientsTooltipDesc' | transloco"></app-loading-spinner>
   </div>
   } @else {
   <div class="card dashboard-feedback-card">
-    <span class="error-msg">Não foi possível carregar as métricas de clientes no momento.</span>
+    <span class="error-msg">{{ 'clients.bi.loadError' | transloco }}</span>
   </div>
   }
 </div>

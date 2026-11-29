@@ -14,16 +14,16 @@
 }
 
 .dashboard-content {
-  @apply flex flex-col;
+  @apply flex-1 flex flex-col min-h-0;
   gap: var(--space-layout);
 }
 
 .losses-grid {
-  @apply w-full;
+  @apply flex-1 flex flex-col min-h-0 w-full;
 }
 
 .losses-card {
-  @apply flex flex-col p-5;
+  @apply flex-1 flex flex-col min-h-0 p-5;
   background-color: var(--bg-surface);
   border: var(--border-width) solid var(--border-neutral);
   border-radius: var(--radius-card);
@@ -55,23 +55,23 @@
 }
 
 .losses-body {
-  @apply w-full;
+  @apply flex-1 flex flex-col min-h-0 w-full overflow-hidden;
 
   .losses-empty-msg {
-    @apply flex items-center justify-center py-8 text-sm;
+    @apply flex-1 flex items-center justify-center py-8 text-sm;
     color: var(--text-aux);
   }
 }
 
 .losses-table-wrapper {
-  @apply w-full overflow-x-auto;
+  @apply flex-1 w-full overflow-y-auto overflow-x-auto;
 }
 
 .losses-table {
   @apply w-full text-left border-collapse;
 
   th {
-    @apply text-[11px] font-semibold uppercase tracking-wider py-2.5 px-3 border-b;
+    @apply text-[11px] font-semibold uppercase tracking-wider py-2.5 px-3 border-b sticky top-0 z-10;
     color: var(--text-aux);
     background-color: var(--bg-surface);
     border-color: var(--border-neutral);
@@ -86,6 +86,10 @@
   tr:hover td {
     background-color: rgba(0, 0, 0, 0.02);
   }
+}
+
+.table-pagination-footer {
+  @apply pt-3 border-t border-[var(--border-neutral)] flex justify-end shrink-0 mt-2;
 }
 
 .dashboard-feedback-card {

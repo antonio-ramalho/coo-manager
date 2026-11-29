@@ -18,6 +18,9 @@ public interface PersonRepository extends JpaRepository<Person, Long> {
             @Param("cooperativeId") Long cooperativeId,
             @Param("status") Status status);
 
+    @Query("SELECT p FROM Person p WHERE (:cooperativeId IS NULL OR p.cooperativeId = :cooperativeId)")
+    java.util.List<Person> findAllByCooperativeId(@Param("cooperativeId") Long cooperativeId);
+
     long countByStatus(Status status);
 
     @Query("SELECT p FROM Person p WHERE " +

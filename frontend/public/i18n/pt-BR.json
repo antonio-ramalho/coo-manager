@@ -381,6 +381,11 @@
         "basketDepthTooltipTitle": "Profundidade da Cesta Média",
         "basketDepthTooltipDesc": "Média de itens ou insumos distintos comprados por pedido fechado.",
         "basketDepthTooltipRecommendation": "Identifique oportunidades de venda cruzada (cross-sell) combinando sementes e adubos complementares.",
+        "itemsPerOrderUnit": "itens/pedido",
+        "defaultRateTitle": "Índice de Inadimplência",
+        "defaultRateTooltipTitle": "Índice de Inadimplência da Carteira a Prazo",
+        "defaultRateTooltipDesc": "Percentual financeiro de parcelas faturadas vencidas e não quitadas em relação ao total a receber da cooperativa.",
+        "defaultRateTooltipRecommendation": "Adote políticas de cobrança preventiva e renegociação para manter a inadimplência abaixo de 5%.",
         "momLabel": "vs. mês anterior",
         "yoyLabel": "vs. ano anterior",
         "calculating": "Calculando..."
@@ -490,23 +495,22 @@
         "grossMarginTooltipTitle": "Margem Bruta Comercial",
         "grossMarginTooltipDesc": "Percentual do faturamento que excede o custo de aquisição dos insumos.",
         "grossMarginTooltipRecommendation": "Margens superiores a 25% garantem sustentabilidade operacional e equilíbrio financeiro para a cooperativa.",
-        "gmroiTitle": "GMROI (Retorno s/ Estoque)",
+        "gmroiTitle": "GMROI",
         "gmroiTooltipTitle": "Gross Margin Return on Investment (GMROI)",
         "gmroiTooltipDesc": "Mede quantos reais de lucro bruto foram gerados para cada real investido no estoque médio.",
         "gmroiTooltipRecommendation": "Valores acima de 1,20x indicam que a cooperativa está obtendo retorno saudável sobre os insumos imobilizados.",
         "lossRateTitle": "Taxa de Perdas e Avarias",
         "lossRateTooltipTitle": "Taxa de Perdas e Descarte",
         "lossRateTooltipDesc": "Percentual do estoque perdido por avarias, perda de validade ou deterioração sobre a receita bruta.",
-        "lossRateTooltipRecommendation": "Mantenha a taxa abaixo de 2% priorizando vendas de lotes com validade próxima (FEFO).",
-        "defaultRateTitle": "Índice de Inadimplência",
-        "defaultRateTooltipTitle": "Índice de Inadimplência a Prazo",
-        "defaultRateTooltipDesc": "Proporção de parcelas em atraso em relação ao total a receber da cooperativa.",
-        "defaultRateTooltipRecommendation": "Adote políticas de cobrança preventiva e renegociação para manter a inadimplência abaixo de 5%."
+        "lossRateTooltipRecommendation": "Mantenha a taxa abaixo de 2% priorizando vendas de lotes com validade próxima (FEFO)."
       },
       "lossesCard": {
         "title": "Lotes Vencidos e Perdas Registradas",
         "subtitle": "Insumos com perda de validade ou saldo descartado",
-        "empty": "Nenhum lote com perda registrada ou vencido no período."
+        "empty": "Nenhum lote com perda registrada ou vencido no período.",
+        "periodTotalLabel": "Perda Total no Período:",
+        "costPrice": "Preço Custo",
+        "totalLost": "Total Perdido"
       }
     }
   },
@@ -589,6 +593,20 @@
         "clientsCount": "{{ count }} clientes",
         "share": "{{ percent }}% da base"
       },
+      "rfvTooltip": {
+        "title": "Segmentação RFV (Recência, Frequência e Valor)",
+        "desc": "Metodologia que classifica a carteira em 5 grupos estratégicos de relacionamento:",
+        "championsTitle": "Campeões",
+        "championsDesc": "Compradores recentes e com alta frequência (5+ pedidos).",
+        "loyalTitle": "Fiéis",
+        "loyalDesc": "Compram com frequência regular (3+ pedidos).",
+        "potentialTitle": "Promissores",
+        "potentialDesc": "Compraram recentemente, com potencial de fidelização (<3 pedidos).",
+        "riskTitle": "Em Risco",
+        "riskDesc": "Clientes sem novas compras há mais de 60 a 180 dias.",
+        "inactiveTitle": "Inativos",
+        "inactiveDesc": "Sem compras há mais de 180 dias ou com cadastro desativado."
+      },
       "table": {
         "title": "Classificação Detalhada de Clientes (RFV)",
         "subtitle": "Métricas individuais de compra e comportamento de cada cliente",
@@ -596,6 +614,7 @@
         "document": "CPF / CNPJ",
         "recency": "Última Compra",
         "recencyDays": "{{ days }} dias atrás",
+        "neverPurchased": "Sem compras",
         "frequency": "Pedidos",
         "monetary": "Total Gasto",
         "cluster": "Segmento RFV",

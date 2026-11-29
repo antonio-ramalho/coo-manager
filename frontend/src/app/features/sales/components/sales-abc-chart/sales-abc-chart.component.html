@@ -33,7 +33,7 @@
   <div class="chart-body">
     @if (loading) {
       <div class="chart-state-msg">
-        <app-loading-spinner size="md" message="Calculando Curva ABC..."></app-loading-spinner>
+        <app-loading-spinner size="md" [message]="'sales.bi.kpi.calculating' | transloco"></app-loading-spinner>
       </div>
     } @else if (activeTab === 'products') {
       @if (!products || products.length === 0) {
@@ -51,42 +51,8 @@
           <span>{{ 'sales.bi.abcClients.empty' | transloco }}</span>
         </div>
       } @else {
-        <div class="clients-table-wrapper custom-scrollbar">
-          <table class="abc-table">
-            <thead>
-              <tr>
-                <th class="col-rank">#</th>
-                <th class="col-name">{{ 'sales.bi.abcClients.client' | transloco }}</th>
-                <th class="col-orders">{{ 'sales.bi.abcClients.orders' | transloco }}</th>
-                <th class="col-revenue">{{ 'sales.bi.abcClients.revenue' | transloco }}</th>
-                <th class="col-badge">{{ 'sales.bi.abcClients.class' | transloco }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (item of clients; track item.clientId; let idx = $index) {
-                <tr>
-                  <td class="col-rank font-medium text-xs">{{ idx + 1 }}</td>
-                  <td class="col-name font-semibold text-sm truncate max-w-[180px]" [title]="item.clientName">
-                    {{ item.clientName }}
-                  </td>
-                  <td class="col-orders text-xs">{{ item.ordersCount }}</td>
-                  <td class="col-revenue font-medium text-xs">
-                    {{ item.totalPurchased | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
-                  </td>
-                  <td class="col-badge">
-                    <span
-                      class="abc-badge"
-                      [class.badge-a]="item.abcClass === 'A'"
-                      [class.badge-b]="item.abcClass === 'B'"
-                      [class.badge-c]="item.abcClass === 'C'"
-                    >
-                      {{ item.abcClass }}
-                    </span>
-                  </td>
-                </tr>
-              }
-            </tbody>
-          </table>
+        <div class="canvas-wrapper">
+          <canvas baseChart [data]="clientsChartData" [type]="chartType" [options]="clientsChartOptions"></canvas>
         </div>
       }
     }

@@ -178,10 +178,14 @@ public class InventoryDashboardServiceImpl implements InventoryDashboardService 
 
         double growthMoM;
         double growthYoY;
+        LocalDateTime prevStart;
+        LocalDateTime prevEnd;
 
         if (period.isFullYear()) {
             LocalDateTime prevYearStart = LocalDateTime.of(period.resolvedYear() - 1, 1, 1, 0, 0, 0);
             LocalDateTime prevYearEnd = LocalDateTime.of(period.resolvedYear() - 1, 12, 31, 23, 59, 59);
+            prevStart = prevYearStart;
+            prevEnd = prevYearEnd;
             double prevYearRevenue = purchaseRepository.sumInCashPaidRevenueBetween(tenantId, prevYearStart,
                     prevYearEnd)
                     + installmentRepository.sumPaidInstallmentsBetween(tenantId, prevYearStart.toLocalDate(),
@@ -192,8 +196,8 @@ public class InventoryDashboardServiceImpl implements InventoryDashboardService 
             YearMonth target = YearMonth.of(period.resolvedYear(), period.resolvedMonth());
 
             YearMonth prevMonth = target.minusMonths(1);
-            LocalDateTime prevStart = prevMonth.atDay(1).atStartOfDay();
-            LocalDateTime prevEnd = prevMonth.atEndOfMonth().atTime(23, 59, 59);
+            prevStart = prevMonth.atDay(1).atStartOfDay();
+            prevEnd = prevMonth.atEndOfMonth().atTime(23, 59, 59);
             double prevRevenue = purchaseRepository.sumInCashPaidRevenueBetween(tenantId, prevStart, prevEnd)
                     + installmentRepository.sumPaidInstallmentsBetween(tenantId, prevStart.toLocalDate(),
                             prevEnd.toLocalDate());
@@ -214,17 +218,43 @@ public class InventoryDashboardServiceImpl implements InventoryDashboardService 
         double totalItemsQty = purchaseRepository.sumItemsQuantityBetween(tenantId, start, end);
         double itemsPerOrder = ordersCount > 0 ? totalItemsQty / ordersCount : 0.0;
 
+        double prevRevenue = purchaseRepository.sumInCashPaidRevenueBetween(tenantId, prevStart, prevEnd)
+                + installmentRepository.sumPaidInstallmentsBetween(tenantId, prevStart.toLocalDate(), prevEnd.toLocalDate());
+        long prevOrdersCount = purchaseRepository.countOrdersBetween(tenantId, prevStart, prevEnd);
+        double prevAverageTicket = prevOrdersCount > 0 ? prevRevenue / prevOrdersCount : 0.0;
+        double ticketMoM = prevAverageTicket > 0 ? ((averageTicket - prevAverageTicket) / prevAverageTicket) * 100.0 : 0.0;
+
+        double prevTotalItemsQty = purchaseRepository.sumItemsQuantityBetween(tenantId, prevStart, prevEnd);
+        double prevItemsPerOrder = prevOrdersCount > 0 ? prevTotalItemsQty / prevOrdersCount : 0.0;
+        double itemsPerOrderMoM = prevItemsPerOrder > 0 ? ((itemsPerOrder - prevItemsPerOrder) / prevItemsPerOrder) * 100.0 : 0.0;
+
         LocalDateTime abcSince = period.isFullYear() ? period.start() : period.end().minusDays(90);
         List<MonthlySalesDto> monthlySales = calculateMonthlySales(period);
         List<TopSellingProductDto> topSelling = getAbcCurveProducts(abcSince, period.end());
         List<TopClientDto> topClients = getAbcCurveClients(abcSince, period.end());
+
+        Double overdue = installmentRepository.sumOverdueInstallments(tenantId, LocalDate.now());
+        Double totalReceivable = installmentRepository.sumTotalInstallmentsReceivable(tenantId);
+        double defaultRate = (totalReceivable != null && totalReceivable > 0 && overdue != null)
+                ? (overdue / totalReceivable) * 100.0
+                : 0.0;
+
+        Double prevOverdue = installmentRepository.sumOverdueInstallments(tenantId, prevEnd.toLocalDate());
+        double prevDefaultRate = (totalReceivable != null && totalReceivable > 0 && prevOverdue != null)
+                ? (prevOverdue / totalReceivable) * 100.0
+                : 0.0;
+        double defaultRateMoM = prevDefaultRate > 0 ? ((defaultRate - prevDefaultRate) / prevDefaultRate) * 100.0 : 0.0;
 
         return new SalesDashboardDto(
                 round(totalRevenue),
                 round(growthMoM),
                 round(growthYoY),
                 round(averageTicket),
+                round(ticketMoM),
                 round(itemsPerOrder),
+                round(itemsPerOrderMoM),
+                round(defaultRate),
+                round(defaultRateMoM),
                 monthlySales,
                 topSelling,
                 topClients);
@@ -261,12 +291,6 @@ public class InventoryDashboardServiceImpl implements InventoryDashboardService 
         double grossMargin = revenue > 0 ? ((revenue - cmv) / revenue) * 100.0 : 0.0;
         double gmroi = costStockVal > 0 ? ((revenue - cmv) / costStockVal) : 0.0;
 
-        Double overdue = installmentRepository.sumOverdueInstallments(tenantId, LocalDate.now());
-        Double totalReceivable = installmentRepository.sumTotalInstallmentsReceivable(tenantId);
-        double defaultRate = (totalReceivable != null && totalReceivable > 0 && overdue != null)
-                ? (overdue / totalReceivable) * 100.0
-                : 0.0;
-
         BigDecimal totalStock = batchRepository.calculateTotalStockValue(tenantId);
         double totalStockVal = totalStock != null ? totalStock.doubleValue() : 0.0;
 
@@ -284,7 +308,7 @@ public class InventoryDashboardServiceImpl implements InventoryDashboardService 
                 : 0.0;
 
         List<StockLossDetailDto> topLossBatches = expiredList.stream()
-                .limit(10)
+                .limit(100)
                 .map(b -> {
                     BigDecimal unitCost = b.getCostPrice() != null && b.getCostPrice().getValue() != null
                             ? b.getCostPrice().getValue()
@@ -313,7 +337,6 @@ public class InventoryDashboardServiceImpl implements InventoryDashboardService 
                 round(lossRate),
                 round(grossMargin),
                 round(gmroi),
-                round(defaultRate),
                 round(totalStockVal),
                 round(totalLossVal),
                 topLossBatches);

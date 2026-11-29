@@ -56,8 +56,16 @@ public class CustomerDashboardServiceImpl implements CustomerDashboardService {
             untilDate = LocalDateTime.now();
         }
 
+        List<com.manager.coomanager.shared.domain.person.Person> allPersons = personRepository.findAllByCooperativeId(tenantId);
         List<ClientPurchaseSummaryProjection> summaries = purchaseRepository.findClientPurchaseSummaries(tenantId,
                 untilDate);
+
+        Map<Long, ClientPurchaseSummaryProjection> summaryMap = new HashMap<>();
+        for (var s : summaries) {
+            if (s.getClientId() != null) {
+                summaryMap.put(s.getClientId(), s);
+            }
+        }
 
         List<ClientRfvDto> clientList = new ArrayList<>();
         Map<String, List<ClientRfvDto>> clusterMap = new HashMap<>();
@@ -70,26 +78,49 @@ public class CustomerDashboardServiceImpl implements CustomerDashboardService {
 
         long activeCount = 0;
         long repurchaseCount = 0;
+        long buyersCount = 0;
         long churnRiskCount = 0;
 
-        for (var s : summaries) {
-            LocalDate lastDate = s.getLastPurchaseDate() != null ? s.getLastPurchaseDate().toLocalDate()
-                    : referenceDate.minusDays(365);
-            long recency = Math.max(0, ChronoUnit.DAYS.between(lastDate, referenceDate));
-            long frequency = s.getPurchaseCount() != null ? s.getPurchaseCount() : 0L;
-            double monetary = s.getTotalSpent() != null ? s.getTotalSpent() : 0.0;
+        for (var p : allPersons) {
+            Long clientId = p.getId();
+            String clientName = p.getLegalName() != null ? p.getLegalName() : "Cliente sem nome";
+            Status status = p.getStatus() != null ? p.getStatus() : Status.ACTIVE;
 
-            if (recency <= 90)
+            var s = summaryMap.get(clientId);
+            LocalDate lastDate = (s != null && s.getLastPurchaseDate() != null)
+                    ? s.getLastPurchaseDate().toLocalDate()
+                    : null;
+
+            long recency = lastDate != null
+                    ? Math.max(0, ChronoUnit.DAYS.between(lastDate, referenceDate))
+                    : -1L;
+            long frequency = (s != null && s.getPurchaseCount() != null) ? s.getPurchaseCount() : 0L;
+            double monetary = (s != null && s.getTotalSpent() != null) ? s.getTotalSpent() : 0.0;
+
+            if (frequency > 0) {
+                buyersCount++;
+            }
+            if (status == Status.ACTIVE && recency >= 0 && recency <= 90) {
                 activeCount++;
-            if (frequency >= 2)
+            }
+            if (frequency >= 2) {
                 repurchaseCount++;
-            if (recency > 60 && recency <= 180)
+            }
+            if (status == Status.ACTIVE && recency > 60 && recency <= 180 && frequency >= 1) {
                 churnRiskCount++;
+            }
 
             String cluster;
             String label;
 
-            if (recency <= 30 && frequency >= 5) {
+            // Se o cliente foi desativado/suspenso no cadastro ou nunca realizou compras
+            if (status == Status.INACTIVE || status == Status.SUSPENDED) {
+                cluster = "INACTIVE";
+                label = "Inativos";
+            } else if (lastDate == null) {
+                cluster = "INACTIVE";
+                label = "Inativos";
+            } else if (recency <= 30 && frequency >= 5) {
                 cluster = "CHAMPIONS";
                 label = "Campeões";
             } else if (recency <= 60 && frequency >= 3) {
@@ -107,8 +138,8 @@ public class CustomerDashboardServiceImpl implements CustomerDashboardService {
             }
 
             ClientRfvDto clientDto = new ClientRfvDto(
-                    s.getClientId(),
-                    s.getClientName() != null ? s.getClientName() : "Cliente sem nome",
+                    clientId,
+                    clientName,
                     recency,
                     frequency,
                     round(monetary),
@@ -123,8 +154,7 @@ public class CustomerDashboardServiceImpl implements CustomerDashboardService {
         clientList.sort((a, b) -> Double.compare(b.monetary(), a.monetary()));
 
         double retentionRate = totalClients > 0 ? round(((double) activeCount / totalClients) * 100.0) : 0.0;
-        double repurchaseRate = !summaries.isEmpty() ? round(((double) repurchaseCount / summaries.size()) * 100.0)
-                : 0.0;
+        double repurchaseRate = buyersCount > 0 ? round(((double) repurchaseCount / buyersCount) * 100.0) : 0.0;
 
         double totalRevenueAll = clientList.stream().mapToDouble(ClientRfvDto::monetary).sum();
 

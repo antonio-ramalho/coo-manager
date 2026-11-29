@@ -16,9 +16,18 @@
   @if (dashboard$ | async; as data) {
   <section class="dashboard-content">
     <!-- KPIs Principais -->
-    <app-sales-kpi-cards [totalRevenue]="data.totalRevenue" [growthMoM]="data.growthMoM" [growthYoY]="data.growthYoY"
-      [averageTicket]="data.averageTicket" [itemsPerOrder]="data.itemsPerOrder"
-      [loading]="loading"></app-sales-kpi-cards>
+    <app-sales-kpi-cards
+      [totalRevenue]="data.totalRevenue"
+      [growthMoM]="data.growthMoM"
+      [growthYoY]="data.growthYoY"
+      [averageTicket]="data.averageTicket"
+      [ticketMoM]="data.ticketMoM"
+      [itemsPerOrder]="data.itemsPerOrder"
+      [itemsPerOrderMoM]="data.itemsPerOrderMoM"
+      [defaultRate]="data.defaultRate"
+      [defaultRateMoM]="data.defaultRateMoM"
+      [loading]="loading"
+    ></app-sales-kpi-cards>
 
     <!-- Gráficos Analíticos -->
     <div class="charts-grid">
@@ -34,11 +43,11 @@
   </section>
   } @else if (loading) {
   <div class="card dashboard-feedback-card">
-    <app-loading-spinner size="lg" message="Carregando métricas e gráficos do dashboard de BI..."></app-loading-spinner>
+    <app-loading-spinner size="lg" [message]="'sales.bi.kpi.calculating' | transloco"></app-loading-spinner>
   </div>
   } @else {
   <div class="card dashboard-feedback-card">
-    <span class="error-msg">Não foi possível carregar as métricas de vendas no momento.</span>
+    <span class="error-msg">{{ 'sales.bi.loadError' | transloco }}</span>
   </div>
   }
 </div>

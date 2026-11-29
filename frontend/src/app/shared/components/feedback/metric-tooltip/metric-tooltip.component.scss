@@ -50,4 +50,26 @@
       @apply font-medium whitespace-normal break-words;
     }
   }
+
+  ::ng-deep .rfv-criteria-list {
+    @apply flex flex-col gap-1.5 pt-1.5 border-t border-[var(--border-neutral)] mt-0.5;
+
+    .criteria-row {
+      @apply flex items-start gap-2 text-[11px] leading-tight;
+
+      .criteria-badge {
+        @apply inline-block px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0;
+
+        &.badge-champions { background-color: #dcfce7; color: #15803d; }
+        &.badge-loyal { background-color: #e0f2fe; color: #0369a1; }
+        &.badge-potential { background-color: #f3e8ff; color: #7e22ce; }
+        &.badge-risk { background-color: #ffedd5; color: #c2410c; }
+        &.badge-inactive { background-color: #f3f4f6; color: #4b5563; }
+      }
+
+      .criteria-desc {
+        @apply text-[var(--text-main)] flex-1 leading-tight;
+      }
+    }
+  }
 }

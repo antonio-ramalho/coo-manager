@@ -53,14 +53,15 @@ export class SalesDashboardComponent {
 
   loading = true;
 
+  currentMonth = new Date().getMonth() + 1;
   currentYear = new Date().getFullYear();
   readonly years: number[] = [this.currentYear, this.currentYear - 1, this.currentYear - 2];
 
-  selectedMonth$ = new BehaviorSubject<number>(0);
-  selectedYear$ = new BehaviorSubject<number>(this.currentYear);
-
-  selectedMonth = 0;
+  selectedMonth = this.currentMonth;
   selectedYear = this.currentYear;
+
+  selectedMonth$ = new BehaviorSubject<number>(this.currentMonth);
+  selectedYear$ = new BehaviorSubject<number>(this.currentYear);
 
   readonly dashboard$: Observable<SalesDashboardDto | null> = combineLatest([
     this.selectedMonth$,

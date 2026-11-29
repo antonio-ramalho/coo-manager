@@ -16,10 +16,11 @@ import { LucideInfo } from '@lucide/angular';
   styleUrls: ['./metric-tooltip.component.scss'],
 })
 export class MetricTooltipComponent {
-  @Input({ required: true }) title = '';
-  @Input({ required: true }) description = '';
+  @Input() title = '';
+  @Input() description = '';
   @Input() tip?: string;
   @Input() recommendation?: string;
+  @Input() customWidth?: string;
 
   get tipOrRecommendation(): string | undefined {
     return this.recommendation || this.tip;

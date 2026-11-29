@@ -122,13 +122,41 @@ class InputPurchaseServiceTest {
     }
 
     @Test
+    @DisplayName("Deve processar compra à vista com liquidação imediata com sucesso")
+    void shouldProcessPurchaseWithImmediatePaymentSuccessfully() {
+        InputPurchaseItemInsertDto itemDto = new InputPurchaseItemInsertDto(200L, 5.0);
+        InputPurchaseInsertDto insertDto = new InputPurchaseInsertDto(
+                1L,
+                List.of(itemDto),
+                PaymentMethod.PIX,
+                PaymentCondition.IN_CASH,
+                1,
+                null,
+                30,
+                true
+        );
+
+        when(personRepository.findById(1L)).thenReturn(Optional.of(mockPerson));
+        when(batchRepository.findById(200L)).thenReturn(Optional.of(testBatch));
+        when(purchaseRepository.save(any(InputPurchase.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        InputPurchaseDto result = purchaseService.processPurchase(insertDto);
+
+        assertThat(result).isNotNull();
+        assertThat(result.paymentStatus()).isEqualTo("PAID");
+        assertThat(result.installments()).hasSize(1);
+        assertThat(result.installments().get(0).status()).isEqualTo("PAID");
+        verify(purchaseRepository, times(1)).save(any(InputPurchase.class));
+    }
+
+    @Test
     @DisplayName("Deve lançar DomainException ao tentar processar compra sem nenhum item")
     void shouldThrowExceptionWhenItemsListIsEmpty() {
         InputPurchaseInsertDto emptyDto = new InputPurchaseInsertDto(1L, List.of());
 
         assertThatThrownBy(() -> purchaseService.processPurchase(emptyDto))
                 .isInstanceOf(DomainException.class)
-                .hasMessageContaining("É necessário que existe pelo menos um item.");
+                .hasMessageContaining("É necessário que exista pelo menos um item");
 
         verify(purchaseRepository, never()).save(any());
     }
@@ -286,7 +314,7 @@ class InputPurchaseServiceTest {
 
         assertThatThrownBy(() -> purchaseService.processPurchase(dto))
                 .isInstanceOf(ResourceNotFoundException.class)
-                .hasMessageContaining("Cliente não encontrado");
+                .hasMessageContaining("não foi encontrado");
     }
 
     @Test
@@ -300,7 +328,7 @@ class InputPurchaseServiceTest {
 
         assertThatThrownBy(() -> purchaseService.processPurchase(dto))
                 .isInstanceOf(ResourceNotFoundException.class)
-                .hasMessageContaining("Lote de produto não encontrado");
+                .hasMessageContaining("Lote de insumo não encontrado");
     }
 
     @Test

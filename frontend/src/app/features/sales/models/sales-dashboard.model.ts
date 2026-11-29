@@ -28,7 +28,11 @@ export interface SalesDashboardDto {
   growthMoM: number;
   growthYoY: number;
   averageTicket: number;
+  ticketMoM: number;
   itemsPerOrder: number;
+  itemsPerOrderMoM: number;
+  defaultRate: number;
+  defaultRateMoM: number;
   monthlySales: MonthlySalesDto[];
   topSellingProducts: TopSellingProductDto[];
   topClients: TopClientDto[];
